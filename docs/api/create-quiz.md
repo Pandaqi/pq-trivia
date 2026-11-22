@@ -50,12 +50,9 @@ Code wins over the file.
 
 | Option                | Default | What it does                              |
 | --------------------- | ------- | ----------------------------------------- |
-| `seed`                | `pq`    | Same seed, same plan                      |
+| `seed`                | `pq`    | Same seed, same plan, on paper too.       |
 | `shuffleQuestions`    | `false` | Shuffle inside a round                    |
 | `shuffleRounds`       | `false` | Shuffle the rounds                        |
-| `keepQuestionOrder`   | `false` | Keep the author's question order          |
-| `keepSectionOrder`    | `false` | Keep the author's round order             |
-| `keepAnswerOrder`     | `false` | Never shuffle answers                     |
 | `randomizeMedia`      | `false` | Shuffle media per question                |
 | `pool`                | none    | Draw N questions per round                |
 | `balanceDifficulty`   | `false` | Spread a pool across `Difficulty` tags    |
@@ -70,8 +67,8 @@ Code wins over the file.
 | `exclude`              | none    | Property/value pairs to drop       |
 | `groupBy`              | none    | Keep one property value together   |
 | `questionTypesAllowed` | all     | Type filter                        |
-| `minAnswers`           | none    | Answer-count floor                 |
-| `maxAnswers`           | none    | Answer-count ceiling               |
+| `minAnswersPerQuestion` | none   | Leave out questions with fewer answers |
+| `maxAnswersPerQuestion` | none   | Leave out questions with more answers  |
 | `excludeSections`      | `false` | Ignore rounds, play one list       |
 | `filterSections`       | none    | Round names to hide                |
 
@@ -79,11 +76,10 @@ Code wins over the file.
 
 | Option                | Default    | What it does                                  |
 | --------------------- | ---------- | --------------------------------------------- |
-| `defaultScore`        | `1`        | Points for a question without `Points`        |
-| `minScore`            | none       | Clamp question scores up                      |
-| `maxScore`            | none       | Clamp question scores down                    |
-| `hideScore`           | `false`    | Hide points                                   |
-| `hideScoreOnAnswers`  | `false`    | Hide points in answer mode                    |
+| `defaultPoints`       | `1`        | Points for a question without `Points`        |
+| `minPoints`           | none       | Clamp question points up                      |
+| `maxPoints`           | none       | Clamp question points down                    |
+| `hidePoints`          | `false`    | `"answers"` hides them once the answer shows  |
 | `scoringPreset`       | standard   | `negative` costs points for a wrong answer    |
 | `negativeMarking`     | `0.25`     | The slice a wrong answer costs when the preset is `negative`, 0 to 1 |
 | `streaks`             | `false`    | 1.5x from three right, 2x from six            |
@@ -133,7 +129,6 @@ duration: `QuizLimit => 45m`.
 | `defaultCategory`               | none      | Fill an empty category                        |
 | `possibleCategories`            | none      | Warn about categories outside the list        |
 | `hideCategory`                  | `false`   | Hide the category strip                       |
-| `showPropertiesWithoutDiversity`| `false`   | Show a property with only one value           |
 | `bannerImage`                   | none      | Image on the start screen                     |
 | `icon`                          | none      | Page icon                                     |
 | `showSources`                   | `false`   | Show `Sources` under a question               |
@@ -153,7 +148,7 @@ duration: `QuizLimit => 45m`.
 | `languages`                     | found              | Shortlist of languages             |
 | `translations`                  | built-in languages | UI strings per language            |
 | `uiLanguage`                    | follows quiz       | Interface language, `null` follows  |
-| `syncPropertiesWithTranslations`| `false`            | Copy layout and scoring from root  |
+| `syncAll`                       | `false`            | Copy layout and scoring from root  |
 
 ### Interface
 
@@ -171,9 +166,8 @@ duration: `QuizLimit => 45m`.
 | `disableUI`             | `false` | Hide the toolbar                               |
 | `disableTouch`          | `false` | No touch gestures                              |
 | `hotkeys`               | none    | Remap actions to keys                          |
-| `hotkeysForbidden`      | none    | Switch actions off                             |
 | `allowHotkeyMapping`    | `false` | Show the key mapping panel in Settings         |
-| `toolbar`               | none    | Visible toolbar buttons                        |
+| `buttons`               | none    | Start-screen buttons and toolbar actions, one list. Naming no screen button leaves the screens at their defaults |
 | `codeHighlight`         | `false` | Colour fenced code                             |
 | `dictation`             | `false` | Microphone on open answers                     |
 
@@ -189,10 +183,7 @@ duration: `QuizLimit => 45m`.
 | `subFolderMedia`             | none        | Folder for relative media                     |
 | `subFolderTheme`             | `themes/`   | Folder for a bare `theme` name                |
 | `subFolderQuestions`         | none        | Folder for question files                     |
-| `filenamePattern`            | `questions` | Base name for probing                         |
-| `filenames`                  | none        | Explicit file list                            |
-| `fileExtensions`             | none        | Extensions to try when probing                |
-| `autoDiscoverQuestions`      | `false`     | Probe for `questions-0.trivia`, …             |
+| `questions`                  | none        | Exact names, or `questions-*.trivia` to probe |
 | `theme`                      | none        | Theme folder or `.css`, like V2               |
 
 ### Parsing and data

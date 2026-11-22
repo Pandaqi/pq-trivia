@@ -1,6 +1,6 @@
 # Five-minute quiz
 
-Two files. No server. Open it from a folder and play.
+You need two files and no server. Open the page from a folder and play.
 
 ## 1. Make the quiz file
 
@@ -37,6 +37,11 @@ release](https://github.com/Pandaqi/pq-trivia/releases/latest/download/pq-trivia
 or from `dist/v3/` after `bun run build`. Put it next to your page. Put the quiz
 text in the page and point one script tag at the bundle.
 
+The release also carries a ready-made `index.html`: the same tiny page, with no
+quiz in it. Download both files, put them in one folder, and open the page.
+*Insert a quiz file* loads a `.trivia` file without a server. Writing the quiz
+into the page works too:
+
 ```html
 <!doctype html>
 <html lang="en">
@@ -56,7 +61,7 @@ text in the page and point one script tag at the bundle.
 </html>
 ```
 
-Double-click `index.html`. That is it: no server, no separate CSS, no build.
+Double-click `index.html`. No server, no CSS file, no build step.
 
 ## 3. Play
 
@@ -66,8 +71,9 @@ The whole key list is in [accessibility](../guides/accessibility.html).
 
 ## 4. Print it
 
-`Ctrl+P` prints the whole quiz, not just the current slide. On the results
-screen, pick a profile for an answer sheet, an answer form or a grade table.
+`Ctrl+P` prints the whole quiz, not just the current slide. Settings → Print
+lets you pick an answer sheet, an answer form or a grade table. The paper keeps
+the order you just played.
 
 ## 5. Keep it in a folder
 

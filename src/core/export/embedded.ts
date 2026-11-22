@@ -144,7 +144,7 @@ const EMPTY_LOCATION = { file: "<embedded>", line: 1, column: 1 };
 
 const EMPTY_CONTEXT: BuildContext = {
   defaultLanguage: null,
-  defaultScore: 1,
+  defaultPoints: 1,
   round: null,
   symbols: DEFAULT_SYMBOLS,
 };

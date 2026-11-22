@@ -87,7 +87,7 @@ export interface BuildOptions {
   readonly file?: string;
   readonly symbols?: Partial<Symbols>;
   readonly strictness?: Strictness;
-  readonly defaultScore?: number;
+  readonly defaultPoints?: number;
   readonly defaultLanguage?: string | null;
   readonly forbidInlineLists?: boolean;
   /** Type names registered with `quiz.registerQuestionType`. */
@@ -221,7 +221,7 @@ export function buildQuizFromParsed(
   ]);
   const meta = buildMeta(parsed.document.header);
   const defaultLanguage = options.defaultLanguage ?? meta.language;
-  const defaultScore = options.defaultScore ?? 1;
+  const defaultPoints = options.defaultPoints ?? 1;
 
   const rounds: Array<{
     id: string;
@@ -261,7 +261,7 @@ export function buildQuizFromParsed(
       node,
       {
         defaultLanguage,
-        defaultScore,
+        defaultPoints,
         round:
           currentRound !== null ? (rounds[currentRound]?.id ?? null) : null,
         symbols,

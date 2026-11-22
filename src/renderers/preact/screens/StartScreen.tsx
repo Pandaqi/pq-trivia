@@ -9,16 +9,22 @@ import {
   type QuizSourceFile,
 } from "../../../platform/browser/source";
 import { setTheme, themeFromFiles } from "../../../platform/browser/theme";
+import { DiagnosticCodes } from "../../../core/syntax/diagnostics";
 import type { StartViewModel } from "../../../core/session/viewModel";
 import { pluralKey } from "../../../core/values/marks";
+import { Actions } from "../components/Actions";
 import { Inline } from "../components/Inline";
 import { Media } from "../components/Media";
 import { Problems } from "../components/Problems";
 import { useT } from "../i18n";
-import { showsButton } from "../toolbar";
+import { quizButtons, showsButton } from "../toolbar";
 
-/** Pick a theme folder from disk, mid-start-screen. On unless turned off. */
-function ThemePicker({ quiz }: { readonly quiz: Quiz }): JSX.Element | null {
+/** Pick a theme folder from disk. On unless turned off. */
+export function ThemePicker({
+  quiz,
+}: {
+  readonly quiz: Quiz;
+}): JSX.Element | null {
   const t = useT();
   const [note, setNote] = useState<string | null>(null);
   if (quiz.config.themeUpload === false || quiz.config.disableUI === true) {
@@ -76,15 +82,7 @@ async function findOnlineFiles(quiz: Quiz): Promise<readonly QuizSourceFile[]> {
   const files = await findQuizFiles({
     base: quiz.config.url ?? "",
     folder: quiz.config.subFolderQuestions ?? "",
-    ...(quiz.config.filenames === undefined
-      ? {}
-      : { filenames: quiz.config.filenames }),
-    ...(quiz.config.fileExtensions === undefined
-      ? {}
-      : { extensions: quiz.config.fileExtensions }),
-    ...(quiz.config.filenamePattern === undefined
-      ? {}
-      : { pattern: quiz.config.filenamePattern }),
+    questions: quiz.config.questions ?? [],
   });
   onlineFiles = files;
   return files;
@@ -103,7 +101,11 @@ function whenLabel(savedAt: number): string {
 }
 
 /** Open a quiz file from disk. Works from `file://`, which is the point. */
-function InsertQuizFile({ quiz }: { readonly quiz: Quiz }): JSX.Element | null {
+export function InsertQuizFile({
+  quiz,
+}: {
+  readonly quiz: Quiz;
+}): JSX.Element | null {
   const t = useT();
   const [note, setNote] = useState<string | null>(null);
   if (quiz.config.disableUI === true) {
@@ -177,10 +179,7 @@ function LoadQuestions({ quiz }: { readonly quiz: Quiz }): JSX.Element | null {
     // Probing a server for `questions-0.trivia` is a choice, not a default.
     // A page that names its quiz should not also ask for files that are not
     // there.
-    const explicit =
-      (quiz.config.filenames?.length ?? 0) > 0 ||
-      quiz.config.filenamePattern !== undefined;
-    if (quiz.config.autoDiscoverQuestions !== true && !explicit) {
+    if ((quiz.config.questions?.length ?? 0) === 0) {
       return;
     }
     void findOnlineFiles(quiz)
@@ -329,6 +328,16 @@ export function StartScreen({
     facts.push(t("printSeed", { seed: screen.seed }));
   }
 
+  // The strip at the top already says the quiz is empty. Repeating it under
+  // "problems" makes a draft look broken.
+  const problems = quiz
+    .diagnostics()
+    .filter(
+      (diagnostic) =>
+        screen.questionCount > 0 ||
+        diagnostic.code !== DiagnosticCodes.MissingQuestion,
+    );
+
   const begin = (mode: PlayMode, interactive: boolean): void => {
     quiz.setMode(mode);
     quiz.setInteractive(interactive);
@@ -381,28 +390,46 @@ export function StartScreen({
 
       <LanguagePicker quiz={quiz} />
 
-      <div class="pq-start-actions">
-        {showsButton(screen.buttons, "play") ? (
-          <button
-            type="button"
-            class="pq-primary"
-            onClick={() => begin(PlayMode.Questions, false)}
-          >
-            {t("playQuestions")}
-          </button>
-        ) : null}
-        {showsButton(screen.buttons, "answers") ? (
-          <button type="button" onClick={() => begin(PlayMode.Answers, false)}>
-            {t("playAnswers")}
-          </button>
-        ) : null}
-        {quiz.config.allowInput !== false &&
-        showsButton(screen.buttons, "interactive") ? (
-          <button type="button" onClick={() => begin(PlayMode.Questions, true)}>
-            {t("playInteractive")}
-          </button>
-        ) : null}
+      {/* Go live and join live side by side, before the solo buttons. */}
+      <div class="pq-live-actions">
+        <Actions quiz={quiz} />
       </div>
+
+      {/* Nothing to play yet. The page stays friendly and waits for a question. */}
+      {screen.questionCount === 0 ? (
+        <p class="pq-facts" role="status">
+          {t("emptyQuiz")}
+        </p>
+      ) : (
+        <div class="pq-start-actions">
+          {showsButton(quizButtons(quiz), "play") ? (
+            <button
+              type="button"
+              class="pq-primary"
+              onClick={() => begin(PlayMode.Questions, false)}
+            >
+              {t("playQuestions")}
+            </button>
+          ) : null}
+          {showsButton(quizButtons(quiz), "answers") ? (
+            <button
+              type="button"
+              onClick={() => begin(PlayMode.Answers, false)}
+            >
+              {t("playAnswers")}
+            </button>
+          ) : null}
+          {quiz.config.allowInput !== false &&
+          showsButton(quizButtons(quiz), "interactive") ? (
+            <button
+              type="button"
+              onClick={() => begin(PlayMode.Questions, true)}
+            >
+              {t("playInteractive")}
+            </button>
+          ) : null}
+        </div>
+      )}
 
       {screen.resume === null ? null : (
         <section class="pq-resume" aria-label={t("resumeTitle")}>
@@ -438,7 +465,7 @@ export function StartScreen({
       </section>
 
       {quiz.config.hideErrors === true ? null : (
-        <Problems diagnostics={quiz.diagnostics()} />
+        <Problems diagnostics={problems} />
       )}
 
       <CustomSettings quiz={quiz} />

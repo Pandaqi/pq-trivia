@@ -28,6 +28,15 @@ The codes are the file names in `src/i18n/locales/`: `de`, `en`, `es`, `fr`,
 Filtered builds write the same files as a normal build. Run the one you want
 last. `bun run size` measures what is actually in `dist/v3`.
 
+## The starter page
+
+Every build copies `templates/index.html` to `dist/v3/index.html`. It is one
+script tag pointing at `pq-trivia.min.js` beside it, with no quiz inside. The
+page opens on an empty start screen: insert a quiz file, or write the quiz in
+the page. Two files, one folder. The release workflow attaches the same page to
+the GitHub release, so a download is ready to open. Unlike the rest of
+`dist/v3`, this one file is tracked in git.
+
 ## The wizard bundle
 
 The wizard has its own entry and its own flag.

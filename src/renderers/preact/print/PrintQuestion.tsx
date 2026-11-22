@@ -15,6 +15,7 @@ import {
 import type { SessionState } from "../../../core/session/session";
 import type { MediaOptions } from "../../../core/values/media";
 import { toMediaViewModel, typeHintOf } from "../../../core/session/viewModel";
+import { orderedMedia } from "../../../core/values/mediaView";
 import { Inline } from "../components/Inline";
 import { Media } from "../components/Media";
 import { useT } from "../i18n";
@@ -80,7 +81,7 @@ export function PrintQuestion({
   // placed on paper. Every other media list stays a plain figure.
   const mediaList = hasMedia ? (
     <div class={isDiagram ? "pq-print-map" : "pq-media-list"}>
-      {question.media.map((item) => {
+      {orderedMedia(question, question.media).map((item) => {
         const view = toMediaViewModel(item, question.alt, media);
         return isDiagram ? (
           <div key={item.path} class="pq-print-map-image">

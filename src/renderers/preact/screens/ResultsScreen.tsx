@@ -229,7 +229,7 @@ export function ResultsScreen({
         <h1 class="pq-title" data-pq-heading tabIndex={-1}>
           {screen.title || t("untitled")}
         </h1>
-        {quiz.config.hideScore === true ? null : (
+        {quiz.config.hidePoints === true ? null : (
           <p class="pq-score">
             <strong class="pq-score-points">{report.points}</strong>
             {report.points > report.maxPoints ? (

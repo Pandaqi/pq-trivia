@@ -46,7 +46,9 @@ import {
   refreshPlan,
   translateFor,
 } from "./languageOptions";
+import { applyConfigPatch, mergeConfig } from "../plan/configLayers";
 import type {
+  ConfigPatch,
   CreateQuizOptions,
   LoadInput,
   OrderOptions,
@@ -98,7 +100,7 @@ export function createQuiz(options: CreateQuizOptions = {}): QuizApi {
   const revealMode = (): RevealMode => config.revealMode ?? RevealMode.Never;
 
   function mergedConfig(): QuizConfig {
-    return { ...fileConfig, ...baseConfig, ...liveConfig };
+    return mergeConfig(fileConfig, baseConfig, liveConfig);
   }
   function planOptions(): PlanOptions {
     return planOptionsFrom(config, planOrder, t("secretQuestion"));
@@ -262,7 +264,7 @@ export function createQuiz(options: CreateQuizOptions = {}): QuizApi {
   ): string {
     return translateFor(state.language, config, key, params);
   }
-  function finishLoad(loaded: Map<string, QuizModel>): void {
+  function finishLoad(loaded: Map<string, QuizModel>, draft = false): void {
     const first = [...loaded.values()][0];
     fileConfig = (first?.meta.config ?? {}) as QuizConfig;
     config = mergedConfig();
@@ -293,9 +295,8 @@ export function createQuiz(options: CreateQuizOptions = {}): QuizApi {
       emitter.emit("diagnostic", { diagnostic });
     }
     diagnostics.push(...pluginProblemsFor(questionTypes, quiz));
-    // A quiz with nothing to play is an error, not a ready quiz. The message
-    // came from `validateQuiz` above, so every path says "Quiz is empty."
-    if (quiz.questions.length === 0) {
+    // A file you opened may be an empty draft. Embedded data may not.
+    if (quiz.questions.length === 0 && !draft) {
       apply(sessionReducer(state, { type: "load/failure", diagnostics }, 0));
       return;
     }
@@ -373,7 +374,7 @@ export function createQuiz(options: CreateQuizOptions = {}): QuizApi {
     isRestricted: () => config.restricted === true,
     config: () => config,
     setConfig: (partial) => {
-      liveConfig = { ...liveConfig, ...partial };
+      liveConfig = applyConfigPatch(liveConfig, partial);
       config = mergedConfig();
     },
     applyOrder,
@@ -466,7 +467,7 @@ export function createQuiz(options: CreateQuizOptions = {}): QuizApi {
       plan: () => state.plan,
       report: buildReport,
     }),
-    configure(partial: Partial<QuizConfig>): void {
+    configure(partial: ConfigPatch): void {
       if (partial.language !== undefined && partial.language !== null) {
         const { language: _language, ...rest } = partial;
         setLanguage(partial.language);

@@ -46,7 +46,7 @@ The quiz file asks for it by name:
 ```trivia
 Question => Are you sure about this one?
 Answers => yes | no
-Score => 2
+Points => 2
 Type => Confidence
 ```
 

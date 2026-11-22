@@ -9,14 +9,13 @@
 import { parseInline, type InlineNode } from "../format/inline";
 import { numberPrefix } from "../format/numbering";
 import type { QuestionPart } from "../model/parts";
-import { OrderMode } from "../model/question";
 import { typeHintOf, type QuestionTypeHint } from "../model/typeHint";
 import {
   buildAnswers,
   inlineValue,
   type AnswerViewModel,
 } from "../values/answerView";
-import { derivedRng, shuffleWith } from "../plan/shuffle";
+
 import type { QuizMeta } from "../model/quiz";
 import {
   QuestionType,
@@ -31,7 +30,11 @@ import { stakingLimit } from "../grading/wager";
 import { PlayMode, type Progress, type SessionState } from "./session";
 import { stepViewOf, type StepViewModel } from "../model/steps";
 import { MediaKind, type MediaOptions } from "../values/media";
-import { toMediaViewModel, type MediaViewModel } from "../values/mediaView";
+import {
+  orderedMedia,
+  toMediaViewModel,
+  type MediaViewModel,
+} from "../values/mediaView";
 import type { HotspotTarget, SliderRange } from "../values/point";
 import { defaultResponse, type Confidence } from "./responses";
 import { fiftyFifty, Lifeline } from "../grading/aids";
@@ -77,7 +80,8 @@ export interface QuestionViewModel {
   readonly suggestions: readonly string[];
   readonly slider: SliderRange | null;
   readonly unit: string | null;
-  readonly tolerance: number | null;
+  /** How far off the answer may be. Null means exact. */
+  readonly range: number | null;
   readonly rows: readonly string[];
   readonly scale: readonly string[];
   readonly multiple: boolean;
@@ -263,10 +267,7 @@ export function questionScreen(
       state.mediaPlays[question.id] ?? 0,
     ),
   );
-  const media =
-    question.mediaOrder === OrderMode.Shuffle
-      ? shuffleWith(declaredMedia, derivedRng(question.id, "media"))
-      : declaredMedia;
+  const media = orderedMedia(question, declaredMedia);
   const isMapType =
     question.type === QuestionType.Hotspot ||
     question.type === QuestionType.Diagram;
@@ -296,7 +297,7 @@ export function questionScreen(
     suggestions: question.suggestions,
     slider: question.slider,
     unit: question.unit,
-    tolerance: question.tolerance,
+    range: question.range,
     rows: question.rows,
     scale: question.scale,
     multiple: question.multiple,
@@ -433,7 +434,8 @@ export function startScreen(
     author: meta.authors.join(", "),
     questionCount: plan?.total ?? 0,
     roundCount: plan?.rounds.length ?? 0,
-    seed: plan?.seed ?? "",
+    // `Seed: pq` on a quiz that never chose one explains nothing.
+    seed: plan !== null && plan.seedExplicit ? plan.seed : "",
     language: language ?? meta.language,
     resume,
     descriptionNodes:

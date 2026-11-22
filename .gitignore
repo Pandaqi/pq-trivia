@@ -7,7 +7,10 @@ docs/.vitepress/cache/
 
 # Build output. `bun run build` makes it. The frozen v1-final and v2 files
 # and dist/README.md stay tracked: nothing regenerates those.
-dist/v3/
+dist/v3/*
+# The starter page ships with the release and is tracked, so a download is
+# ready to open. Everything else in dist/v3 is built.
+!dist/v3/index.html
 dist/types/
 
 # Screenshots from a review run. Worth looking at, not source.

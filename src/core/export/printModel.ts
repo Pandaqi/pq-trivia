@@ -6,9 +6,9 @@
  */
 
 import { numberPrefix } from "../format/numbering";
-import { answerRefs } from "../model/answers";
 import type { QuizMeta } from "../model/quiz";
-import type { QuestionModel } from "../model/question";
+import { QuestionType, type QuestionModel } from "../model/question";
+import { orderedAnswerRefs, sortStartRefs } from "../values/answerView";
 import type { QuizPlan } from "../plan/plan";
 import {
   answerKeyOf,
@@ -16,6 +16,7 @@ import {
   mediaForConfig,
   type MediaOptions,
 } from "../values/media";
+import { orderedMedia } from "../values/mediaView";
 import { visiblePlan } from "./visible";
 
 export enum PrintPageKind {
@@ -88,7 +89,14 @@ function questionFor(
 ): PrintQuestion {
   const showCorrect =
     options.variant === "answers" || options.variant === "grade";
-  const refs = answerRefs(question);
+  // Same order as the screen. Sort and rank start shuffled on paper too, unless
+  // the sheet is the answer key.
+  const sorted =
+    question.type === QuestionType.Sort || question.type === QuestionType.Rank;
+  const refs =
+    sorted && !showCorrect
+      ? sortStartRefs(question)
+      : orderedAnswerRefs(question);
   const correct = new Set(
     question.correct.map((value) => answerKeyOf(value.text)),
   );
@@ -109,7 +117,7 @@ function questionFor(
           ? perAnswer
           : null,
     })),
-    media: question.media
+    media: orderedMedia(question, question.media)
       .map((descriptor) => mediaForConfig(descriptor, options.media ?? {}))
       .filter((descriptor) => descriptor.kind !== MediaKind.File)
       .map((descriptor) => ({

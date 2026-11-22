@@ -134,7 +134,7 @@ describe("language files", () => {
     const quiz = createQuiz({
       config: {
         languageDefault: "EN",
-        syncPropertiesWithTranslations: true,
+        syncAll: true,
         addMissingSectionScreens: false,
       },
     });

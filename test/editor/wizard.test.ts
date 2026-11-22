@@ -1,6 +1,14 @@
 /** The wizard in a real DOM: it draws, it adds a slide, it edits the text. */
 
-import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test } from "bun:test";
+import {
+  afterAll,
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  test,
+} from "bun:test";
 import { mountEditor, type MountedEditor } from "../../src/editor/mount";
 import { installDom, type TestDom } from "../ui/dom";
 

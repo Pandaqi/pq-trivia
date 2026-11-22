@@ -31,11 +31,6 @@
   }
 }
 
-.pq-quiz button:disabled {
-  opacity: 0.45;
-  cursor: default;
-}
-
 /* Controls stay small, pinned to the bottom, out of the way. */
 .pq-toolbar {
   margin-top: auto;
@@ -383,7 +378,7 @@
 
 /* The panel's own title, louder than the sections underneath it. */
 .pq-settings-title {
-  font-size: var(--pq-text-lg, 1.35rem);
+  font-size: var(--pq-text-lg);
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -410,13 +405,17 @@
   padding: var(--pq-gap) var(--pq-space) var(--pq-space);
 }
 
-.pq-settings-group {
+.pq-settings-group,
+.pq-settings-section {
   position: relative;
-  display: block;
   min-width: 0;
   margin: 0;
   padding: 0;
   border: 0;
+}
+
+.pq-settings-group {
+  display: block;
 
   /* One rhythm for every row. Fieldsets do not do grid in every browser. */
   > * + * {
@@ -424,9 +423,40 @@
   }
 }
 
+/* Every section folds. The summary is the heading and the whole click target. */
+.pq-settings-section > summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.pq-settings-section > summary::-webkit-details-marker {
+  display: none;
+}
+
+.pq-settings-section > summary::after {
+  content: "+";
+  margin-inline-start: auto;
+  font-family: var(--pq-font-label);
+  font-weight: 400;
+  opacity: 0.6;
+}
+
+.pq-settings-section[open] > summary::after {
+  content: "−";
+}
+
+.pq-settings-stack {
+  display: grid;
+  gap: var(--pq-gap);
+  margin-top: var(--pq-gap);
+}
+
 /* A section heading: bigger, bold, in ink, with a dotted rule under the lot. */
-.pq-settings-group legend {
-  display: block;
+.pq-settings-group legend,
+.pq-settings-section > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--pq-gap-sm);
   width: 100%;
   padding: 0 0 var(--pq-gap-sm);
   border-bottom: var(--pq-rule-dot);
@@ -625,4 +655,21 @@
   color: var(--pq-ink);
   font-weight: 600;
   text-align: left;
+}
+
+/* Host and player doors, in one row above the solo buttons. */
+.pq-live-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--pq-gap-sm);
+  margin: 0 auto;
+}
+
+.pq-live-actions:empty {
+  display: none;
+}
+
+.pq-live-actions button {
+  min-width: 9rem;
 }

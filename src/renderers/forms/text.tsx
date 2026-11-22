@@ -287,12 +287,12 @@ export function RangeInput(props: InputProps): JSX.Element {
 
 export function EstimateInput(props: InputProps): JSX.Element {
   const t = useT();
-  const { tolerance, unit } = props.screen;
+  const { range, unit } = props.screen;
   const hint =
-    tolerance === null
+    range === null
       ? null
-      : t("toleranceHint", {
-          tolerance,
+      : t("rangeHint", {
+          range,
           unit: unit ?? "",
         });
   return (

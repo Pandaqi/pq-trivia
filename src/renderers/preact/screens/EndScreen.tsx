@@ -8,30 +8,25 @@ import { Actions } from "../components/Actions";
 import { Inline } from "../components/Inline";
 import { Media } from "../components/Media";
 import { useT } from "../i18n";
-
-function allowed(buttons: readonly string[], id: string): boolean {
-  return buttons.length === 0 || buttons.includes(id);
-}
+import { quizButtons, showsButton } from "../toolbar";
 
 /** The way out of the end screen: back, answers, again, or the results. */
 function EndActions({
   quiz,
-  screen,
   canGrade,
 }: {
   readonly quiz: Quiz;
-  readonly screen: EndViewModel;
   readonly canGrade: boolean;
 }): JSX.Element {
   const t = useT();
   return (
     <>
-      {allowed(screen.buttons, "start") ? (
+      {showsButton(quizButtons(quiz), "start") ? (
         <button type="button" onClick={() => quiz.goToStart()}>
           {t("backToStart")}
         </button>
       ) : null}
-      {allowed(screen.buttons, "answers") ? (
+      {showsButton(quizButtons(quiz), "answers") ? (
         <button
           type="button"
           class="pq-primary"
@@ -44,7 +39,7 @@ function EndActions({
           {t("throughAnswers")}
         </button>
       ) : null}
-      {allowed(screen.buttons, "restart") ? (
+      {showsButton(quizButtons(quiz), "restart") ? (
         <button
           type="button"
           onClick={() => {
@@ -55,7 +50,7 @@ function EndActions({
           {t("playAgain")}
         </button>
       ) : null}
-      {canGrade && allowed(screen.buttons, "grade") ? (
+      {canGrade && showsButton(quizButtons(quiz), "grade") ? (
         <button type="button" onClick={() => quiz.showResults()}>
           {t("seeResults")}
         </button>
@@ -116,7 +111,7 @@ export function EndScreen({
       {quiz.config.disableUI === true ? null : (
         <footer class="pq-toolbar">
           <Actions quiz={quiz} />
-          <EndActions quiz={quiz} screen={screen} canGrade={canGrade} />
+          <EndActions quiz={quiz} canGrade={canGrade} />
         </footer>
       )}
     </main>

@@ -74,17 +74,26 @@ export interface QuizFileSearch {
   readonly base?: string;
   /** Folder inside the base, for example `questions/`. */
   readonly folder?: string;
-  /** Exact file names. The search stops at the first missing one. */
-  readonly filenames?: readonly string[];
-  /** Extensions to try, without the dot. */
+  /**
+   * Files to read, in order. An exact name, or a pattern with `*`:
+   * `questions-*.trivia` tries `questions-0.trivia`, `questions-1.trivia`, …
+   */
+  readonly questions?: readonly string[];
+  /** Extensions for a pattern that names none, without the dot. */
   readonly extensions?: readonly string[];
-  /** Prefix for the numbered probe: `questions-0.trivia`. */
-  readonly pattern?: string;
-  /** Stop probing after this many files. */
+  /** Stop a numbered probe after this many files. */
   readonly limit?: number;
 }
 
-/** Every listed name, up to the first one that does not answer. */
+const DEFAULT_EXTENSIONS: readonly string[] = ["trivia", "txt", "md"];
+
+function cleanExtensions(values: readonly string[] | undefined): string[] {
+  return (values ?? DEFAULT_EXTENSIONS)
+    .map((extension) => extension.trim().replace(/^\./, ""))
+    .filter((extension) => extension.length > 0);
+}
+
+/** Every exact name, up to the first one that does not answer. */
 async function readNamedFiles(
   names: readonly string[],
   load: (url: string) => Promise<string>,
@@ -101,28 +110,41 @@ async function readNamedFiles(
   return files;
 }
 
-/** The first extension that answers for this number, or null. */
-async function readNumberedFile(
+/** `questions-*.trivia` becomes questions-0.trivia, questions-1.trivia, … */
+async function readPattern(
   pattern: string,
-  index: number,
   extensions: readonly string[],
+  limit: number,
   load: (url: string) => Promise<string>,
   resolve: (name: string) => string,
-): Promise<QuizSourceFile | null> {
-  for (const extension of extensions) {
-    const name = `${pattern}-${index}.${extension}`;
-    try {
-      return { name, text: await load(resolve(name)) };
-    } catch {
-      // Try the next extension.
+): Promise<QuizSourceFile[]> {
+  const star = pattern.indexOf("*");
+  const prefix = pattern.slice(0, star);
+  const suffix = pattern.slice(star + 1);
+  const named = /\.[a-z0-9]+$/i.test(suffix);
+  const tries = named ? [""] : extensions.map((extension) => `.${extension}`);
+  const files: QuizSourceFile[] = [];
+  for (let index = 0; index < limit; index += 1) {
+    let found: QuizSourceFile | null = null;
+    for (const extension of tries) {
+      const name = `${prefix}${index}${suffix}${extension}`;
+      try {
+        found = { name, text: await load(resolve(name)) };
+        break;
+      } catch {
+        // Try the next extension.
+      }
     }
+    if (found === null) {
+      break;
+    }
+    files.push(found);
   }
-  return null;
+  return files;
 }
 
 /**
- * V2's auto-search: exact names, or `questions-0.trivia`, `questions-1` …
- * until a number is missing. Nothing is parsed here; a miss is just a miss.
+ * Exact names, or numbered patterns. Nothing is parsed here; a miss is a miss.
  */
 export async function findQuizFiles(
   search: QuizFileSearch,
@@ -134,32 +156,26 @@ export async function findQuizFiles(
     const path = `${folder}${name}`;
     return base.length === 0 ? path : new URL(path, base).href;
   };
-  const files: QuizSourceFile[] = [];
-  const names = (search.filenames ?? [])
+  const entries = (search.questions ?? [])
     .map((name) => name.trim())
     .filter((name) => name.length > 0);
+  const exact = entries.filter((name) => !name.includes("*"));
+  const patterns = entries.filter((name) => name.includes("*"));
+  const files: QuizSourceFile[] = [];
 
-  if (names.length > 0) {
-    return readNamedFiles(names, read, resolve);
+  if (exact.length > 0) {
+    files.push(...(await readNamedFiles(exact, read, resolve)));
   }
-
-  const extensions = (search.extensions ?? ["trivia", "txt", "md"])
-    .map((extension) => extension.trim().replace(/^\./, ""))
-    .filter((extension) => extension.length > 0);
-  const pattern = search.pattern ?? "questions";
-  const limit = search.limit ?? 50;
-  for (let index = 0; index < limit; index += 1) {
-    const found = await readNumberedFile(
-      pattern,
-      index,
-      extensions,
-      read,
-      resolve,
+  for (const pattern of patterns) {
+    files.push(
+      ...(await readPattern(
+        pattern,
+        cleanExtensions(search.extensions),
+        search.limit ?? 50,
+        read,
+        resolve,
+      )),
     );
-    if (found === null) {
-      break;
-    }
-    files.push(found);
   }
   return files;
 }

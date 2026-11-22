@@ -1,16 +1,40 @@
-/** The toolbar. V2's row of buttons, now a list you can pin in Settings. */
+/** One button list for the start screen, the end screen and the toolbar. */
 
 import type { Quiz } from "../../core/session/quiz";
 
-/** Start-screen `Buttons`: an empty list means every default button. */
-export function showsButton(buttons: readonly string[], id: string): boolean {
-  return buttons.length === 0 || buttons.includes(id);
+/**
+ * Screen buttons, not toolbar actions. A `Buttons` list that names none of
+ * these leaves the screens on their defaults, so an old `Toolbar => prev | next`
+ * file keeps its play buttons.
+ */
+const SCREEN_BUTTONS: readonly string[] = [
+  "play",
+  "answers",
+  "interactive",
+  "settings",
+  "start",
+  "restart",
+  "grade",
+];
+
+/** The one list. The host config wins over the Start block. */
+export function quizButtons(quiz: Quiz): readonly string[] {
+  const configured = quiz.config.buttons;
+  if (configured !== undefined && configured.length > 0) {
+    return configured;
+  }
+  return quiz.state.plan?.buttons ?? [];
 }
 
-/** `toolbar` unset means the default row. An empty list means no toolbar. */
-export function showsAction(quiz: Quiz, id: string): boolean {
-  const list = quiz.config.toolbar;
-  return list === undefined || list.includes(id);
+/** Start and end screens: an empty list means the default set. */
+export function showsButton(buttons: readonly string[], id: string): boolean {
+  if (buttons.length === 0) {
+    return true;
+  }
+  if (!buttons.some((entry) => SCREEN_BUTTONS.includes(entry))) {
+    return true;
+  }
+  return buttons.includes(id);
 }
 
 export interface ToolbarAction {
@@ -45,8 +69,10 @@ export const DEFAULT_TOOLBAR_ACTIONS: readonly string[] = [
   "next",
 ];
 
+/** The pinned actions. An empty list means the default row. */
 export function pinnedActions(quiz: Quiz): readonly string[] {
-  return quiz.config.toolbar ?? DEFAULT_TOOLBAR_ACTIONS;
+  const list = quizButtons(quiz);
+  return list.length === 0 ? DEFAULT_TOOLBAR_ACTIONS : list;
 }
 
 export const FONT_MIN = 0.5;

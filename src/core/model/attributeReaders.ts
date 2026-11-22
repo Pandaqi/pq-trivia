@@ -147,6 +147,32 @@ export function readEnum<T extends string>(
   return fallback;
 }
 
+/** An enum that may be absent. Null means the author did not choose. */
+export function readOptionalEnum<T extends string>(
+  attributes: readonly AstAttribute[],
+  key: string,
+  allowed: readonly T[],
+  diagnostics: Diagnostic[],
+  location: SourceLocation,
+): T | null {
+  const raw = firstAttributeValue(attributes, key);
+  if (raw === undefined) {
+    return null;
+  }
+  const value = coerceEnum(raw, allowed);
+  if (value !== undefined) {
+    return value;
+  }
+  diagnostics.push(
+    syntaxWarning(
+      DiagnosticCodes.InvalidValue,
+      `"${key}" has an unknown value "${raw}".`,
+      { location, suggestion: `Allowed: ${allowed.join(", ")}.` },
+    ),
+  );
+  return null;
+}
+
 /** A typo in `Steps` costs a step, so it is worth a word. */
 export function readSteps(
   attributes: readonly AstAttribute[],

@@ -1,21 +1,13 @@
 /*
- * High contrast — for a projector in a bright room, or a reader who needs it.
+ * High contrast, the extra rules.
+ *
+ * The palette lives in paper.base.css under `:root[data-pq-mode="high-contrast"]`,
+ * so there is one set of colours. The build copies that block to the top of the
+ * shipped file, which lets a plain page link this after paper.css and get the
+ * whole look without a data attribute.
+ *
  * Load after paper.css. Nothing changes but colour and weight.
  */
-
-:root {
-  --pq-ink: #000;
-  --pq-muted: #1f1f1f;
-  --pq-paper: #fff;
-  --pq-slide: #fff;
-  --pq-line: #000;
-  --pq-strip: #000;
-  --pq-strip-ink: #fff;
-  --pq-accent: #0033cc;
-  --pq-accent-ink: #fff;
-  --pq-right: #005c25;
-  --pq-wrong: #8a0000;
-}
 
 .pq-answer {
   border-width: 2px;

@@ -299,8 +299,7 @@ export function QuestionScreen({
           ) : null}
           {t("questionOf", { index: screen.number, total: screen.total })}
         </span>
-        {quiz.config.hideAuthor === true ||
-        (!quiz.config.showPropertiesWithoutDiversity && !screen.authorsDiverse)
+        {quiz.config.hideAuthor === true || !screen.authorsDiverse
           ? null
           : screen.authors.map((author) => (
               <span class="pq-meta-author">
@@ -308,9 +307,7 @@ export function QuestionScreen({
                 {author}
               </span>
             ))}
-        {quiz.config.hideCategory === true ||
-        (!quiz.config.showPropertiesWithoutDiversity &&
-          !screen.categoriesDiverse)
+        {quiz.config.hideCategory === true || !screen.categoriesDiverse
           ? null
           : screen.categories.map((category) => (
               <span class="pq-meta-category">
@@ -318,8 +315,8 @@ export function QuestionScreen({
                 {category}
               </span>
             ))}
-        {quiz.config.hideScore === true ||
-        (quiz.config.hideScoreOnAnswers === true && screen.revealed) ? null : (
+        {quiz.config.hidePoints === true ||
+        (quiz.config.hidePoints === "answers" && screen.revealed) ? null : (
           <span class="pq-points">
             {iconFor("⭐")}
             {t("pointsLabel", {

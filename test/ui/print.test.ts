@@ -10,6 +10,7 @@ import {
   mountPrintSheet,
   type MountedPrintSheet,
 } from "../../src/renderers/preact/print/mountPrint";
+import { ScreenKind } from "../../src/core/session/viewModel";
 import { Quiz } from "../../src/renderers/preact/quiz";
 import { installDom, settleDom, type TestDom } from "./dom";
 
@@ -59,6 +60,12 @@ Media => map.png { alt="A band diagram" }
 Parts => open: Band: 2 | open: Singer: 1
 Answers => The Beatles || Paul McCartney
 Type => Parts
+
+Question => Pick a colour.
+Answers => Red | Green | Blue
+Type => Choice
+Correct => Green
+AnswersOrder => shuffle
 `;
 
 let dom: TestDom;
@@ -165,6 +172,27 @@ describe("print options", () => {
         page.querySelector(".pq-split-right .pq-media img"),
       ).not.toBeNull();
     }
+  });
+
+  test("a shuffled choice prints in the screen's order", () => {
+    const page = pageFor("Pick a colour.");
+    const printed = [...page.querySelectorAll(".pq-answer-text")].map(
+      (node) => node.textContent?.trim() ?? "",
+    );
+    const index =
+      quiz.state.plan?.questions.findIndex(
+        (question) => question.text[0]?.text === "Pick a colour.",
+      ) ?? -1;
+    expect(index).toBeGreaterThanOrEqual(0);
+    quiz.goTo(index);
+    const screen = quiz.currentScreen();
+    expect(screen?.kind).toBe(ScreenKind.Question);
+    const expected =
+      screen?.kind === ScreenKind.Question
+        ? screen.answers.map((answer) => answer.text)
+        : [];
+    expect(printed).toEqual(expected);
+    expect(printed).not.toEqual(["Red", "Green", "Blue"]);
   });
 
   test("the answer sheet fills in the structured answers", () => {

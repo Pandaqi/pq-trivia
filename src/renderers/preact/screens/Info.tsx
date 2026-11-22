@@ -18,34 +18,30 @@ function bubbleId(): string {
   return `pq-bubble-${seed}`;
 }
 
-/** A group heading, its "?" and the note behind it. */
-export function GroupHead({
-  label,
-  note,
-}: {
-  readonly label: string;
-  readonly note: string;
-}): JSX.Element {
+/** The small "?" and the note behind it. */
+function InfoButton({ note }: { readonly note: string }): JSX.Element {
   const t = useT();
   const button = useRef<HTMLButtonElement>(null);
   const id = useMemo(bubbleId, []);
   const [open, setOpen] = useState(false);
   return (
     <>
-      <legend>
-        {label}
-        <button
-          ref={button}
-          type="button"
-          class="pq-info-button"
-          aria-expanded={open}
-          aria-label={t("moreInfo")}
-          aria-describedby={open ? id : undefined}
-          onClick={() => setOpen(!open)}
-        >
-          ?
-        </button>
-      </legend>
+      <button
+        ref={button}
+        type="button"
+        class="pq-info-button"
+        aria-expanded={open}
+        aria-label={t("moreInfo")}
+        aria-describedby={open ? id : undefined}
+        onClick={(event) => {
+          // Inside a <summary>, a click would fold the section as well.
+          event.preventDefault();
+          event.stopPropagation();
+          setOpen(!open);
+        }}
+      >
+        ?
+      </button>
       {open ? (
         <Bubble
           anchor={button}
@@ -55,6 +51,30 @@ export function GroupHead({
         />
       ) : null}
     </>
+  );
+}
+
+/**
+ * One foldable section. Open by default: folding is a choice, not a hiding
+ * place. The summary is the heading, so the whole line is the click target.
+ */
+export function SettingsSection({
+  label,
+  note,
+  children,
+}: {
+  readonly label: string;
+  readonly note?: string;
+  readonly children: ComponentChildren;
+}): JSX.Element {
+  return (
+    <details class="pq-settings-section" open>
+      <summary>
+        {label}
+        {note === undefined ? null : <InfoButton note={note} />}
+      </summary>
+      <div class="pq-settings-stack">{children}</div>
+    </details>
   );
 }
 

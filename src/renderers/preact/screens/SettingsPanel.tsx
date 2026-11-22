@@ -1,38 +1,14 @@
 /**
  * One settings panel, reachable from every screen.
  *
- * Order, rounds, colour mode, sound and pinned buttons. Everything here is also
- * a `QuizConfig` key, so code can do the same thing without a click. Exports
- * have their own panel next door.
+ * Every group folds, and every group does one thing. Print, exports and the
+ * quiz file live here too, so no setting is behind three slides and a screen
+ * you have to reach first.
  */
 
 import type { JSX } from "preact";
 import { useEffect, useState } from "preact/hooks";
 
-/**
- * The button that opens this panel. It lives in the question strip and floats
- * in the corner everywhere else, so it is one component with one look.
- */
-export function SettingsToggle({
-  open,
-  onToggle,
-  label,
-}: {
-  readonly open: boolean;
-  readonly onToggle: () => void;
-  readonly label: string;
-}): JSX.Element {
-  return (
-    <button
-      type="button"
-      class="pq-settings-toggle"
-      aria-expanded={open}
-      onClick={onToggle}
-    >
-      {label}
-    </button>
-  );
-}
 import {
   AnswerLabels,
   ThemeMode,
@@ -43,7 +19,8 @@ import { bubbleIsOpen, dismissBubbles } from "../../../shared/bubble";
 import { PlayMode } from "../../../core/session/session";
 import { TeamSetup } from "../components/Teams";
 import { ExportPanel } from "./ExportPanel";
-import { GroupHead, HoverNote } from "./Info";
+import { HoverNote, SettingsSection } from "./Info";
+import { InsertQuizFile, ThemePicker } from "./StartScreen";
 import {
   setThemeMode,
   storedThemeMode,
@@ -55,6 +32,7 @@ import {
 import { useT } from "../i18n";
 import { pinnedActions, TOOLBAR_ACTIONS } from "../toolbar";
 import { KeyMapPanel } from "../../forms/KeyMapPanel";
+import { PlaySettings } from "../../settings/PlaySettings";
 import {
   setStoredUiLanguage,
   storedUiLanguage,
@@ -151,8 +129,7 @@ export function SettingsPanel({
 
   return (
     <>
-      <fieldset class="pq-settings-group" aria-label={t("settingsLanguage")}>
-        <legend>{t("settingsLanguage")}</legend>
+      <SettingsSection label={t("settingsLanguage")}>
         {quizLanguages.length === 0 ? null : (
           <label class="pq-field">
             <span class="pq-field-label">{t("quizLanguage")}</span>
@@ -193,17 +170,15 @@ export function SettingsPanel({
             ))}
           </select>
         </label>
-      </fieldset>
+      </SettingsSection>
 
       {teamsOn ? (
-        <fieldset class="pq-settings-group" aria-label={t("teams")}>
-          <GroupHead label={t("teams")} note={t("teamsNote")} />
+        <SettingsSection label={t("teams")} note={t("teamsNote")}>
           <TeamSetup quiz={quiz} onStart={startTeams} />
-        </fieldset>
+        </SettingsSection>
       ) : null}
 
-      <fieldset class="pq-settings-group" aria-label={t("settingsOrder")}>
-        <GroupHead label={t("settingsOrder")} note={t("orderNote")} />
+      <SettingsSection label={t("settingsOrder")} note={t("orderNote")}>
         <label class="pq-field">
           <span class="pq-field-label">{t("seed")}</span>
           <input
@@ -242,14 +217,13 @@ export function SettingsPanel({
         >
           {t("applyOrder")}
         </button>
-      </fieldset>
+      </SettingsSection>
 
       {available.length === 0 ? null : (
-        <fieldset class="pq-settings-group" aria-label={t("settingsRounds")}>
-          <GroupHead
-            label={t("settingsRounds")}
-            note={t("settingsRoundsNote")}
-          />
+        <SettingsSection
+          label={t("settingsRounds")}
+          note={t("settingsRoundsNote")}
+        >
           {available.map((round) => (
             <label class="pq-check" key={round.id}>
               <input
@@ -263,11 +237,10 @@ export function SettingsPanel({
             </label>
           ))}
           {emptyNote}
-        </fieldset>
+        </SettingsSection>
       )}
 
-      <fieldset class="pq-settings-group">
-        <legend>{t("settingsAppearance")}</legend>
+      <SettingsSection label={t("settingsAppearance")}>
         <HoverNote text={t("settingsLayoutNote")}>
           <label class="pq-field">
             <span class="pq-field-label">{t("settingsLayout")}</span>
@@ -304,29 +277,10 @@ export function SettingsPanel({
             <option value={ThemeMode.HighContrast}>{t("themeContrast")}</option>
           </select>
         </label>
-        <label class="pq-check">
-          <input
-            type="checkbox"
-            checked={sound}
-            onChange={(event) => {
-              setSound(event.currentTarget.checked);
-              quiz.configure({ timerSound: event.currentTarget.checked });
-            }}
-          />
-          {t("beep")}
-        </label>
-        <label class="pq-check">
-          <input
-            type="checkbox"
-            checked={sources}
-            onChange={(event) => {
-              setSources(event.currentTarget.checked);
-              quiz.configure({ showSources: event.currentTarget.checked });
-            }}
-          />
-          {t("showSources")}
-        </label>
         <ThemeAuditToggle quiz={quiz} />
+      </SettingsSection>
+
+      <SettingsSection label={t("settingsAnswers")}>
         <label class="pq-field">
           <span class="pq-field-label">{t("answerLabels")}</span>
           <select
@@ -371,12 +325,38 @@ export function SettingsPanel({
           />
           {t("questionTypeHints")}
         </label>
-      </fieldset>
+        <label class="pq-check">
+          <input
+            type="checkbox"
+            checked={sources}
+            onChange={(event) => {
+              setSources(event.currentTarget.checked);
+              quiz.configure({ showSources: event.currentTarget.checked });
+            }}
+          />
+          {t("showSources")}
+        </label>
+      </SettingsSection>
+
+      <SettingsSection label={t("settingsSound")}>
+        <label class="pq-check">
+          <input
+            type="checkbox"
+            checked={sound}
+            onChange={(event) => {
+              setSound(event.currentTarget.checked);
+              quiz.configure({ timerSound: event.currentTarget.checked });
+            }}
+          />
+          {t("beep")}
+        </label>
+      </SettingsSection>
+
+      <PlaySettings quiz={quiz} />
 
       <KeyMapPanel quiz={quiz} />
 
-      <fieldset class="pq-settings-group" aria-label={t("toolbar")}>
-        <GroupHead label={t("toolbar")} note={t("toolbarNote")} />
+      <SettingsSection label={t("toolbar")} note={t("toolbarNote")}>
         {TOOLBAR_ACTIONS.filter(
           (action) =>
             action.id !== "reveal" || quiz.config.allowReveal !== false,
@@ -392,7 +372,7 @@ export function SettingsPanel({
                     ? [...pinned, action.id]
                     : pinned.filter((id) => id !== action.id);
                   setPinned(next);
-                  quiz.configure({ toolbar: next });
+                  quiz.configure({ buttons: next });
                 }}
               />
               {t(checked ? "unpin" : "pin", {
@@ -415,7 +395,14 @@ export function SettingsPanel({
             {t("pin", { label: action.label })}
           </label>
         ))}
-      </fieldset>
+      </SettingsSection>
+
+      <SettingsSection label={t("settingsFile")}>
+        <div class="pq-insert">
+          <InsertQuizFile quiz={quiz} />
+          <ThemePicker quiz={quiz} />
+        </div>
+      </SettingsSection>
 
       <ExportPanel quiz={quiz} />
 

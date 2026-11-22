@@ -68,6 +68,8 @@ for (const step of STEPS) {
 // A package that promises these doors must contain the files behind them.
 const required = [
   join(DIST, "editor.js"),
+  join(DIST, "index.html"),
+  join(DIST, "pq-trivia.min.js"),
   join(DIST, "themes", "Figtree-OFL.txt"),
   join(DIST, "themes", "paper.css"),
   join(ROOT, "dist", "types", "entries", "player.d.ts"),
@@ -98,8 +100,12 @@ console.log(`Checksums: dist/v3/SHA256SUMS (${files.length} files).`);
 console.log("");
 console.log("Left for a human:");
 console.log("  1. Add NPM_TOKEN to the repository secrets.");
-console.log("     Granular token, read and write on the @pandaqi scope, bypass 2FA.");
+console.log(
+  "     Granular token, read and write on the @pandaqi scope, bypass 2FA.",
+);
 console.log(`  2. git tag v${version} && git push --tags`);
-console.log("  3. The tag workflow publishes with bun and creates the release.");
+console.log(
+  "  3. The tag workflow publishes with bun and creates the release.",
+);
 console.log("  4. bun run docs:build, then deploy docs/.vitepress/dist.");
 console.log("  5. Announce it. Tell the store. Update the gallery.");

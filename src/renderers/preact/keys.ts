@@ -24,7 +24,7 @@ export function isTyping(target: EventTarget | null): boolean {
 
 export type Action = (quiz: Quiz) => void;
 
-/** V2's keys, with `hotkeys` and `hotkeysForbidden` on top. */
+/** V2's keys, with `hotkeys` on top. An empty list switches an action off. */
 export const DEFAULT_KEYS: Readonly<Record<string, readonly string[]>> = {
   // Exactly V2's keys. Hands already know them.
   next: ["ArrowRight", "ArrowUp"],
@@ -88,16 +88,13 @@ function canonicalAction(raw: string): string | null {
 export function effectiveKeys(
   config: Quiz["config"],
 ): Map<string, readonly string[]> {
-  const forbidden = new Set(config.hotkeysForbidden ?? []);
   const out = new Map<string, readonly string[]>();
   for (const [name, keys] of Object.entries(DEFAULT_KEYS)) {
-    if (!forbidden.has(name)) {
-      out.set(name, keys);
-    }
+    out.set(name, keys);
   }
   for (const [raw, keys] of Object.entries(config.hotkeys ?? {})) {
     const name = canonicalAction(raw);
-    if (name === null || forbidden.has(name) || forbidden.has(raw)) {
+    if (name === null) {
       continue;
     }
     const values = (typeof keys === "string" ? [keys] : keys).filter(

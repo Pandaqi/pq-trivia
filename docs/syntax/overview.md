@@ -32,6 +32,12 @@ Any global setting also works here: `MediaFormats => jpg | png`,
 Code wins over the file. Pass the same key to `new Quiz({ ... })` and your value
 is used.
 
+## The seed
+
+`Seed => vinyl-night` fixes the order. The same text and the same seed build the
+same plan: same rounds, same questions, same variants. Print and export read
+that plan, so the paper matches the screen.
+
 ## A question
 
 ```txt
@@ -106,7 +112,7 @@ Pick one with `Type =>`. Without it, one answer is open and several are choice.
 | `Choice`         | several answers                          | pick one                                 |
 | `List`           | several answers                          | type them, any order                     |
 | `Range`          | one number                               | type a number                            |
-| `Estimate`       | one number, `Tolerance => 500`           | guess, close counts                      |
+| `Estimate`       | one number, `Range => 500`               | guess, close counts                      |
 | `Sort`           | answers in the right order               | reorder all of them                      |
 | `Rank`           | answers in the right order               | reorder, points per neighbouring pair    |
 | `Match`          | `left ~ right`                           | connect the pairs                        |
@@ -131,16 +137,17 @@ Type => Range
 Range => 0
 ```
 
-`Range => 2` accepts 1987 to 1991. `Type => Range` is implied by `Range`.
+`Range => 2` accepts 1987 to 1991. `Type => Range` is implied by `Range`, but
+an explicit `Type` wins.
 
-For a guess with a wider margin, use `Estimate`. `Tolerance` is the margin.
-`Unit` is printed next to the number and never graded.
+For a guess with a wider margin, use `Estimate`. It takes the same `Range`
+margin. `Unit` is printed next to the number and never graded.
 
 ```txt
 Question => How far away is the moon?
 Answers => 384400
 Type => Estimate
-Tolerance => 500
+Range => 500
 Unit => km
 ```
 
@@ -488,7 +495,9 @@ MediaOrder => keep
 `HiddenAtPlay` keeps a block out of the plan without deleting it.
 `HiddenAtExport` leaves it out of exports. `PlaceAt`, `PlaceBefore` and
 `PlaceAfter` fix the order. `AnswersOrder` and `MediaOrder` take `keep` or
-`shuffle`.
+`shuffle`. A question's own order wins over the quiz-wide shuffle, so one
+question can keep its answers while the rest move. Answer order follows the
+question, not the seed, so it stays the same in every export.
 
 ## Comments
 

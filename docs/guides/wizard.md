@@ -2,6 +2,8 @@
 
 Write a whole quiz in the page. No Notepad open on the other screen.
 
+![The wizard: slides on the left, the quiz preview on the right.](/screenshots/06-wizard.png)
+
 The wizard is its own bundle. A normal build leaves it out, so a player page
 never downloads an authoring tool.
 
@@ -43,8 +45,8 @@ bundle also exports `mountQuizWizard`.
 | Syntax        | This block, or the whole file, exactly as written             |
 | Preview       | The real player, running on the current text                  |
 
-The text is the model. A form edit rewrites that block's text. A text edit
-reparses, and the forms follow. There is no hidden state to lose.
+A form edit rewrites that block's text. A text edit reparses, and the forms
+follow. Nothing is stored anywhere else.
 
 The preview is the real player, loaded as its own chunk the first time you open
 it. `editor.js` stays small. Pass `previewOpen: false` to start with that pane

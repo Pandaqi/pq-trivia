@@ -3,9 +3,24 @@
 PQ-Trivia is a JavaScript file and a quiz text file. No account, no server, no
 separate CSS.
 
+## Two files, no install
+
+Download two files from the latest release:
+
+- [`pq-trivia.min.js`](https://github.com/Pandaqi/pq-trivia/releases/latest/download/pq-trivia.min.js)
+- [`index.html`](https://github.com/Pandaqi/pq-trivia/releases/latest/download/index.html)
+
+Put them in one folder and open `index.html`. The starter page opens on an empty
+quiz and offers **Insert a quiz file**. Pick one, or write the quiz in the page.
+Nothing else is needed.
+
+`index.html` is tracked in this repo and every `bun run build` copies it to
+`dist/v3/`, so a local build gives you the same pair.
+
 ## One file
 
-Download [`pq-trivia.min.js`](https://github.com/Pandaqi/pq-trivia/releases/latest/download/pq-trivia.min.js)
+Already have a page? Download
+[`pq-trivia.min.js`](https://github.com/Pandaqi/pq-trivia/releases/latest/download/pq-trivia.min.js)
 from the latest release, or run `bun run build` in this repo and take it from
 `dist/v3/`. Put it next to your `index.html`:
 
@@ -18,8 +33,8 @@ from the latest release, or run `bun run build` in this repo and take it from
 <script src="pq-trivia.min.js"></script>
 ```
 
-Open the page. That is the whole setup, `file://` included. The theme, the print
-sheet and the live code are inside the bundle, Trystero too.
+Open the page and it plays, `file://` included. The theme, the print sheet and
+the live code are inside the bundle, Trystero too.
 
 The QR encoder is the one optional second file. Put
 [`pq-qr.min.js`](https://github.com/Pandaqi/pq-trivia/releases/latest/download/pq-qr.min.js)
@@ -39,6 +54,7 @@ hold the same files:
 | File                       | Use                                                  |
 | -------------------------- | ---------------------------------------------------- |
 | `pq-trivia.min.js`         | One `<script>` tag. Theme and print inside.          |
+| `index.html`               | Empty starter page. Open it, then insert a quiz.     |
 | `pq-qr.min.js`             | QR encoder, loaded on demand by the one-file bundle. |
 | `player.js`                | ES module: core plus the Preact player.              |
 | `core.js`                  | Parser, model, plan, session, grading. No DOM.       |

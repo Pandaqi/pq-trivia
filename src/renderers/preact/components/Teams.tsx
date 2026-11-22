@@ -123,7 +123,7 @@ export function Scoreboard({
 }): JSX.Element | null {
   const t = useT();
   // A hidden score is hidden everywhere, the team board included.
-  const standings = quiz.config.hideScore === true ? [] : quiz.standings();
+  const standings = quiz.config.hidePoints === true ? [] : quiz.standings();
   if (standings.length === 0 || standings.every((row) => row.points === 0)) {
     return null;
   }

@@ -3,38 +3,34 @@
 ![Example screenshot of a quiz.](pq-trivia-header.webp)
 
 [![CI](https://github.com/Pandaqi/pq-trivia/actions/workflows/ci.yml/badge.svg)](https://github.com/Pandaqi/pq-trivia/actions/workflows/ci.yml)
+[![npm version](https://img.shields.io/npm/v/@pandaqi/pq-trivia?color=6f4b98)](https://www.npmjs.com/package/@pandaqi/pq-trivia)
 [![License: MIT](https://img.shields.io/badge/license-MIT-6f4b98)](LICENSE)
+[![Docs](https://img.shields.io/badge/docs-pandaqi.github.io-6f4b98)](https://pandaqi.github.io/pq-trivia/)
 
 Write a quiz as plain text. Play it in a browser, print it, or grade it.
 
-- Quizzes are text files with a syntax that reads like English.
+- A quiz is a text file you can email.
 - No account, no backend, no build step.
-- Pub quizzes, classrooms, trivia nights. Whatever you need it for.
+- For pub quizzes and classrooms.
 
-V3 adds a visual quiz editor, phones-in-the-room live mode, more question types
-and more languages. V2 files still parse.
+V3 adds a visual editor and live rooms where phones join by code. V2 files still
+parse.
 
-## Twenty-second start
+![Start screen with Go live and Join live.](docs/public/screenshots/01-start.png)
 
-Download [`pq-trivia.min.js`](https://github.com/Pandaqi/pq-trivia/releases/latest/download/pq-trivia.min.js), the one-file bundle. Or take the package: `bun add @pandaqi/pq-trivia`.
+## Start with two files
 
-Create an `index.html` next to it:
+Download two files from the [latest release](https://github.com/Pandaqi/pq-trivia/releases/latest):
 
-```html
-<script id="quiz-text" type="text/plain">
-  Title => Friday Night
-  Seed => quiz-night
+- [`pq-trivia.min.js`](https://github.com/Pandaqi/pq-trivia/releases/latest/download/pq-trivia.min.js) — the one-file bundle.
+- [`index.html`](https://github.com/Pandaqi/pq-trivia/releases/latest/download/index.html) — an empty starter page.
 
-  Question => Which superhero is called the Man of Steel?
-  Answers => Superman | Batman | Spider-Man
-  Type => Choice
-  Correct => Superman
-  Explanation => Clark Kent, mild-mannered reporter.
-</script>
-<script src="pq-trivia.min.js"></script>
-```
+Put them in one folder and open `index.html`. The page loads, says the quiz is
+empty, and offers **Insert a quiz file**. Pick a `.trivia` file, or write the
+quiz into the page. That is a quiz.
 
-Double-click the file. That is a quiz.
+The same `index.html` sits in `dist/v3/` after `bun run build`, ready to copy.
+Prefer a package? `bun add @pandaqi/pq-trivia`.
 
 **Hosting it?** Put only what you need on the server, and use the element:
 
@@ -49,20 +45,47 @@ Those two files are `dist/v3/player.js` and `dist/v3/themes/paper.css` after a
 local `bun run build`. Copy them next to the page. From the package, the same
 doors are `@pandaqi/pq-trivia` and `@pandaqi/pq-trivia/themes/paper.css`.
 
-## What it does
+## Screenshots
 
-|              |                                                                    |
-| ------------ | ------------------------------------------------------------------ |
-| **Play**     | Interactive, graded, results, review, resume. Keyboard first.       |
-| **Print**    | Whole quiz, answer sheet, answer form, grade table, flash cards.    |
-| **Types**    | Open, choice, list, range, estimate, sort, rank, match, cloze, matrix, parts, classification, diagram, hotspot, odd one out. |
-| **Languages**| One file per language, shared IDs or order, eight UI languages.       |
-| **Looks**    | Paper theme, theme folders, fonts, backgrounds, tokens, animation.  |
-| **Offline**  | One folder on a USB stick. `file://` with no network.               |
-| **Live**     | Phones join by code. Bundled, off by default.                       |
-| **Exports**  | Embedded JSON, standalone HTML, GIFT, QTI, CSV.                     |
-| **Tools**    | Validate, format, migrate, pack, encrypt, grade. Bun only.          |
-| **Author**   | The wizard: slides, forms, Trivia Syntax and a preview in one page. |
+|                                                              |                                                         |
+| ------------------------------------------------------------ | ------------------------------------------------------- |
+| ![A choice question](docs/public/screenshots/03-question.png) | ![A sort question](docs/public/screenshots/04-types.png) |
+| A choice question, with points, confidence and a keyboard path. | Sorting: drag, or use the arrow keys.                  |
+
+The starter page is one script tag. It opens on an empty quiz, ready for a file:
+
+![The starter page](docs/public/screenshots/07-template.png)
+
+Live mode is in the same file. Press **Go live** for the room and the QR, or
+**Join live** on a phone to type the code:
+
+|                                                       |                                                     |
+| ----------------------------------------------------- | --------------------------------------------------- |
+| ![Live host lobby](docs/public/screenshots/05-live.png) | ![Join a live quiz](docs/public/screenshots/02-join.png) |
+| The host: room code, QR, roster, reveal mode.          | A player: a code, a name, and in.                    |
+
+The wizard edits the same plain text with slides, forms and a live preview:
+
+![The wizard](docs/public/screenshots/06-wizard.png)
+
+## Features
+
+|               |                                                                                                                    |
+| ------------- | ------------------------------------------------------------------------------------------------------------------ |
+| **Play**      | Interactive, graded, results, review, resume. Keyboard first.                                                      |
+| **Print**     | Whole quiz, answer sheet, answer form, grade table, flash cards. Same order as the screen.                         |
+| **Types**     | Open, choice, list, range, estimate, sort, rank, match, cloze, matrix, parts, classification, diagram, hotspot, odd one out. |
+| **Languages** | One file per language, shared IDs or order, eight UI languages.                                                    |
+| **Looks**     | Paper theme, theme folders, fonts, backgrounds, tokens, animation.                                                 |
+| **Offline**   | One folder on a USB stick. `file://` with no network.                                                              |
+| **Live**      | Host and players use the same page. Phones join by code or QR.                                                     |
+| **Exports**   | Embedded JSON, standalone HTML, GIFT, QTI, CSV.                                                                    |
+| **Tools**     | Validate, format, migrate, pack, encrypt, grade. Bun only.                                                         |
+| **Author**    | The wizard: slides, forms, Trivia Syntax and a preview in one page.                                                |
+
+Print and every export read the same plan as the player. Give the quiz the same
+seed and the paper stays in step with the screen: same rounds, same questions,
+same answer order.
 
 ## Install
 
@@ -87,7 +110,8 @@ bun run build
 A build writes everything to `dist/v3/`; copy from there. `bun run build
 --languages nl` ships one interface language. `bun run build:editor` adds the
 wizard. Types land in `dist/types/`. Neither folder is in git: the release
-assets and the npm tarball carry the built files.
+assets and the npm tarball carry the built files. The starter `index.html` is
+the exception: it is tracked, and every build copies it into `dist/v3/`.
 
 The [install guide](docs/getting-started/install.md) has the three paths: one
 script tag, an ES module, or a package.
@@ -109,11 +133,11 @@ The docs are a VitePress site: `bun run docs:dev`.
 Runnable demos live in `examples/feature-demos/`: `index.html` links them all.
 `examples/quick-start-template/` is the smallest folder that works.
 
-| Folder                       | What                                                    |
-| ---------------------------- | ------------------------------------------------------- |
-| `dist/v3/`                   | Current. Built by `bun run build`, not in git.          |
-| [`dist/v2/`](dist/v2/)       | Frozen V2. `pq-trivia.min.js`, 108 KB. Works, unchanged. |
-| [`dist/v1-final/`](dist/v1-final/) | Older still.                                      |
+| Folder                            | What                                                     |
+| --------------------------------- | -------------------------------------------------------- |
+| `dist/v3/`                        | Current. Built by `bun run build`, not in git.           |
+| [`dist/v2/`](dist/v2/)            | Frozen V2. `pq-trivia.min.js`, 108 KB. Works, unchanged. |
+| [`dist/v1-final/`](dist/v1-final/) | Older still.                                            |
 
 V2 files parse unchanged. See [migrating from V2](docs/getting-started/migrating-from-v2.md).
 
@@ -122,7 +146,7 @@ V2 files parse unchanged. See [migrating from V2](docs/getting-started/migrating
 ```bash
 bun run check     # types
 bun run lint      # layers and hygiene
-bun test          # under a minute
+bun test          # about ten seconds
 bun run build
 bun run size      # budgets
 bun run bench     # 10k questions
@@ -134,7 +158,7 @@ Read `docs/` before changing anything. Read `CODING-STYLE.md` too.
 ## Built with
 
 Preact for the renderer. Trystero, bundled into the live build. VitePress for
-the docs. Nothing else.
+the docs. That is the list.
 
 ## License
 

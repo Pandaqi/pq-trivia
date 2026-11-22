@@ -3,7 +3,22 @@
 Host on the big screen. Players join by code. Answers come back, the host
 reveals, the leaderboard moves.
 
+![The host lobby: room code, QR, roster and reveal mode.](/screenshots/05-live.png)
+
 The live code lives in its own bundle. The default player does not contain it.
+The one-file build does, and that is the shortest path.
+
+## One page, two doors
+
+The one-file build shows both doors on the start screen. **Go live** opens the
+host: code, QR, roster. **Join live** opens a small card: type the code, type a
+name, in.
+
+![Join a live quiz: a code, a name, and a scan button.](/screenshots/02-join.png)
+
+The card can scan the QR in browsers that offer `BarcodeDetector` and a camera.
+Nothing extra is bundled for it: no detector, no hidden download. A browser
+without that API hides the scan button and the code does the job.
 
 ## The QR needs its encoder
 

@@ -46,6 +46,10 @@ import {
 } from "../multiplayer/transport/trystero";
 import type { RoomTransport } from "../multiplayer/transport/types";
 import { LiveRole } from "../multiplayer/types";
+import {
+  mountJoinDialog,
+  type MountedJoinDialog,
+} from "../multiplayer/ui/JoinDialog";
 import { mountLive, type MountedLive } from "../multiplayer/ui/mountLive";
 import { browserAnswerKey } from "../platform/answerKey";
 import {
@@ -193,19 +197,87 @@ export async function joinLive(
 }
 
 /**
- * The live button belongs on the start screen. A question slide is for
- * questions, not for re-opening a room halfway through the quiz.
+ * Open the join card: a code, a name, and the room. The card sits above the
+ * quiz, so a host can hand the same laptop to a player without a second file.
+ */
+export function openJoinDialog(options?: {
+  readonly quiz?: Quiz;
+}): MountedJoinDialog | null {
+  if (typeof document === "undefined") {
+    return null;
+  }
+  const overlay = document.createElement("div");
+  overlay.className = "pq-join-root";
+  document.body.append(overlay);
+  let dialog: MountedJoinDialog | null = null;
+  const close = (): void => {
+    dialog?.destroy();
+    overlay.remove();
+  };
+  dialog = mountJoinDialog({
+    target: overlay,
+    language: options?.quiz?.config.language ?? null,
+    onClose: close,
+    onJoin: (code, name) => {
+      close();
+      void joinAsPlayer(code, name, options?.quiz?.config.language ?? null);
+    },
+  });
+  return dialog;
+}
+
+/** A player on this page. The quiz steps aside; the room takes the screen. */
+async function joinAsPlayer(
+  code: string,
+  name: string,
+  language: string | null,
+): Promise<MountedLive | null> {
+  const target = liveTarget();
+  if (target === null) {
+    return null;
+  }
+  const mounted = mountLive({
+    target,
+    role: LiveRole.Player,
+    code: normalizeRoomCode(code),
+    name,
+    transport: await transportFor(),
+    joinLink: joinUrl(code),
+  });
+  const exit = document.createElement("button");
+  exit.type = "button";
+  exit.className = "pq-link";
+  exit.textContent = translator(language, LIVE_LOCALES)("liveBackToQuiz");
+  exit.addEventListener("click", () => backToQuiz(exit, mounted));
+  target.after(exit);
+  return mounted;
+}
+
+/**
+ * Both live buttons belong on the start screen. A question slide is for
+ * questions, not for re-opening a room or joining one halfway through.
  */
 function attachLiveAction(quiz: Quiz): void {
   let remove: (() => void) | null = null;
   const sync = (): void => {
-    const onStart = quiz.currentScreen()?.kind === ScreenKind.Start;
+    const onStart =
+      quiz.currentScreen()?.kind === ScreenKind.Start &&
+      (quiz.state.plan?.total ?? 0) > 0;
     if (onStart && remove === null) {
-      remove = quiz.actions.add({
+      const goLive = quiz.actions.add({
         id: "live",
         label: quiz.t("goLive"),
         run: () => void startLive({ quiz }),
       });
+      const joinLive = quiz.actions.add({
+        id: "join-live",
+        label: quiz.t("joinLive"),
+        run: () => void openJoinDialog({ quiz }),
+      });
+      remove = () => {
+        goLive();
+        joinLive();
+      };
       return;
     }
     if (!onStart && remove !== null) {
@@ -223,11 +295,10 @@ function boot(): void {
     return;
   }
   const source = document.getElementById("quiz-text");
+  // No quiz in the page is fine. An empty draft opens the start screen, which
+  // is where the buttons to insert a quiz file and a theme live.
   const text = source?.textContent ?? "";
   const join = codeFromUrl(location.search);
-  if (join === null && (source === null || text.trim().length === 0)) {
-    return;
-  }
   if (document.querySelector("pq-quiz") !== null) {
     return;
   }
@@ -266,8 +337,10 @@ const api = {
   createQuiz,
   mountQuiz,
   mountLive,
+  mountJoinDialog,
   startLive,
   joinLive,
+  openJoinDialog,
   createRoomCode,
   registerTrystero: registerTrysteroModule,
   defineQuizElement,

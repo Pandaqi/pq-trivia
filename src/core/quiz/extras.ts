@@ -18,6 +18,7 @@ import {
   parseLifeline,
 } from "../grading/aids";
 import { cleanTeamNames } from "../grading/teams";
+import { CONTENT_KEYS } from "../plan/contentKeys";
 import {
   eliminatedOf,
   elapsedOf,
@@ -38,7 +39,13 @@ import {
 import { visibleStepTotal } from "../model/steps";
 import { remainingOf } from "../session/timers";
 import type { AttemptJournal, AttemptRecord } from "../session/attempts";
-import type { OrderOptions, QuizApi, QuizConfig, QuizEventMap } from "./types";
+import type {
+  ConfigPatch,
+  OrderOptions,
+  QuizApi,
+  QuizConfig,
+  QuizEventMap,
+} from "./types";
 
 export interface ExtrasContext {
   readonly state: () => SessionState;
@@ -54,7 +61,7 @@ export interface ExtrasContext {
   readonly setSaved: (record: AttemptRecord | null) => void;
   readonly isRestricted: () => boolean;
   readonly config: () => QuizConfig;
-  readonly setConfig: (partial: Partial<QuizConfig>) => void;
+  readonly setConfig: (partial: ConfigPatch) => void;
   readonly applyOrder: (order: OrderOptions) => void;
   /** Rebuild models and plan after a content setting changed. */
   readonly refresh?: () => void;
@@ -96,31 +103,6 @@ type Extras = Pick<
   | "history"
   | "registerQuestionType"
 >;
-
-/** Settings that change which questions exist, or how they look on paper. */
-const CONTENT_KEYS: ReadonlySet<string> = new Set([
-  "include",
-  "exclude",
-  "groupBy",
-  "questionTypesAllowed",
-  "minAnswers",
-  "maxAnswers",
-  "minScore",
-  "maxScore",
-  "defaultScore",
-  "defaultAuthor",
-  "defaultCategory",
-  "title",
-  "filterSections",
-  "excludeSections",
-  "keepAnswerOrder",
-  "randomizeMedia",
-  "syncPropertiesWithTranslations",
-  "addMissingSectionScreens",
-  "allowTimerOnSections",
-  "addSecretThemeQuestions",
-  "disableTextFormatting",
-]);
 
 export function createExtras(ctx: ExtrasContext): Extras {
   const reveal = (): boolean => {
@@ -411,7 +393,7 @@ export function createExtras(ctx: ExtrasContext): Extras {
     };
   };
 
-  const configure = (partial: Partial<QuizConfig>): void => {
+  const configure = (partial: ConfigPatch): void => {
     const order: Record<string, unknown> = {};
     let orderChanged = false;
     let contentChanged = false;

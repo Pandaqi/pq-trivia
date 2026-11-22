@@ -4,12 +4,15 @@ import type { JSX } from "preact";
 import { parseInline } from "../../../core/format/inline";
 import { answerRefs, type AnswerRef } from "../../../core/model/answers";
 import {
+  orderedAnswerRefs,
+  sortStartRefs,
+} from "../../../core/values/answerView";
+import {
   expectedBuckets,
   expectedLabels,
 } from "../../../core/grading/interfaces";
 import { groupsForParts } from "../../../core/model/parts";
 import { QuestionType, type QuestionModel } from "../../../core/model/question";
-import { derivedRng, shuffleAway } from "../../../core/plan/shuffle";
 import { markOf } from "../../../core/values/marks";
 import { Inline } from "../components/Inline";
 
@@ -226,7 +229,7 @@ export function PrintOptions({
   readonly question: QuestionModel;
   readonly reveal: boolean;
 }): JSX.Element | null {
-  const refs = answerRefs(question);
+  const refs = orderedAnswerRefs(question);
   switch (question.type) {
     case QuestionType.Choice:
     case QuestionType.OddOneOut:
@@ -242,11 +245,7 @@ export function PrintOptions({
     case QuestionType.Rank:
       return (
         <Cards
-          refs={
-            reveal
-              ? refs
-              : shuffleAway(refs, derivedRng(question.id, "print-sort"))
-          }
+          refs={reveal ? answerRefs(question) : sortStartRefs(question)}
           reveal={reveal}
           labels={reveal ? "numbers" : null}
         />

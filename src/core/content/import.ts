@@ -300,7 +300,7 @@ function toBlock(
   }
   for (const [key, attribute] of [
     ["type", "Type"],
-    ["score", "Score"],
+    ["score", "Points"],
     ["difficulty", "Difficulty"],
     ["explanation", "Explanation"],
     ["comment", "Comment"],

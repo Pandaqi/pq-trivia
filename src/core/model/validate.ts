@@ -181,12 +181,12 @@ export function validateQuestion(question: QuestionModel): Diagnostic[] {
           ),
         );
       }
-      if (question.tolerance === null) {
+      if (question.range === null) {
         diagnostics.push(
           syntaxWarning(
             DiagnosticCodes.InvalidNumber,
-            "An estimate question has no Tolerance, so only the exact number counts.",
-            { location, suggestion: "Add `Tolerance => 2`." },
+            "An estimate question has no Range, so only the exact number counts.",
+            { location, suggestion: "Add `Range => 2`." },
           ),
         );
       }

@@ -14,6 +14,31 @@ import {
   type ToolbarAction,
 } from "../toolbar";
 
+/**
+ * The settings button. It joins the question strip and floats in the corner
+ * everywhere else, so it is one component with one look.
+ */
+export function SettingsToggle({
+  open,
+  onToggle,
+  label,
+}: {
+  readonly open: boolean;
+  readonly onToggle: () => void;
+  readonly label: string;
+}): JSX.Element {
+  return (
+    <button
+      type="button"
+      class="pq-settings-toggle"
+      aria-expanded={open}
+      onClick={onToggle}
+    >
+      {label}
+    </button>
+  );
+}
+
 interface ToolbarProps {
   readonly quiz: Quiz;
   readonly screen?: QuestionViewModel | undefined;

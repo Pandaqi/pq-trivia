@@ -1,11 +1,13 @@
 # Exporting
 
-Every export is a pure function. The plan is never mutated, and the author's
-order is never reshuffled.
+Every export reads the plan the player uses. Two exports of the same quiz with
+the same seed hold the same questions in the same order. Nothing reshuffles on
+its own.
 
 ## From the page
 
-The results screen downloads JSON or a handout. The toolbar prints.
+Settings has an **Export** section and a **Print** section, on any screen. The
+results screen keeps a Print button as a shortcut.
 
 ```js
 import {
@@ -56,6 +58,23 @@ bun run cli/index.ts build quiz.trivia --format csv  --out questions.csv
 | GIFT / QTI       | Moodle, Canvas, Blackboard          |
 | CSV              | Spreadsheets, Kahoot/Quizlet import |
 | Offline pack     | USB stick, `file://`                |
+
+## Paper matches the screen
+
+The print sheet is built from the plan, so the question order, the round order,
+the answer order and the shuffled media all match the quiz. Print the answer
+form before the quiz night and the letter boxes still match what people see.
+
+Two details worth knowing:
+
+- `AnswersOrder => shuffle` uses the question, not the seed. That question lists
+  its answers the same way under every seed, on screen and on paper.
+- Sort and rank print their starting shuffle on the form. The answer sheet
+  prints the correct order, because that sheet is the key.
+
+The seed is part of the plan, not of the export. Export from the quiz you just
+played and you get the order people saw. Change the seed in the header or the
+host config, and both the screen and the paper move together.
 
 ## Import
 

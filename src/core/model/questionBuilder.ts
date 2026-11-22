@@ -19,6 +19,7 @@ import {
   readDifficulty,
   readDuration,
   readEnum,
+  readOptionalEnum,
   readNumber,
   readScale,
   readSlider,
@@ -39,7 +40,6 @@ import {
   Direction,
   firstAttributeValue,
   GradingMode,
-  OrderMode,
   pluginIdOf,
   QuestionType,
   ScoringMethod,
@@ -189,11 +189,11 @@ export function createQuestion(
     score:
       readNumber(
         attributes,
-        "Score",
-        context.defaultScore,
+        "Points",
+        context.defaultPoints,
         diagnostics,
         location,
-      ) ?? context.defaultScore,
+      ) ?? context.defaultPoints,
     scoring: readEnum(
       attributes,
       "Scoring",
@@ -218,7 +218,6 @@ export function createQuestion(
       location,
     ),
     range: readNumber(attributes, "Range", null, diagnostics, location),
-    tolerance: readNumber(attributes, "Tolerance", null, diagnostics, location),
     unit: firstAttributeValue(attributes, "Unit") ?? null,
     slider: readSlider(attributes, diagnostics, location),
     negate: readBoolean(attributes, "Negate", false, diagnostics, location),
@@ -246,19 +245,17 @@ export function createQuestion(
     wager: readBoolean(attributes, "Wager", false, diagnostics, location),
     buzzer: readBoolean(attributes, "Buzzer", false, diagnostics, location),
     timerMs: readTimer(attributes, diagnostics, location),
-    answersOrder: readEnum(
+    answersOrder: readOptionalEnum(
       attributes,
       "AnswersOrder",
       ORDER_VALUES,
-      OrderMode.Keep,
       diagnostics,
       location,
     ),
-    mediaOrder: readEnum(
+    mediaOrder: readOptionalEnum(
       attributes,
       "MediaOrder",
       ORDER_VALUES,
-      OrderMode.Keep,
       diagnostics,
       location,
     ),

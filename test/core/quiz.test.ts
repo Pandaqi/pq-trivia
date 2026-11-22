@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { createQuiz } from "../../src/core/session/quiz";
+import { DEFAULT_SEED } from "../../src/core/plan/plan";
 import { PlayMode, SessionStatus } from "../../src/core/session/session";
 import { ScreenKind } from "../../src/core/session/viewModel";
 import { ResponseKind } from "../../src/core/session/responses";
@@ -152,8 +153,8 @@ describe("createQuiz", () => {
     const quiz = createQuiz({
       config: {
         include: { category: "history" },
-        minScore: 2,
-        maxScore: 3,
+        minPoints: 2,
+        maxPoints: 3,
         possibleAuthors: ["someone"],
       },
     });
@@ -242,11 +243,41 @@ describe("createQuiz", () => {
     quiz.destroy();
   });
 
-  test("an empty file is an error, not an empty quiz", async () => {
+  test("a seed is optional and hidden on the start screen when unset", async () => {
     const quiz = createQuiz();
-    await quiz.load({ type: "text", text: "\n\n// nothing here\n" });
-    expect(quiz.state.status).toBe(SessionStatus.Error);
-    expect(quiz.currentScreen()).toBeNull();
+    await quiz.load({ type: "text", text: "" });
+    expect(quiz.state.plan?.seed).toBe(DEFAULT_SEED);
+    expect(quiz.state.plan?.seedExplicit).toBe(false);
+    expect(quiz.currentScreen()).toMatchObject({
+      kind: ScreenKind.Start,
+      seed: "",
+    });
+    await quiz.load({ type: "text", text: "Seed => friday\n" });
+    expect(quiz.state.plan?.seedExplicit).toBe(true);
+    expect(quiz.currentScreen()).toMatchObject({ seed: "friday" });
+    quiz.destroy();
+  });
+
+  test("a second load drops the first file's problems", async () => {
+    const quiz = createQuiz();
+    await quiz.load({ type: "text", text: "" });
+    expect(
+      quiz.diagnostics().some((item) => item.message === "Quiz is empty."),
+    ).toBe(true);
+    await quiz.load({ type: "text", text: "Question => One\nAnswers => A\n" });
+    expect(
+      quiz.diagnostics().some((item) => item.message === "Quiz is empty."),
+    ).toBe(false);
+    quiz.destroy();
+  });
+
+  test("an empty file opens as an empty quiz, not an error", async () => {
+    const quiz = createQuiz();
+    await quiz.load({ type: "text", text: "Title => Draft\n" });
+    expect(quiz.state.status).toBe(SessionStatus.Ready);
+    expect(quiz.currentScreen()?.kind).toBe(ScreenKind.Start);
+    expect(quiz.state.plan?.total).toBe(0);
+    // The warning stays: an empty file usually means a forgotten question.
     expect(
       quiz
         .diagnostics()

@@ -104,14 +104,14 @@ describe("editor commands", () => {
   test("undo and redo walk the text", () => {
     const editor = store();
     const before = editor.snapshot().text;
-    setFieldValue(editor, 1, "Score", "2");
+    setFieldValue(editor, 1, "Points", "2");
     expect(editor.snapshot().text).not.toBe(before);
 
     editor.undo();
     expect(editor.snapshot().text).toBe(before);
 
     editor.redo();
-    expect(valuesFor(editor.snapshot(), 1, "Score")).toEqual(["2"]);
+    expect(valuesFor(editor.snapshot(), 1, "Points")).toEqual(["2"]);
   });
 
   test("a hand edit of the whole file reparse", () => {

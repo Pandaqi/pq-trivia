@@ -50,8 +50,16 @@ lines.push("");
 lines.push("| Header attribute | Config key | Value |");
 lines.push("| --- | --- | --- |");
 for (const row of CONFIG_HEADER_ROWS) {
-  lines.push(`| \`${row.attribute}\` | \`${row.key}\` | ${row.kind} |`);
+  const old =
+    (row.aliases ?? []).length === 0
+      ? ""
+      : ` (old: ${(row.aliases ?? []).map((name) => `\`${name}\``).join(", ")})`;
+  lines.push(`| \`${row.attribute}\`${old} | \`${row.key}\` | ${row.kind} |`);
 }
+lines.push("");
+lines.push(
+  "Old header names in the table still parse. New files should write the current name.",
+);
 lines.push("");
 lines.push(
   "`pairs` reads `Key = value` entries: `Include => Author = Pandaqi | Type = Choice`.",

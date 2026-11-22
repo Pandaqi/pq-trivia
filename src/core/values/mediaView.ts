@@ -3,6 +3,8 @@
  * needs a model or a DOM.
  */
 
+import { OrderMode, type QuestionModel } from "../model/question";
+import { derivedRng, shuffleWith } from "../plan/shuffle";
 import {
   mediaForConfig,
   type MediaDescriptor,
@@ -26,6 +28,16 @@ export interface MediaViewModel {
   readonly playLimit: number | null;
   /** Plays counted in this attempt. */
   readonly plays: number;
+}
+
+/** Media in the order the player sees it. Print follows the same stream. */
+export function orderedMedia<T>(
+  question: QuestionModel,
+  items: readonly T[],
+): readonly T[] {
+  return question.mediaOrder === OrderMode.Shuffle
+    ? shuffleWith(items, derivedRng(question.id, "media"))
+    : items;
 }
 
 export function toMediaViewModel(

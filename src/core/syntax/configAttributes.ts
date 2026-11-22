@@ -24,12 +24,16 @@ export enum ConfigValueKind {
   Boolean = "boolean",
   Duration = "duration",
   Pairs = "pairs",
+  /** `true` everywhere, `answers` only once revealed. */
+  Points = "points",
 }
 
 export interface ConfigHeaderRow {
   readonly attribute: string;
   readonly key: string;
   readonly kind: ConfigValueKind;
+  /** Old spellings. Still read, never written or printed. */
+  readonly aliases?: readonly string[];
 }
 
 /** A setting that has no honest text form, with the reason it stays in code. */
@@ -43,15 +47,13 @@ const row = (
   attribute: string,
   key: string,
   kind: ConfigValueKind,
-): ConfigHeaderRow => ({ attribute, key, kind });
+  aliases: readonly string[] = [],
+): ConfigHeaderRow => ({ attribute, key, kind, aliases });
 
 export const CONFIG_HEADER_ROWS: readonly ConfigHeaderRow[] = [
   // Order.
   row("ShuffleQuestions", "shuffleQuestions", ConfigValueKind.Boolean),
   row("ShuffleRounds", "shuffleRounds", ConfigValueKind.Boolean),
-  row("KeepQuestionOrder", "keepQuestionOrder", ConfigValueKind.Boolean),
-  row("KeepSectionOrder", "keepSectionOrder", ConfigValueKind.Boolean),
-  row("KeepAnswerOrder", "keepAnswerOrder", ConfigValueKind.Boolean),
   row("RandomizeMedia", "randomizeMedia", ConfigValueKind.Boolean),
 
   // Which questions make it into the quiz.
@@ -61,26 +63,32 @@ export const CONFIG_HEADER_ROWS: readonly ConfigHeaderRow[] = [
   row("QuestionTypesAllowed", "questionTypesAllowed", ConfigValueKind.List),
   row("FilterSections", "filterSections", ConfigValueKind.List),
   row("ExcludeSections", "excludeSections", ConfigValueKind.Boolean),
-  row("MinAnswers", "minAnswers", ConfigValueKind.Number),
-  row("MaxAnswers", "maxAnswers", ConfigValueKind.Number),
+  row(
+    "MinAnswersPerQuestion",
+    "minAnswersPerQuestion",
+    ConfigValueKind.Number,
+    ["MinAnswers"],
+  ),
+  row(
+    "MaxAnswersPerQuestion",
+    "maxAnswersPerQuestion",
+    ConfigValueKind.Number,
+    ["MaxAnswers"],
+  ),
 
-  // Scores and properties.
-  row("MinScore", "minScore", ConfigValueKind.Number),
-  row("MaxScore", "maxScore", ConfigValueKind.Number),
-  row("DefaultScore", "defaultScore", ConfigValueKind.Number),
-  row("HideScore", "hideScore", ConfigValueKind.Boolean),
-  row("HideScoreOnAnswers", "hideScoreOnAnswers", ConfigValueKind.Boolean),
+  // Points. `Score` stays for the total, never for one question.
+  row("MinPoints", "minPoints", ConfigValueKind.Number, ["MinScore"]),
+  row("MaxPoints", "maxPoints", ConfigValueKind.Number, ["MaxScore"]),
+  row("DefaultPoints", "defaultPoints", ConfigValueKind.Number, [
+    "DefaultScore",
+  ]),
+  row("HidePoints", "hidePoints", ConfigValueKind.Points, ["HideScore"]),
   row("DefaultAuthor", "defaultAuthor", ConfigValueKind.Text),
   row("PossibleAuthors", "possibleAuthors", ConfigValueKind.List),
   row("HideAuthor", "hideAuthor", ConfigValueKind.Boolean),
   row("DefaultCategory", "defaultCategory", ConfigValueKind.Text),
   row("PossibleCategories", "possibleCategories", ConfigValueKind.List),
   row("HideCategory", "hideCategory", ConfigValueKind.Boolean),
-  row(
-    "ShowPropertiesWithoutDiversity",
-    "showPropertiesWithoutDiversity",
-    ConfigValueKind.Boolean,
-  ),
 
   // Shape of the play.
   row(
@@ -103,11 +111,7 @@ export const CONFIG_HEADER_ROWS: readonly ConfigHeaderRow[] = [
     "disableTextFormatting",
     ConfigValueKind.Boolean,
   ),
-  row(
-    "SyncPropertiesWithTranslations",
-    "syncPropertiesWithTranslations",
-    ConfigValueKind.Boolean,
-  ),
+  row("SyncAll", "syncAll", ConfigValueKind.Boolean),
   row("LanguageDefault", "languageDefault", ConfigValueKind.Text),
 
   // Staged reveals, for a whole quiz at once.
@@ -133,9 +137,8 @@ export const CONFIG_HEADER_ROWS: readonly ConfigHeaderRow[] = [
   row("DisableKeys", "disableKeys", ConfigValueKind.Boolean),
   row("DisableUI", "disableUI", ConfigValueKind.Boolean),
   row("DisableTouch", "disableTouch", ConfigValueKind.Boolean),
-  row("HotkeysForbidden", "hotkeysForbidden", ConfigValueKind.List),
   row("AllowHotkeyMapping", "allowHotkeyMapping", ConfigValueKind.Boolean),
-  row("Toolbar", "toolbar", ConfigValueKind.List),
+  row("Buttons", "buttons", ConfigValueKind.List),
   row("AnswerLabels", "answerLabels", ConfigValueKind.Text),
   row("MetadataIcons", "metadataIcons", ConfigValueKind.Boolean),
   row("QuestionTypeHints", "questionTypeHints", ConfigValueKind.Boolean),
@@ -167,14 +170,7 @@ export const CONFIG_HEADER_ROWS: readonly ConfigHeaderRow[] = [
   row("SubFolderMedia", "subFolderMedia", ConfigValueKind.Text),
   row("SubFolderTheme", "subFolderTheme", ConfigValueKind.Text),
   row("SubFolderQuestions", "subFolderQuestions", ConfigValueKind.Text),
-  row("FilenamePattern", "filenamePattern", ConfigValueKind.Text),
-  row("Filenames", "filenames", ConfigValueKind.List),
-  row(
-    "AutoDiscoverQuestions",
-    "autoDiscoverQuestions",
-    ConfigValueKind.Boolean,
-  ),
-  row("FileExtensions", "fileExtensions", ConfigValueKind.List),
+  row("Questions", "questions", ConfigValueKind.List),
   row("BannerImage", "bannerImage", ConfigValueKind.Text),
   row("Icon", "icon", ConfigValueKind.Text),
 
@@ -249,18 +245,45 @@ export const CONFIG_CODE_ONLY = [
   },
 ] as const satisfies readonly CodeOnlyConfigRow[];
 
+/**
+ * Old header names that fold into the setting that replaced them. Still read,
+ * never written and never in the docs. An old file opens the same way.
+ */
+export const CONFIG_DEPRECATED_NAMES: readonly string[] = [
+  "KeepQuestionOrder",
+  "KeepSectionOrder",
+  "KeepAnswerOrder",
+  "HidePointsOnAnswers",
+  "HideScoreOnAnswers",
+  "HotkeysForbidden",
+  "SyncPropertiesWithTranslations",
+  "ShowPropertiesWithoutDiversity",
+  "Toolbar",
+  "FilenamePattern",
+  "Filenames",
+  "AutoDiscoverQuestions",
+  "FileExtensions",
+];
+
 export const CONFIG_HEADER_NAMES: readonly string[] = CONFIG_HEADER_ROWS.map(
   (row) => row.attribute,
 );
 
-function normalise(name: string): string {
+/** `maxscore`, `Max_Score` and `MaxScore` all point at `MaxPoints`. */
+export function normaliseConfigName(name: string): string {
   return name.replace(/[\s_-]/g, "").toLowerCase();
 }
 
-const BY_NAME = new Map<string, ConfigHeaderRow>();
-for (const row of CONFIG_HEADER_ROWS) {
-  BY_NAME.set(normalise(row.attribute), row);
-}
+/** Old header name to its current one. `MaxScore` still opens the same door. */
+export const CONFIG_HEADER_ALIASES: Readonly<Record<string, string>> =
+  Object.fromEntries(
+    CONFIG_HEADER_ROWS.flatMap((row) =>
+      (row.aliases ?? []).map((alias) => [
+        normaliseConfigName(alias),
+        row.attribute,
+      ]),
+    ),
+  );
 
 function truthy(value: string): boolean {
   const text = value.trim().toLowerCase();
@@ -347,10 +370,66 @@ export function parseHeaderConfig(
         }
         break;
       }
+      case ConfigValueKind.Points: {
+        const raw = (values[0] ?? "").trim().toLowerCase();
+        out[row.key] = raw === "answers" ? "answers" : truthy(raw);
+        break;
+      }
       case ConfigValueKind.Text:
       default:
         out[row.key] = (values[0] ?? "").trim();
         break;
+    }
+  }
+
+  // Old names, folded into the setting that replaced them.
+  if (truthy(valuesOf(header, "KeepQuestionOrder")[0] ?? "")) {
+    out["shuffleQuestions"] = false;
+  }
+  if (truthy(valuesOf(header, "KeepSectionOrder")[0] ?? "")) {
+    out["shuffleRounds"] = false;
+  }
+  // `KeepAnswerOrder` is gone: answers already stay put unless a question
+  // asks for `AnswersOrder => shuffle`.
+  if (
+    truthy(valuesOf(header, "HidePointsOnAnswers")[0] ?? "") ||
+    truthy(valuesOf(header, "HideScoreOnAnswers")[0] ?? "")
+  ) {
+    out["hidePoints"] = out["hidePoints"] === true ? true : "answers";
+  }
+  if (
+    out["syncAll"] === undefined &&
+    truthy(valuesOf(header, "SyncPropertiesWithTranslations")[0] ?? "")
+  ) {
+    out["syncAll"] = true;
+  }
+  const forbidden = splitList(valuesOf(header, "HotkeysForbidden"));
+  if (forbidden.length > 0) {
+    const hotkeys = {
+      ...(out["hotkeys"] as Record<string, unknown> | undefined),
+    };
+    for (const action of forbidden) {
+      hotkeys[action.toLowerCase()] = [];
+    }
+    out["hotkeys"] = hotkeys;
+  }
+  if (out["buttons"] === undefined) {
+    const oldToolbar = splitList(valuesOf(header, "Toolbar"));
+    if (oldToolbar.length > 0) {
+      out["buttons"] = oldToolbar;
+    }
+  }
+  if (out["questions"] === undefined) {
+    const names = splitList(valuesOf(header, "Filenames"));
+    if (names.length > 0) {
+      out["questions"] = names;
+    } else if (truthy(valuesOf(header, "AutoDiscoverQuestions")[0] ?? "")) {
+      const pattern =
+        (valuesOf(header, "FilenamePattern")[0] ?? "").trim() || "questions";
+      const extension =
+        splitList(valuesOf(header, "FileExtensions"))[0]?.replace(/^\./, "") ||
+        "trivia";
+      out["questions"] = [`${pattern}-*.${extension}`];
     }
   }
   return out;

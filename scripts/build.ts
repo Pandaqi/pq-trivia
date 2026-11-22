@@ -14,6 +14,7 @@ type BuildPlugin = NonNullable<
 
 const ROOT = join(import.meta.dir, "..");
 const OUT_DIR = join(ROOT, "dist", "v3");
+const TEMPLATE = join(ROOT, "templates", "index.html");
 const ENTRIES_DIR = join(ROOT, "src", "entries");
 const LOCALES_DIR = join(ROOT, "src", "i18n", "locales");
 const GENERATED_DIR = join(ROOT, ".pq-build");
@@ -386,6 +387,22 @@ async function copyThemes(): Promise<void> {
     await Bun.write(join(outThemes, output), text);
   }
 
+  // One high-contrast palette. paper.base.css owns the colours; the add-on
+  // gets them at the top so a plain page can link it without a data attribute.
+  const baseCss = await readFile(join(themeDir, "paper.base.css"), "utf8");
+  const marker = ':root[data-pq-mode="high-contrast"]';
+  const at = baseCss.indexOf(marker);
+  if (at >= 0) {
+    const open = baseCss.indexOf("{", at);
+    const end = closingBrace(baseCss, open);
+    const palette = baseCss.slice(at, end + 1).replace(marker, ":root");
+    const extras = await readFile(join(themeDir, "high-contrast.css"), "utf8");
+    await Bun.write(
+      join(outThemes, "high-contrast.css"),
+      `/* Generated from paper.base.css and high-contrast.css. Do not edit. */\n${palette}\n\n${extras}`,
+    );
+  }
+
   // Print proof: the same rules with @media print removed, so a page can show
   // the print layout on screen. Dev artifact; production links print.css.
   const printCss = await readFile(join(outThemes, "print.css"), "utf8");
@@ -483,6 +500,8 @@ async function build(languages: readonly string[]): Promise<boolean> {
   }
 
   await copyThemes();
+  // The second file a new user needs. Two files in a folder is a quiz.
+  await Bun.write(join(OUT_DIR, "index.html"), Bun.file(TEMPLATE));
   return ok;
 }
 

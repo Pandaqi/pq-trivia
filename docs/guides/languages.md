@@ -87,7 +87,7 @@ Question IDs are shared, so saved attempts work too.
 ## Sharing properties between translations
 
 ```ts
-createQuiz({ config: { syncPropertiesWithTranslations: true } });
+createQuiz({ config: { syncAll: true } });
 ```
 
 A translation keeps its own text, answers and hints. Everything it leaves at the

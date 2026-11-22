@@ -31,8 +31,14 @@ import { QuestionScreen } from "./screens/QuestionScreen";
 import { ResultsScreen } from "./screens/ResultsScreen";
 import { actionFor, isTyping, keyMap } from "./keys";
 import { storedHotkeys } from "../../platform/browser/storage/hotkeys";
-import { changeFontScale, FONT_STEP, showsButton } from "./toolbar";
-import { SettingsOverlay, SettingsToggle } from "./screens/SettingsPanel";
+import {
+  changeFontScale,
+  FONT_STEP,
+  quizButtons,
+  showsButton,
+} from "./toolbar";
+import { SettingsOverlay } from "./screens/SettingsPanel";
+import { SettingsToggle } from "./components/Toolbar";
 import { StartScreen } from "./screens/StartScreen";
 import { QuestionType } from "../../core/model/question";
 
@@ -408,7 +414,7 @@ export function QuizApp({
   }
 
   // The Start block's `Buttons` gates the panel on every screen, like V2.
-  const startButtons = quiz.state.plan?.buttons ?? [];
+  const startButtons = quizButtons(quiz);
   const settingsAllowed =
     showsButton(startButtons, "settings") &&
     quiz.config.disableUI !== true &&
@@ -444,7 +450,9 @@ export function QuizApp({
       <p class="pq-live" aria-live="polite">
         {label}
       </p>
-      {quizIsEmpty ? (
+      {/* The start screen says it in its own flow; a strip above the slide
+          would sit half off-screen on a page with nothing to play. */}
+      {quizIsEmpty && screen.kind !== ScreenKind.Start ? (
         <p class="pq-warning" role="status">
           {quiz.t("emptyQuiz")}
         </p>

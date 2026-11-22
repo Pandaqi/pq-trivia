@@ -42,7 +42,7 @@ export interface LoaderDeps {
   readonly apply: (state: SessionState) => void;
   readonly notify: (previousStatus: SessionStatus) => void;
   readonly refreshSaved: () => Promise<void>;
-  readonly finishLoad: (models: Map<string, QuizModel>) => void;
+  readonly finishLoad: (models: Map<string, QuizModel>, draft: boolean) => void;
   readonly diagnostics: Diagnostic[];
   readonly emitReady: () => void;
   /** Type names a plugin registered, so `Type => that-name` parses. */
@@ -79,8 +79,11 @@ export function createLoader(deps: LoaderDeps): Loader {
     );
   }
 
-  async function settle(models: Map<string, QuizModel>): Promise<void> {
-    deps.finishLoad(models);
+  async function settle(
+    models: Map<string, QuizModel>,
+    draft = false,
+  ): Promise<void> {
+    deps.finishLoad(models, draft);
     await deps.refreshSaved();
     deps.notify(deps.state().status);
     if (
@@ -106,8 +109,8 @@ export function createLoader(deps: LoaderDeps): Loader {
       fromName ?? config.languageDefault ?? config.language ?? null;
     return {
       ...(file !== undefined ? { file } : {}),
-      ...(config.defaultScore !== undefined
-        ? { defaultScore: config.defaultScore }
+      ...(config.defaultPoints !== undefined
+        ? { defaultPoints: config.defaultPoints }
         : {}),
       ...(language !== null ? { defaultLanguage: language } : {}),
       ...(config.forbidInlineLists === true ? { forbidInlineLists: true } : {}),
@@ -153,6 +156,8 @@ export function createLoader(deps: LoaderDeps): Loader {
     if (deps.destroyed()) {
       return;
     }
+    // A new file gets a clean slate: the old file's problems are not these.
+    deps.diagnostics.length = 0;
     deps.setState(sessionReducer(deps.state(), { type: "load/start" }));
     deps.setSource(null);
     try {
@@ -160,10 +165,13 @@ export function createLoader(deps: LoaderDeps): Loader {
         const options = buildOptions(input.file);
         deps.setSource(input.text);
         const parsed = await deps.parseText(input.text, options);
+        // A file you opened is a draft until it has questions. That is how the
+        // empty starter opens with its insert buttons.
         await settle(
           modelsFromParsed([
             { parsed, language: languageFromFile(input.file) },
           ]),
+          true,
         );
         return;
       }
@@ -177,12 +185,13 @@ export function createLoader(deps: LoaderDeps): Loader {
             language: languageFromFile(file.name),
           })),
         );
-        await settle(modelsFromParsed(parsed));
+        await settle(modelsFromParsed(parsed), true);
         return;
       }
       if (input.type === "model") {
         await settle(
           splitByLanguage(input.quiz, deps.config().languageDefault ?? null),
+          true,
         );
         return;
       }

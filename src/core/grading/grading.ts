@@ -199,12 +199,7 @@ function gradeEstimate(
   question: QuestionModel,
   response: Response,
 ): GradeResult {
-  return gradeNumber(
-    question,
-    response,
-    question.tolerance ?? question.range ?? 0,
-    question.unit,
-  );
+  return gradeNumber(question, response, question.range ?? 0, question.unit);
 }
 function gradeChoice(
   question: QuestionModel,

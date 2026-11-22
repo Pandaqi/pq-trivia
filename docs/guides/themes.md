@@ -163,7 +163,7 @@ settings resolve inside the picked folder.
 
 ## Tokens
 
-Everything in Paper is a token, so a theme can be one stylesheet with ten lines.
+Paper is built from tokens, so a theme can be one short stylesheet.
 
 | Token                                    | Job                                   |
 | ---------------------------------------- | ------------------------------------- |
@@ -187,7 +187,7 @@ Turn it off in the header:
 Celebration => false
 ```
 
-A theme repaints the party with five tokens. Nothing else changes.
+A theme changes the celebration colours with five tokens.
 
 ```txt
 --pq-confetti-1 => #e4552c

@@ -75,7 +75,7 @@ function valuesOf(question: QuestionModel, key: string): string[] {
   if (name === "variant")
     return question.variant === null ? [] : [question.variant];
   if (name === "id") return [question.id];
-  if (name === "score") return [String(question.score)];
+  if (name === "score" || name === "points") return [String(question.score)];
   return [...(question.extra[name] ?? [])];
 }
 
@@ -83,20 +83,20 @@ function shapeQuestion(
   question: QuestionModel,
   config: QuizConfig,
 ): QuestionModel {
+  const min = config.minPoints ?? Number.NEGATIVE_INFINITY;
+  const max = config.maxPoints ?? Number.POSITIVE_INFINITY;
   const score =
-    config.minScore === undefined && config.maxScore === undefined
+    config.minPoints === undefined && config.maxPoints === undefined
       ? question.score
-      : Math.min(
-          config.maxScore ?? Number.POSITIVE_INFINITY,
-          Math.max(config.minScore ?? Number.NEGATIVE_INFINITY, question.score),
-        );
+      : Math.min(max, Math.max(min, question.score));
   return {
     ...question,
     score,
-    answersOrder:
-      config.keepAnswerOrder === true ? OrderMode.Keep : question.answersOrder,
+    // The question wins. The quiz setting only fills in what it left alone.
+    answersOrder: question.answersOrder ?? OrderMode.Keep,
     mediaOrder:
-      config.randomizeMedia === true ? OrderMode.Shuffle : question.mediaOrder,
+      question.mediaOrder ??
+      (config.randomizeMedia === true ? OrderMode.Shuffle : OrderMode.Keep),
   };
 }
 
@@ -124,14 +124,14 @@ function keeps(question: QuestionModel, config: QuizConfig): boolean {
     return false;
   }
   if (
-    config.minAnswers !== undefined &&
-    question.answers.length < config.minAnswers
+    config.minAnswersPerQuestion !== undefined &&
+    question.answers.length < config.minAnswersPerQuestion
   ) {
     return false;
   }
   if (
-    config.maxAnswers !== undefined &&
-    question.answers.length > config.maxAnswers
+    config.maxAnswersPerQuestion !== undefined &&
+    question.answers.length > config.maxAnswersPerQuestion
   ) {
     return false;
   }
@@ -218,8 +218,6 @@ export function planOptionsFrom(
     ...(config.shuffleRounds !== undefined
       ? { shuffleRounds: config.shuffleRounds }
       : {}),
-    ...(config.keepQuestionOrder === true ? { shuffleQuestions: false } : {}),
-    ...(config.keepSectionOrder === true ? { shuffleRounds: false } : {}),
     ...(config.defaultTimer !== undefined && config.defaultTimer > 0
       ? { defaultTimerMs: config.defaultTimer * 1000 }
       : {}),
@@ -304,7 +302,7 @@ export function prepareModels(
     [...models.keys()][0] ??
     "";
   const wantsSync =
-    config.syncPropertiesWithTranslations === true ||
+    config.syncAll === true ||
     [...models.values()].some((model) =>
       model.questions.some((question) => question.syncAll),
     );
@@ -312,8 +310,7 @@ export function prepareModels(
     models = syncModels(
       models,
       root,
-      (question) =>
-        question.syncAll || config.syncPropertiesWithTranslations === true,
+      (question) => question.syncAll || config.syncAll === true,
     );
   }
   const language =

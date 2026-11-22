@@ -1,5 +1,5 @@
 /**
- * Every way out of the quiz, in three groups.
+ * Every way out of the quiz, in four groups.
  *
  * A host on a projector wants paper. A teacher wants CSV, GIFT or QTI. The
  * files are the same exports the CLI writes, so nothing here is a second
@@ -24,7 +24,7 @@ import {
   printQuiz,
 } from "../../../platform/browser/exports";
 import { useT } from "../i18n";
-import { GroupHead, HoverNote } from "./Info";
+import { HoverNote, SettingsSection } from "./Info";
 
 function CopyNote({
   what,
@@ -47,8 +47,7 @@ export function ExportPanel({ quiz }: { readonly quiz: Quiz }): JSX.Element {
 
   return (
     <>
-      <fieldset class="pq-settings-group" aria-label={t("settingsExport")}>
-        <GroupHead label={t("settingsExport")} note={t("downloadNote")} />
+      <SettingsSection label={t("settingsExport")} note={t("downloadNote")}>
         <div class="pq-settings-row">
           <button type="button" onClick={() => downloadQuizJson(quiz)}>
             {t("saveJson")}
@@ -97,16 +96,12 @@ export function ExportPanel({ quiz }: { readonly quiz: Quiz }): JSX.Element {
         </div>
         <CopyNote what={copied} />
         <p class="pq-settings-note">{t("shareNote")}</p>
-      </fieldset>
+      </SettingsSection>
 
-      <fieldset
-        class="pq-settings-group"
-        aria-label={t("settingsExportClassroom")}
+      <SettingsSection
+        label={t("settingsExportClassroom")}
+        note={t("classroomNote")}
       >
-        <GroupHead
-          label={t("settingsExportClassroom")}
-          note={t("classroomNote")}
-        />
         <div class="pq-settings-row">
           <button type="button" onClick={() => downloadQuizCsv(quiz)}>
             {t("saveCsv")}
@@ -121,10 +116,9 @@ export function ExportPanel({ quiz }: { readonly quiz: Quiz }): JSX.Element {
             {t("saveResultsCsv")}
           </button>
         </div>
-      </fieldset>
+      </SettingsSection>
 
-      <fieldset class="pq-settings-group" aria-label={t("saveAnalyticsCsv")}>
-        <GroupHead label={t("saveAnalyticsCsv")} note={t("analyticsNote")} />
+      <SettingsSection label={t("saveAnalyticsCsv")} note={t("analyticsNote")}>
         <div class="pq-settings-row">
           <button
             type="button"
@@ -142,10 +136,9 @@ export function ExportPanel({ quiz }: { readonly quiz: Quiz }): JSX.Element {
             {note}
           </p>
         )}
-      </fieldset>
+      </SettingsSection>
 
-      <fieldset class="pq-settings-group" aria-label={t("settingsPrint")}>
-        <GroupHead label={t("settingsPrint")} note={t("printNote")} />
+      <SettingsSection label={t("settingsPrint")} note={t("printNote")}>
         <div class="pq-settings-row">
           <button type="button" onClick={() => printQuiz("questions")}>
             {t("printQuestions")}
@@ -191,7 +184,7 @@ export function ExportPanel({ quiz }: { readonly quiz: Quiz }): JSX.Element {
             {t("printTypeHints")}
           </label>
         </HoverNote>
-      </fieldset>
+      </SettingsSection>
     </>
   );
 }

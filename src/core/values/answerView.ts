@@ -7,14 +7,14 @@
  */
 
 import { InlineKind, parseInline, type InlineNode } from "../format/inline";
-import { answerRefs } from "../model/answers";
+import { answerRefs, type AnswerRef } from "../model/answers";
 import {
   OrderMode,
   pointsPerPart,
   ScoringMethod,
   type QuestionModel,
 } from "../model/question";
-import { derivedRng, shuffleWith } from "../plan/shuffle";
+import { derivedRng, shuffleAway, shuffleWith } from "../plan/shuffle";
 import {
   answerKeyOf,
   mediaForConfig,
@@ -49,6 +49,30 @@ export function inlineValue(
     : [{ kind: InlineKind.Text, text: value.text }];
 }
 
+/**
+ * Answers in the order the player sees them.
+ *
+ * Print uses this too. A sheet that lists choices in a different order than the
+ * screen is a sheet that answers a different question.
+ */
+export function orderedAnswerRefs(question: QuestionModel): AnswerRef[] {
+  const declared = answerRefs(question);
+  return question.answersOrder === OrderMode.Shuffle
+    ? shuffleWith(declared, derivedRng(question.id, "answers"))
+    : declared;
+}
+
+/**
+ * Sort and rank start shuffled, never in the answer's order. Same stream as
+ * the player, so the printed form starts where the quiz starts.
+ */
+export function sortStartRefs(question: QuestionModel): AnswerRef[] {
+  return shuffleAway(
+    answerRefs(question),
+    derivedRng(question.id, "sort-start"),
+  );
+}
+
 export function buildAnswers(
   question: QuestionModel,
   showAnswers: boolean,
@@ -58,11 +82,7 @@ export function buildAnswers(
   const correctTexts = new Set(
     question.correct.map((value) => answerKeyOf(value.text)),
   );
-  const declared = answerRefs(question);
-  const refs =
-    question.answersOrder === OrderMode.Shuffle
-      ? shuffleWith(declared, derivedRng(question.id, "answers"))
-      : declared;
+  const refs = orderedAnswerRefs(question);
   const parts = Math.max(question.correct.length, 1);
   const pointsPerAnswer = pointsPerPart(question);
   // All-or-nothing pays nothing until every part is right. A +1 on each card

@@ -46,6 +46,8 @@ export interface PlannedRound {
 
 export interface QuizPlan {
   readonly seed: string;
+  /** False when nobody chose one and `DEFAULT_SEED` filled in. */
+  readonly seedExplicit: boolean;
   /** The Start block's `Buttons`, so any screen can honour the gate. */
   readonly buttons: readonly string[];
   readonly questions: readonly QuestionModel[];
@@ -158,7 +160,7 @@ function sectionQuestion(
     attribute("Question", round.name),
     attribute("Type", "Section"),
     attribute("ID", `section-${round.id}`),
-    attribute("Score", "0"),
+    attribute("Points", "0"),
     attribute("HiddenAtExport", "true"),
   ];
   if (!allowTimer) {
@@ -169,7 +171,7 @@ function sectionQuestion(
     node,
     {
       defaultLanguage: null,
-      defaultScore: 0,
+      defaultPoints: 0,
       round: round.id,
       symbols: DEFAULT_SYMBOLS,
     },
@@ -196,7 +198,7 @@ function secretQuestion(
       attribute("Answers", secret),
       attribute("Correct", secret),
       attribute("Type", "Open"),
-      attribute("Score", "1"),
+      attribute("Points", "1"),
     ],
     location,
   };
@@ -204,7 +206,7 @@ function secretQuestion(
     node,
     {
       defaultLanguage: null,
-      defaultScore: 1,
+      defaultPoints: 1,
       round: round.id,
       symbols: DEFAULT_SYMBOLS,
     },
@@ -215,7 +217,8 @@ function secretQuestion(
 export const DEFAULT_SEED = "pq";
 
 export function planQuiz(quiz: QuizModel, options: PlanOptions = {}): QuizPlan {
-  const seed = options.seed ?? quiz.meta.seed ?? DEFAULT_SEED;
+  const authoredSeed = (options.seed ?? quiz.meta.seed ?? "").trim();
+  const seed = authoredSeed.length > 0 ? authoredSeed : DEFAULT_SEED;
   const shuffleQuestions = options.shuffleQuestions ?? false;
   const shuffleRounds = options.shuffleRounds ?? false;
   const includeHidden = options.includeHidden ?? false;
@@ -318,6 +321,7 @@ export function planQuiz(quiz: QuizModel, options: PlanOptions = {}): QuizPlan {
 
   return {
     seed,
+    seedExplicit: authoredSeed.length > 0,
     buttons: quiz.start?.buttons ?? [],
     questions,
     rounds: plannedRounds,

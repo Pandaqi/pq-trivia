@@ -313,12 +313,8 @@ describe("key mapping", () => {
     expect(map.get("s")).toBe("nextRound");
   });
 
-  test("a forbidden action keeps no key", () => {
-    const map = keyMap({
-      hotkeys: { next: "n" },
-      hotkeysForbidden: ["next"],
-    } as QuizConfig);
-    expect(map.has("n")).toBe(false);
+  test("an action with an empty list keeps no key", () => {
+    const map = keyMap({ hotkeys: { next: [] } } as QuizConfig);
     expect(map.has("ArrowRight")).toBe(false);
   });
 });

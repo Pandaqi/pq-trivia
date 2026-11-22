@@ -9,7 +9,7 @@ import {
   storedHotkeys,
 } from "../../platform/browser/storage/hotkeys";
 import { useT } from "../preact/i18n";
-import { GroupHead } from "../preact/screens/Info";
+import { SettingsSection } from "../preact/screens/Info";
 
 function currentBindings(quiz: Quiz): Record<string, readonly string[]> {
   const saved = quiz.config.allowHotkeyMapping === true ? storedHotkeys() : {};
@@ -80,8 +80,7 @@ export function KeyMapPanel({
   };
 
   return (
-    <fieldset class="pq-settings-group" aria-label={t("keysTitle")}>
-      <GroupHead label={t("keysTitle")} note={t("keysNote")} />
+    <SettingsSection label={t("keysTitle")} note={t("keysNote")}>
       {mappable.map((action) => {
         const keys = bindings[action.id] ?? [];
         const isRecording = recording === action.id;
@@ -137,6 +136,6 @@ export function KeyMapPanel({
           </div>
         );
       })}
-    </fieldset>
+    </SettingsSection>
   );
 }

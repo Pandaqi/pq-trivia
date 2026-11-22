@@ -96,9 +96,8 @@ export interface QuestionModel {
   readonly scoring: ScoringMethod;
   readonly grading: GradingMode;
   readonly fuzzyDistance: number | null;
+  /** How far off the answer may be. One number for range and estimate. */
   readonly range: number | null;
-  /** Estimate: how far off the answer may be. Falls back to `Range`. */
-  readonly tolerance: number | null;
   /** Estimate: km, kg, years. Shown next to the number, never graded. */
   readonly unit: string | null;
   /** A slider, when the author names its bounds: `Slider => 0..100`. */
@@ -141,8 +140,9 @@ export interface QuestionModel {
   /** Buzzer: first correct answer in the live room wins. */
   readonly buzzer: boolean;
   readonly timerMs: number | null;
-  readonly answersOrder: OrderMode;
-  readonly mediaOrder: OrderMode;
+  /** Null when the author said nothing; the quiz default decides. */
+  readonly answersOrder: OrderMode | null;
+  readonly mediaOrder: OrderMode | null;
   readonly placeAt: number | null;
   readonly placeBefore: readonly string[];
   readonly placeAfter: readonly string[];
@@ -178,7 +178,7 @@ export interface QuestionModel {
 
 export interface BuildContext {
   readonly defaultLanguage: string | null;
-  readonly defaultScore: number;
+  readonly defaultPoints: number;
   readonly round: string | null;
   readonly symbols: Symbols;
   /** Type names registered by a plugin. Unknown ones still warn. */

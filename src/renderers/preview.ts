@@ -55,7 +55,7 @@ export function mountPreview(
     config: {
       // A preview of text, not of a folder: no probing for files next to the
       // page, no theme picker. Both would only produce 404s and clutter.
-      fileExtensions: [],
+      questions: [],
       themeUpload: false,
     },
   });

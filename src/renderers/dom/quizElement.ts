@@ -190,9 +190,8 @@ export class QuizElement extends HTMLElement {
     const files = await findQuizFiles({
       base: this.getAttribute("base-url") ?? "",
       folder: this.getAttribute("questions-folder") ?? "",
-      ...(names.length === 0 ? {} : { filenames: names }),
+      questions: names.length === 0 ? [`${pattern}-*`] : names,
       extensions,
-      pattern,
     });
     if (files.length === 0) {
       throw new Error(

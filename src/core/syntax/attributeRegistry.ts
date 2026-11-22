@@ -11,7 +11,12 @@ import {
   AttributeType,
   type AttributeSpec,
 } from "./attributes";
-import { CONFIG_HEADER_NAMES } from "./configAttributes";
+import {
+  CONFIG_DEPRECATED_NAMES,
+  CONFIG_HEADER_ALIASES,
+  CONFIG_HEADER_NAMES,
+  normaliseConfigName,
+} from "./configAttributes";
 
 type Row = readonly [
   key: string,
@@ -25,8 +30,7 @@ const ROWS: readonly Row[] = [
   ["Type", [], AttributeType.Enum, AttributeGroup.Core],
   ["Answers", ["Answer", "A"], AttributeType.List, AttributeGroup.Core],
   ["Correct", ["CorrectAnswer"], AttributeType.List, AttributeGroup.Core],
-  ["Range", ["Margin"], AttributeType.Number, AttributeGroup.Core],
-  ["Tolerance", [], AttributeType.Number, AttributeGroup.Core],
+  ["Range", ["Margin", "Tolerance"], AttributeType.Number, AttributeGroup.Core],
   ["Unit", [], AttributeType.Text, AttributeGroup.Core],
   ["Slider", [], AttributeType.Text, AttributeGroup.Core],
   ["HitRadius", [], AttributeType.Number, AttributeGroup.Core],
@@ -69,7 +73,7 @@ const ROWS: readonly Row[] = [
     AttributeGroup.Content,
   ],
   ["Author", ["Authors", "By"], AttributeType.List, AttributeGroup.Content],
-  ["Score", ["Points"], AttributeType.Number, AttributeGroup.Content],
+  ["Points", ["Score"], AttributeType.Number, AttributeGroup.Content],
   ["Scoring", ["ScoreMethod"], AttributeType.Enum, AttributeGroup.Content],
   ["Grading", [], AttributeType.Enum, AttributeGroup.Content],
   ["FuzzyDistance", [], AttributeType.Number, AttributeGroup.Content],
@@ -143,6 +147,8 @@ const META_HEADER_KEYS: readonly string[] = [
 export const HEADER_KEYS: readonly string[] = [
   ...META_HEADER_KEYS,
   ...CONFIG_HEADER_NAMES.filter((name) => !META_HEADER_KEYS.includes(name)),
+  // Old names still parse; `parseHeaderConfig` folds them into their successor.
+  ...CONFIG_DEPRECATED_NAMES,
 ];
 
 const BY_NAME = new Map<string, AttributeSpec>();
@@ -165,7 +171,15 @@ export function findAttribute(rawKey: string): AttributeSpec | undefined {
 /** Header attributes live in their own namespace: `Theme` means the theme there. */
 export function findHeaderKey(rawKey: string): string | undefined {
   const key = rawKey.trim().toLowerCase();
-  return HEADER_KEYS.find((candidate) => candidate.toLowerCase() === key);
+  const exact = HEADER_KEYS.find(
+    (candidate) => candidate.toLowerCase() === key,
+  );
+  if (exact !== undefined) {
+    return exact;
+  }
+  // `MaxScore` was the old name. Old files keep their meaning, new files get
+  // the new word.
+  return CONFIG_HEADER_ALIASES[normaliseConfigName(rawKey)];
 }
 
 export function attributeOrder(key: string): number {
@@ -217,6 +231,7 @@ export function nearestAttributeName(rawKey: string): string | undefined {
   const candidates = [
     ...ATTRIBUTES.flatMap((attribute) => [attribute.key, ...attribute.aliases]),
     ...HEADER_KEYS,
+    ...Object.keys(CONFIG_HEADER_ALIASES),
   ];
   for (const candidate of candidates) {
     const lower = candidate.toLowerCase();

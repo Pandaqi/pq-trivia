@@ -130,8 +130,8 @@ export interface QuizConfig {
   readonly translations?: Readonly<
     Record<string, Readonly<Record<string, string>>>
   >;
-  /** V2's `syncPropertiesWithTranslations`. */
-  readonly syncPropertiesWithTranslations?: boolean;
+  /** Copy missing properties from the root language, for every question. */
+  readonly syncAll?: boolean;
   /** V2's `include`: property/value pairs a question must match. */
   readonly include?: Readonly<Record<string, string | readonly string[]>>;
   /** V2's `exclude`: property/value pairs that remove a question. */
@@ -140,29 +140,28 @@ export interface QuizConfig {
   readonly groupBy?: string;
   /** V2's `questionTypesAllowed`. */
   readonly questionTypesAllowed?: readonly string[];
-  readonly minAnswers?: number;
-  readonly maxAnswers?: number;
+  /** Leave out questions with fewer answers than this. */
+  readonly minAnswersPerQuestion?: number;
+  /** Leave out questions with more answers than this. */
+  readonly maxAnswersPerQuestion?: number;
   /** V2's `excludeSections`: ignore `#` rounds and play one list. */
   readonly excludeSections?: boolean;
   /** V2's `filterSections`: round names to hide. */
   readonly filterSections?: readonly string[];
-  readonly minScore?: number;
-  readonly maxScore?: number;
-  readonly hideScore?: boolean;
-  readonly hideScoreOnAnswers?: boolean;
+  readonly minPoints?: number;
+  readonly maxPoints?: number;
+  /** `true` hides points everywhere. `answers` hides them once revealed. */
+  readonly hidePoints?: boolean | "answers";
   readonly defaultAuthor?: string;
   readonly possibleAuthors?: readonly string[];
   readonly hideAuthor?: boolean;
   readonly defaultCategory?: string;
   readonly possibleCategories?: readonly string[];
   readonly hideCategory?: boolean;
-  readonly showPropertiesWithoutDiversity?: boolean;
   readonly dateCreation?: number;
   readonly addMissingSectionScreens?: boolean;
   readonly hideSecretThemeMessage?: boolean;
-  readonly keepSectionOrder?: boolean;
-  readonly keepQuestionOrder?: boolean;
-  readonly keepAnswerOrder?: boolean;
+
   readonly randomizeMedia?: boolean;
   readonly forbidInlineLists?: boolean;
   /** V2's `symbols`: swap the syntax characters. */
@@ -177,10 +176,10 @@ export interface QuizConfig {
   readonly disableUI?: boolean;
   readonly disableTouch?: boolean;
   readonly hotkeys?: Readonly<Record<string, string | readonly string[]>>;
-  readonly hotkeysForbidden?: readonly string[];
   /** Show the key mapping panel in Settings. Off by default. */
   readonly allowHotkeyMapping?: boolean;
-  readonly toolbar?: readonly string[];
+  /** Start-screen buttons and toolbar actions, in one list. */
+  readonly buttons?: readonly string[];
   /** A, B, C (default), 1, 2, 3, i, ii, iii, or nothing. */
   readonly answerLabels?: AnswerLabels;
   /** Small icons in the metadata strip: points, author, category, round. */
@@ -208,11 +207,11 @@ export interface QuizConfig {
   readonly loadExternalMediaAsIframe?: boolean;
   readonly linkPrefixes?: readonly string[];
   readonly mediaFormats?: readonly string[];
-  readonly filenamePattern?: string;
-  readonly filenames?: readonly string[];
-  /** Probe for `questions-0.trivia`, `questions-1.trivia`, … Off by default. */
-  readonly autoDiscoverQuestions?: boolean;
-  readonly fileExtensions?: readonly string[];
+  /**
+   * Question files to fetch, in order. An exact name, or a pattern such as
+   * `questions-*.trivia`. Off by default: a page names its own quiz.
+   */
+  readonly questions?: readonly string[];
   readonly subFolderQuestions?: string;
   readonly subFolderMedia?: string;
   readonly subFolderTheme?: string;
@@ -224,7 +223,7 @@ export interface QuizConfig {
   readonly icon?: string;
   readonly shuffleQuestions?: boolean;
   readonly shuffleRounds?: boolean;
-  readonly defaultScore?: number;
+  readonly defaultPoints?: number;
   /** No answer mode, no reveal, no backwards. For tests and classrooms. */
   readonly restricted?: boolean;
   readonly revealMode?: RevealMode;
@@ -301,6 +300,11 @@ export interface QuizConfig {
   readonly builtin?: unknown;
 }
 
+/** A config change. `undefined` clears a live override, back to the file. */
+export type ConfigPatch = {
+  readonly [K in keyof QuizConfig]?: QuizConfig[K] | undefined;
+};
+
 type HeaderConfigKey = (typeof CONFIG_HEADER_ROWS)[number]["key"];
 type CodeOnlyConfigKey = (typeof CONFIG_CODE_ONLY)[number]["key"];
 type UncoveredConfigKey = Exclude<
@@ -364,7 +368,7 @@ export interface QuizApi {
   /** Switch the whole quiz, answers and screen, to another loaded language. */
   setLanguage(language: string): boolean;
   /** Change one setting without rebuilding the quiz. Content options replan. */
-  configure(partial: Partial<QuizConfig>): void;
+  configure(partial: ConfigPatch): void;
   setMode(mode: PlayMode): boolean;
   setResponse(questionId: string, response: Response): void;
   /** Low, medium or high. Pass null to clear it. */

@@ -12,7 +12,6 @@ export const ATTRIBUTE_DESCRIPTIONS: Readonly<Record<string, string>> = {
   Correct:
     "Which answers count. Defaults to the first, or to all for list, sort, match and cloze.",
   Range: "Error margin. Implies Type => Range.",
-  Tolerance: "Estimate: how far off the answer may be. Falls back to Range.",
   Unit: "Shown after a number: km, kg, years. Never graded.",
   Slider: "Show a slider with this range, like 0..100.",
   HitRadius:
@@ -37,12 +36,12 @@ export const ATTRIBUTE_DESCRIPTIONS: Readonly<Record<string, string>> = {
   PlaceAfter: "Put this block after the given IDs.",
   AnswersOrder: "Keep or shuffle the answers.",
   MediaOrder: "Keep or shuffle the media.",
-  Buttons: "Start and End screens: which buttons to show, in order.",
+  Buttons: "Buttons on the start screen, end screen and toolbar.",
   Timer: "Time limit. 90, 1:30 and 1m30s all work.",
   Media: "A file to show, play or link.",
   Category: "Topic tags.",
   Author: "Who wrote it.",
-  Score: "Points for a correct answer.",
+  Points: "How many points a correct answer is worth.",
   Scoring: "How points are awarded: all-or-nothing, partial or per-correct.",
   Grading:
     "How strictly text answers are compared: exact, normalized or fuzzy.",
