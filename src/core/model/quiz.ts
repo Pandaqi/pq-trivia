@@ -220,7 +220,9 @@ export function buildQuizFromParsed(
     ...input.diagnostics,
   ]);
   const meta = buildMeta(parsed.document.header);
-  const defaultLanguage = options.defaultLanguage ?? meta.language;
+  // A file's own `Language` header wins. The host default is for untagged
+  // questions and files, so a Dutch wrapper cannot relabel an English quiz.
+  const defaultLanguage = meta.language ?? options.defaultLanguage ?? null;
   const defaultPoints = options.defaultPoints ?? 1;
 
   const rounds: Array<{

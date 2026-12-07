@@ -16,6 +16,9 @@ export enum ThemeMode {
 /** How the quiz fills its host page. */
 export type LayoutMode = "viewport" | "inline";
 
+/** The settings control is either its word or a gear, for a tight header. */
+export type SettingsDisplay = "text" | "icon";
+
 /** Letters by default, because A B C beats 1 2 3 in a pub quiz. */
 export enum AnswerLabels {
   Letters = "letters",
@@ -169,6 +172,8 @@ export interface QuizConfig {
   readonly hideErrors?: boolean;
   readonly hideDefaultStyles?: boolean;
   readonly hideDefaultSettings?: boolean;
+  /** `text` (default) or a gear icon. A file header may set it too. */
+  readonly settingsDisplay?: SettingsDisplay;
   readonly themeDisabled?: boolean;
   readonly enableSafety?: boolean;
   readonly enableMouse?: boolean;
@@ -186,6 +191,10 @@ export interface QuizConfig {
   readonly metadataIcons?: boolean;
   /** V2's line under the question: "This is an open question." On by default. */
   readonly questionTypeHints?: boolean;
+  /** Offer a "No idea" button on every question. Off by default. */
+  readonly allowNoIdea?: boolean;
+  /** Ask how sure the player is after every answer. Off by default. */
+  readonly askConfidence?: boolean;
   /**
    * `3. Who is superman?` instead of the bare question. On by default: players
    * writing answers need the number in front of them.

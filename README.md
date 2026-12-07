@@ -113,20 +113,22 @@ wizard. Types land in `dist/types/`. Neither folder is in git: the release
 assets and the npm tarball carry the built files. The starter `index.html` is
 the exception: it is tracked, and every build copies it into `dist/v3/`.
 
-The [install guide](docs/getting-started/install.md) has the three paths: one
-script tag, an ES module, or a package.
+The [install guide](docs/appendix/install.md) has the three paths: one script
+tag, an ES module, or a package.
 
 ## Documentation
 
 - [Five-minute quiz](docs/getting-started/quick-start.md)
 - [Trivia Syntax](docs/syntax/overview.md) and the [attribute reference](docs/syntax/reference.md)
-- [API](docs/api/create-quiz.md)
+- [API](docs/appendix/api/create-quiz.md)
 - [Multiplayer](docs/guides/multiplayer.md)
 - [Offline](docs/guides/offline.md)
-- [Builds and languages](docs/guides/builds.md)
-- [Migrating from V2](docs/getting-started/migrating-from-v2.md)
+- [When something goes wrong](docs/guides/troubleshooting.md)
+- [Builds and languages](docs/appendix/builds.md)
+- [Migrating from V2](docs/appendix/migrating-from-v2.md)
 
-The docs are a VitePress site: `bun run docs:dev`.
+The docs are a VitePress site: `bun run docs:dev`. They follow
+[STYLE.md](docs/STYLE.md): practical first, technical detail in the appendix.
 
 ## Demos and older versions
 
@@ -139,7 +141,7 @@ Runnable demos live in `examples/feature-demos/`: `index.html` links them all.
 | [`dist/v2/`](dist/v2/)            | Frozen V2. `pq-trivia.min.js`, 108 KB. Works, unchanged. |
 | [`dist/v1-final/`](dist/v1-final/) | Older still.                                            |
 
-V2 files parse unchanged. See [migrating from V2](docs/getting-started/migrating-from-v2.md).
+V2 files parse unchanged. See [migrating from V2](docs/appendix/migrating-from-v2.md).
 
 ## Working on it
 
@@ -158,7 +160,7 @@ Read `docs/` before changing anything. Read `CODING-STYLE.md` too.
 ## Built with
 
 Preact for the renderer. Trystero, bundled into the live build. VitePress for
-the docs. That is the list.
+the docs.
 
 ## License
 

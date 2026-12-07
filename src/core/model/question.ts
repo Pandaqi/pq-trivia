@@ -313,6 +313,21 @@ export function questionMaxScore(question: QuestionModel): number {
     : question.score;
 }
 
+/**
+ * How many answers a choice wants picked: one per correct answer, or one per
+ * false option when the question is negated. Never zero, so a malformed
+ * question still asks for a pick instead of passing on its own.
+ */
+export function choicePickCount(question: QuestionModel): number {
+  if (question.type !== QuestionType.Choice) {
+    return 1;
+  }
+  const wanted = question.negate
+    ? question.answers.length - question.correct.length
+    : question.correct.length;
+  return Math.max(1, wanted);
+}
+
 export function isPlayable(question: QuestionModel): boolean {
   return (
     question.type !== QuestionType.Section &&

@@ -72,8 +72,8 @@
 
   /* Space and type. Every size is a clamp, so nothing needs a breakpoint. */
   --pq-gap-sm: 0.4rem;
-  --pq-gap: 0.75rem;
-  --pq-gap-lg: 1.15rem;
+  --pq-gap: 1rem;
+  --pq-gap-lg: 1.75rem;
   --pq-tap: 2.75rem;
   --pq-bar: 0.35rem;
   --pq-space: clamp(0.9rem, 2.6vw, 2.25rem);
@@ -660,7 +660,7 @@ body {
 
 .pq-byline,
 .pq-type-hint {
-  margin-top: var(--pq-gap-sm);
+  margin-top: var(--pq-gap);
   font-size: var(--pq-text-sm);
 }
 

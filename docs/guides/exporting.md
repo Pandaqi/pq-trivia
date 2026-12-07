@@ -1,13 +1,14 @@
 # Exporting
 
-Every export reads the plan the player uses. Two exports of the same quiz with
-the same seed hold the same questions in the same order. Nothing reshuffles on
-its own.
+Print the quiz on paper, or save it as a file another program can read. Both
+read the same plan, so the order on paper matches the order on screen.
 
 ## From the page
 
 Settings has an **Export** section and a **Print** section, on any screen. The
 results screen keeps a Print button as a shortcut.
+
+For a page you build yourself, the same downloads are functions:
 
 ```js
 import {
@@ -41,6 +42,9 @@ quiz.export.grades(); // null before there is a plan
 
 ## From the CLI
 
+The commands need the project on your computer. [Install](../appendix/install)
+covers that once; the buttons above need none of it.
+
 ```bash
 bun run cli/index.ts build quiz.trivia --format html --out quiz.html
 bun run cli/index.ts build quiz.trivia --format html --answers --out handout.html
@@ -50,16 +54,19 @@ bun run cli/index.ts build quiz.trivia --format qti  --out quiz.xml
 bun run cli/index.ts build quiz.trivia --format csv  --out questions.csv
 ```
 
-| Format           | Use                                 |
+| Output           | Use                                 |
 | ---------------- | ----------------------------------- |
 | Embedded JSON v3 | Offline packs, other tools          |
 | Standalone HTML  | One file to email or host           |
 | HTML + `--answers` | A handout for printing            |
 | GIFT / QTI       | Moodle, Canvas, Blackboard          |
 | CSV              | Spreadsheets, Kahoot/Quizlet import |
-| Offline pack     | USB stick, `file://`                |
+| Offline pack (`pack`) | USB stick, `file://`           |
 
 ## Paper matches the screen
+
+Two exports of the same quiz with the same seed hold the same questions in the
+same order. Nothing reshuffles on its own.
 
 The print sheet is built from the plan, so the question order, the round order,
 the answer order and the shuffled media all match the quiz. Print the answer

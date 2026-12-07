@@ -1,25 +1,41 @@
 # Five-minute quiz
 
-You need two files and no server. Open the page from a folder and play.
+You need a browser and a folder. No install, no account, and no internet while
+you play.
 
-## 1. Make the quiz file
+## 1. Download two files
 
-Save this as `my-quiz.trivia`:
+Open the [latest release](https://github.com/Pandaqi/pq-trivia/releases/latest) and
+download:
+
+- `pq-trivia.min.js` (the player)
+- `index.html` (an empty page)
+
+## 2. Put them in one folder
+
+Make a new folder on your Desktop. Call it `quiz-night`. Move both files into it.
+They must stay together.
+
+## 3. Open the page
+
+Double-click `index.html`. Your browser opens a page that says "Quiz is empty."
+and offers **Insert a quiz file**.
+
+![The starter page: an empty quiz, waiting for a file](/screenshots/07-template.png)
+
+## 4. Make a quiz file
+
+Open Notepad on Windows, or TextEdit on a Mac. Copy this:
 
 ```txt
-Title => Friday Night
-Author => Your Name
-Seed => friday
+# Friday Night
 
 Question => Which superhero is called the Man of Steel?
 Answers => Superman | Batman | Spider-Man
-Type => Choice
 Correct => Superman
-Explanation => Clark Kent, mild-mannered reporter.
 
 Question => In which year did the Berlin Wall fall?
 Answers => 1989
-Type => Range
 
 ## Music
 
@@ -27,83 +43,52 @@ Question => Which band wrote "Bohemian Rhapsody"?
 Answers => Queen
 ```
 
-`Answers` without `Type` is an open question. Two or more answers means choice.
-The parser is forgiving; it tells you what it did not understand.
+Save it in the same folder, as `my-quiz.trivia`.
 
-## 2. Make the page
+- **Windows:** choose "All files" in the Save as type box. Otherwise Notepad
+  makes `my-quiz.trivia.txt`, which is a different file.
+- **Mac:** choose Format, then Make Plain Text, before saving.
+- **No Word.** It adds hidden formatting. Any plain text editor is fine.
 
-Get `pq-trivia.min.js` from the [latest
-release](https://github.com/Pandaqi/pq-trivia/releases/latest/download/pq-trivia.min.js),
-or from `dist/v3/` after `bun run build`. Put it next to your page. Put the quiz
-text in the page and point one script tag at the bundle.
+## 5. Play it
 
-The release also carries a ready-made `index.html`: the same tiny page, with no
-quiz in it. Download both files, put them in one folder, and open the page.
-*Insert a quiz file* loads a `.trivia` file without a server. Writing the quiz
-into the page works too:
+Go back to the browser and press **Insert a quiz file**. Pick `my-quiz.trivia`.
+The start screen fills in. Press **Play the questions!**.
 
-```html
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Friday Night</title>
-  </head>
-  <body>
-    <script id="quiz-text" type="text/plain">
-      Title => Friday Night
-      Question => Which superhero is called the Man of Steel?
-      Answers => Superman | Batman | Spider-Man
-    </script>
-    <script src="pq-trivia.min.js"></script>
-  </body>
-</html>
-```
+![The start screen with a quiz loaded](/screenshots/01-start.png)
 
-Double-click `index.html`. No server, no CSS file, no build step.
+Arrow keys move between questions. `r` shows the answer. `h` shows a hint.
 
-## 3. Play
+## 6. Print it
 
-Arrow keys move. `r` reveals. `h` shows a hint. Tab reaches every input.
+Open **Settings** and find the **Print** section. Choose **Print questions**, or
+**Print answer form** if you want the blank sheet people write on. **Print
+answer sheet** is the marking copy, with the answers filled in.
 
-The whole key list is in [accessibility](../guides/accessibility.html).
+`Ctrl+P` (or `Cmd+P`) prints the whole quiz, not just the question on screen.
+Choose "Save as PDF" in the print dialog and you have a file to email.
 
-## 4. Print it
+## What just happened
 
-`Ctrl+P` prints the whole quiz, not just the current slide. Settings → Print
-lets you pick an answer sheet, an answer form or a grade table. The paper keeps
-the order you just played.
+The quiz is text. The page is a small program that reads the text and draws the
+questions. Nothing was uploaded and nothing was installed. The folder you made
+is the whole quiz: copy it to a USB stick and it still works.
 
-## 5. Keep it in a folder
+## If it did not work
 
-A quiz in its own `.trivia` file works, but `file://` blocks `fetch`. Serve the
-folder:
+- **"Quiz is empty" stays on screen.** The file had no `Question =>` line the
+  page could read. Check the arrow: it is `=>`, not `->`.
+- **The page is blank.** `pq-trivia.min.js` is not next to `index.html`, or it
+  was renamed.
+- **Notepad saved `my-quiz.trivia.txt`.** Rename it, or save again with "All
+  files" selected.
 
-```bash
-bun run preview
-```
-
-```html
-<link rel="stylesheet" href="themes/paper.css" />
-<script type="module" src="player.js"></script>
-<pq-quiz src="my-quiz.trivia" seed="friday"></pq-quiz>
-```
-
-A build writes those files to `dist/v3/`. Copy `player.js` and `themes/` beside
-your page and the paths above hold.
-
-For a USB stick or a phone, build an offline pack:
-
-```bash
-bun run cli/index.ts pack my-quiz.trivia
-```
-
-See [offline](../guides/offline.html).
+More in [when something goes wrong](../guides/troubleshooting).
 
 ## Next
 
-- [Syntax reference](../syntax/reference.html) for every attribute.
-- [Themes](../guides/themes.html) to change the look.
-- [Languages](../guides/languages.html) to write the quiz twice.
-- [Multiplayer](../guides/multiplayer.html) to bring phones into it.
+- [Trivia Syntax](../syntax/overview) for rounds, timers, images and every
+  question type.
+- [Themes](../guides/themes) to change the colours and fonts.
+- [Live rooms](../guides/multiplayer) to let phones join.
+- [Printing and exporting](../guides/exporting) for handouts and spreadsheets.

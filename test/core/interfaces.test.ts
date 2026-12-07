@@ -14,6 +14,7 @@ import {
   type QuestionModel,
 } from "../../src/core/model/question";
 import { planQuiz } from "../../src/core/plan/plan";
+import { typeHintOf } from "../../src/core/model/typeHint";
 import {
   Confidence,
   ResponseKind,
@@ -118,6 +119,12 @@ describe("negation", () => {
     });
     expect(result.correct).toBe(true);
     expect(result.points).toBe(2);
+  });
+
+  test("the hint asks for the one false option, for the whole score", () => {
+    const hint = typeHintOf(question(QuestionType.Choice));
+    expect(hint?.correctCount).toBe(1);
+    expect(hint?.pointsPerAnswer).toBe(2);
   });
 
   test("picking a true statement is wrong", () => {

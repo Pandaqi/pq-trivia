@@ -279,6 +279,20 @@
   &:hover {
     border-color: var(--pq-ink);
   }
+
+  &[data-display="icon"] {
+    display: inline-grid;
+    place-items: center;
+    width: 2.4rem;
+    padding: 0;
+    border-radius: 50%;
+  }
+}
+
+.pq-settings-icon {
+  font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", sans-serif;
+  font-size: 1.2em;
+  line-height: 1;
 }
 
 /* A question slide has a strip. The button joins it, after the points, and
@@ -297,6 +311,12 @@
   &:hover {
     border-color: currentColor;
     background: color-mix(in srgb, currentColor 16%, transparent);
+  }
+
+  &[data-display="icon"] {
+    width: 1.75rem;
+    min-height: 1.75rem;
+    padding: 0;
   }
 }
 

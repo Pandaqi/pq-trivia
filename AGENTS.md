@@ -5,6 +5,7 @@
 PQ-Trivia: a plain-text quiz engine for pub quizzes and classrooms.
 
 Read `docs/` before changing anything. The syntax, the API and the guides live there.
+Documentation follows [docs/STYLE.md](docs/STYLE.md): practical first, technical detail in the appendix.
 
 Code style rules live in [CODING-STYLE](./CODING-STYLE.md)
 Styling rules live in [STYLES](./STYLES.md)

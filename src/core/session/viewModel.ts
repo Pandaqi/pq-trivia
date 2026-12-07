@@ -18,6 +18,7 @@ import {
 
 import type { QuizMeta } from "../model/quiz";
 import {
+  choicePickCount,
   QuestionType,
   questionMaxScore,
   type QuestionModel,
@@ -85,6 +86,11 @@ export interface QuestionViewModel {
   readonly rows: readonly string[];
   readonly scale: readonly string[];
   readonly multiple: boolean;
+  /**
+   * How many answers the question wants picked. A choice with one correct
+   * answer wants one; two correct answers want two. Never zero.
+   */
+  readonly pickCount: number;
   readonly parts: readonly QuestionPart[];
   readonly buckets: readonly string[];
   readonly targets: readonly HotspotTarget[];
@@ -289,6 +295,7 @@ export function questionScreen(
       ? (declaredMedia.find((item) => item.kind === MediaKind.Image) ?? null)
       : null,
     negated: question.negate,
+    pickCount: choicePickCount(question),
     eliminated: (state.lifelines[question.id] ?? []).includes(
       Lifeline.FiftyFifty,
     )

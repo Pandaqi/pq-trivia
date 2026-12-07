@@ -277,6 +277,26 @@ function Play({ quiz }: { readonly quiz: Quiz }): JSX.Element {
         />
         {t("offerInteractive")}
       </label>
+      <label class="pq-check">
+        <input
+          type="checkbox"
+          checked={config.allowNoIdea === true}
+          onChange={(event) =>
+            quiz.configure({ allowNoIdea: event.currentTarget.checked })
+          }
+        />
+        {t("noIdeaSetting")}
+      </label>
+      <label class="pq-check">
+        <input
+          type="checkbox"
+          checked={config.askConfidence === true}
+          onChange={(event) =>
+            quiz.configure({ askConfidence: event.currentTarget.checked })
+          }
+        />
+        {t("confidenceSetting")}
+      </label>
       <NumberSetting
         label={t("poolLabel")}
         value={seconds(config.pool)}

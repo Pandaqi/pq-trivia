@@ -29,6 +29,9 @@ Bun does everything: run TypeScript, check types, lint, format, test, bundle.
 
 Short sentences. Bullet lists. Simple phrasing.
 
+The docs follow [docs/STYLE.md](docs/STYLE.md): practical first, technical detail
+in the appendix.
+
 Commit messages are sentence case, no prefix, what changed:
 
 ```

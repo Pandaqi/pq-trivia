@@ -435,6 +435,7 @@ export function QuizApp({
       open={settingsOpen}
       onToggle={() => setSettingsOpen((value) => !value)}
       label={quiz.t("settings")}
+      iconOnly={quiz.config.settingsDisplay === "icon"}
     />
   ) : null;
 

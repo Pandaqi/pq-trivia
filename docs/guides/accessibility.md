@@ -1,7 +1,11 @@
 # Accessibility
 
-Target: WCAG 2.2 AA on Paper. Automated checks are cheap. The manual pass is the
-honest one.
+The player is built to work with a keyboard, a screen reader and large text.
+This page lists what is already handled, what you still have to check, and every
+keyboard shortcut.
+
+The target is WCAG 2.2 AA, the usual accessibility standard, on Paper.
+Automated checks are cheap. The manual pass is the honest one.
 
 ## Built in
 
@@ -47,8 +51,9 @@ honest one.
 | `-` / `_`           | smaller text                         |
 | `Home` / `Escape`   | start / end                          |
 
-Every key is V2's own. `Hotkeys` and `HotkeysForbidden` remap or switch them
-off. `AllowHotkeyMapping` shows the remap panel in Settings.
+Every key is V2's own. `Hotkeys` remaps them, and a key bound to an empty list
+switches that action off. `AllowHotkeyMapping` shows the remap panel in
+Settings.
 
 The timer is announced, not just drawn. A countdown that only exists visually is
 a countdown half the room cannot hear.

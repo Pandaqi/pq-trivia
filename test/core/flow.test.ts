@@ -6,6 +6,7 @@ import {
   type FlowContext,
 } from "../../src/core/session/flow";
 import { buildQuiz } from "../../src/core/model/quiz";
+import { answerRefs } from "../../src/core/model/answers";
 import { planQuiz } from "../../src/core/plan/plan";
 import { ResponseKind } from "../../src/core/session/responses";
 import { nextCheck, InteractivePolicy } from "../../src/core/session/policies";
@@ -161,5 +162,57 @@ describe("next checks", () => {
   test("answer mode is presentation, not input", () => {
     const check = nextCheck(playing, InteractivePolicy.Required);
     expect(check.issues).toEqual([]);
+  });
+});
+
+describe("choice picks", () => {
+  const pickQuiz = buildQuiz(`
+Question => Pick two
+Answers => A | B | C | D
+Type => Choice
+Correct => A | B
+ID => picks
+`);
+  const pickPlan = planQuiz(pickQuiz);
+  const target = pickPlan.questions[0];
+  if (target === undefined) {
+    throw new Error("the pick quiz lost its question");
+  }
+  const refs = answerRefs(target).map((ref) => ref.id);
+  const open = sessionReducer(
+    sessionReducer(
+      sessionReducer(
+        createSessionState(),
+        { type: "load/success", plan: pickPlan },
+        0,
+      ),
+      { type: "nav/next" },
+      0,
+    ),
+    { type: "interactive/set", interactive: true },
+    0,
+  );
+  const pick = (count: number) =>
+    sessionReducer(
+      open,
+      {
+        type: "response/set",
+        questionId: target.id,
+        response: {
+          kind: ResponseKind.Choice,
+          selected: refs.slice(0, count),
+        },
+      },
+      0,
+    );
+
+  test("one of two picks is not an answer yet", () => {
+    const check = nextCheck(pick(1), InteractivePolicy.Required);
+    expect(check.issues.map((entry) => entry.key)).toEqual(["needPicks"]);
+    expect(check.issues[0]?.params).toEqual({ count: 2 });
+  });
+
+  test("all the picks asked for move on", () => {
+    expect(nextCheck(pick(2), InteractivePolicy.Required).issues).toEqual([]);
   });
 });

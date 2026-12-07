@@ -219,22 +219,53 @@ export function isExternalPath(
   return prefixes.some((prefix) => path.includes(prefix));
 }
 
-/** Relative files live under `subFolderMedia`; links and absolute paths do not. */
+/** `media`, `media/`, `./media/` and `/media/` all mean `media/`. */
+function folderPath(folder: string | undefined): string {
+  const clean = (folder ?? "")
+    .trim()
+    .replace(/^\.\/+/, "")
+    .replace(/^\/+/, "")
+    .replace(/\/+$/, "");
+  return clean.length === 0 ? "" : `${clean}/`;
+}
+
+/** One slash between base and path, whether or not either one brought one. */
+function joinBase(base: string, path: string): string {
+  const trimmed = base.trim();
+  if (trimmed.length === 0) {
+    return path;
+  }
+  return `${trimmed.replace(/\/+$/, "")}/${path.replace(/^\.\/+/, "")}`;
+}
+
+/**
+ * Relative files live under `subFolderMedia` and start at `url`; links and
+ * absolute paths do not. Applying this twice is harmless: the first pass makes
+ * the path absolute or base-prefixed, which the second pass leaves alone.
+ */
 export function resolveMediaPath(
   path: string,
   options: MediaOptions = {},
 ): string {
-  const folder = options.subFolderMedia ?? "";
-  if (folder.length === 0 || path.length === 0) {
+  const value = path.trim();
+  if (value.length === 0) {
     return path;
   }
+  // `./media/x` is still a file next to the quiz, so it is joined below; only
+  // `/`, `../`, a scheme or a `#anchor` names somewhere of its own.
   if (
-    isExternalPath(path, options.linkPrefixes) ||
-    /^(\/|\.{1,2}\/|[a-z][a-z0-9+.-]*:|#)/i.test(path)
+    isExternalPath(value, options.linkPrefixes) ||
+    /^(\/|\.\.\/|[a-z][a-z0-9+.-]*:|#)/i.test(value)
   ) {
-    return path;
+    return value;
   }
-  return `${options.url ?? ""}${folder}${path}`;
+  const folder = folderPath(options.subFolderMedia);
+  // A path that already names the folder (`media/sheep.ogg`) is not doubled.
+  const relative =
+    folder.length > 0 && !value.startsWith(folder)
+      ? `${folder}${value}`
+      : value;
+  return joinBase(options.url ?? "", relative);
 }
 
 function resolveSrcset(value: string, options: MediaOptions): string {

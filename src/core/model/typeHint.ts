@@ -3,7 +3,12 @@
  * them into words, so core stays free of interface strings.
  */
 
-import { pointsPerPart, QuestionType, type QuestionModel } from "./question";
+import {
+  choicePickCount,
+  pointsPerPart,
+  QuestionType,
+  type QuestionModel,
+} from "./question";
 
 export interface QuestionTypeHint {
   readonly kind: QuestionType;
@@ -31,8 +36,16 @@ export function typeHintOf(question: QuestionModel): QuestionTypeHint | null {
   if (NO_TYPE_HINT.has(question.type)) {
     return null;
   }
-  const parts = Math.max(question.correct.length, 1);
-  const pointsPerAnswer = pointsPerPart(question);
+  // A negated choice picks the false options, so its "correct" count is the
+  // table minus the true ones, and one pick earns the whole score.
+  const parts =
+    question.type === QuestionType.Choice
+      ? choicePickCount(question)
+      : Math.max(question.correct.length, 1);
+  const pointsPerAnswer =
+    question.type === QuestionType.Choice
+      ? Math.round((question.score / parts) * 10) / 10
+      : pointsPerPart(question);
   return {
     kind: question.type,
     answerCount: question.answers.length,

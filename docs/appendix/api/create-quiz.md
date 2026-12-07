@@ -43,7 +43,7 @@ shell around the factory, so the state getters stay live.
 ## Config
 
 Every key below also works in the `.trivia` header. The
-[reference](../syntax/reference.html) lists the header spelling of each one.
+[reference](../../syntax/reference) lists the header spelling of each one.
 Code wins over the file.
 
 ### Order
@@ -136,6 +136,8 @@ duration: `QuizLimit => 45m`.
 | `printTypeHints`                | `true`    | Type line on paper                            |
 | `questionNumbers`               | `true`    | Number questions on screen and paper          |
 | `questionTypeHints`             | `true`    | "This is an open question." under the title   |
+| `allowNoIdea`                   | `false`   | Offer a "No idea" button on every question   |
+| `askConfidence`                 | `false`   | Ask how sure the player is after every answer |
 | `metadataIcons`                 | `true`    | Icons in the question header                  |
 | `answerLabels`                  | `letters` | `letters`, `lowercase`, `numbers`, `roman`, `none` |
 
@@ -156,6 +158,7 @@ duration: `QuizLimit => 45m`.
 | ----------------------- | ------- | ---------------------------------------------- |
 | `settings`              | none    | Host controls on the start screen              |
 | `hideDefaultSettings`   | `false` | Hide the built-in settings                     |
+| `settingsDisplay`       | `text`  | `text` or `icon` for the settings control       |
 | `hideErrors`            | `false` | Hide the problems panel                        |
 | `hideDefaultStyles`     | `false` | Do not inject the built-in stylesheet          |
 | `themeDisabled`         | `false` | Ignore `theme`                                 |
@@ -373,11 +376,13 @@ Light DOM. One quiz per element. `element.quiz` gives you the controller;
 | `shuffle-rounds`     | Shuffle rounds                                |
 | `theme`              | Theme folder or stylesheet                    |
 | `theme-upload`       | Show the folder picker                        |
-| `base-url`           | Root for relative paths                       |
+| `base-url`           | Root for relative paths; defaults to the `src` file's folder |
 | `subfolder-media`    | Folder for media                              |
 | `subfolder-theme`    | Folder for bare theme names                   |
 | `media-formats`      | Extensions treated as media                   |
-| `language-default`   | Root language                                 |
+| `language-default`   | Content language when a file carries no `Language` header. The embedding page sets it |
+| `ui-language`        | Interface language. The embedding page sets it; the element never reads the host page |
+| `settings-display`   | `text` or `icon` for the settings control      |
 | `filenames`          | Explicit file list, comma separated           |
 | `filename`           | Base name for probing                         |
 | `file-extensions`    | Extensions to try when probing                |
@@ -386,3 +391,10 @@ Light DOM. One quiz per element. `element.quiz` gives you the controller;
 
 `auto-discover` is off by default. An explicit `filenames` list works without
 it.
+
+Relative media (`Media => media/a.ogg`), `srcset`, posters, captions and bare
+theme names resolve from the quiz file's own folder, which the element derives
+from `src`. A quiz on `/quizzes/sound/` therefore also works when the page around
+it lives at `/nl/quizzes/sound/`, and a wrapper never has to pass `base-url` to
+make that true. `subfolder-media` names a folder inside that root; a path that
+already includes it is not prefixed twice.

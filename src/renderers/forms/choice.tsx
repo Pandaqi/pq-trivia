@@ -6,7 +6,7 @@ import {
   ResponseKind,
   setReasonedPick,
   setReasonedText,
-  toggleChoice,
+  toggleChoiceLimited,
 } from "../../core/session/responses";
 import { useT } from "../preact/i18n";
 import { answerLabel } from "../preact/components/answerLabels";
@@ -20,12 +20,15 @@ function AnswerButton({
   answer,
   index,
   chosen,
+  blocked,
 }: {
   readonly quiz: Quiz;
   readonly screen: InputProps["screen"];
   readonly answer: InputProps["screen"]["answers"][number];
   readonly index: number;
   readonly chosen: boolean;
+  /** The question has all the picks it asked for already. */
+  readonly blocked: boolean;
 }): JSX.Element {
   const t = useT();
   return (
@@ -33,7 +36,9 @@ function AnswerButton({
       type="button"
       class="pq-answer"
       aria-pressed={chosen}
+      aria-disabled={blocked ? "true" : undefined}
       data-pq-selected={chosen ? "true" : "false"}
+      data-pq-blocked={blocked ? "true" : undefined}
       data-pq-eliminated={
         screen.eliminated.includes(answer.id) ? "true" : "false"
       }
@@ -44,7 +49,10 @@ function AnswerButton({
       onClick={() => {
         const response = quiz.state.responses[screen.id];
         if (response?.kind === ResponseKind.Choice) {
-          quiz.setResponse(screen.id, toggleChoice(response, answer.id));
+          quiz.setResponse(
+            screen.id,
+            toggleChoiceLimited(response, answer.id, screen.pickCount),
+          );
         }
       }}
     >
@@ -90,6 +98,9 @@ export function ChoiceInput({
   const selected =
     response.kind === ResponseKind.Choice ? response.selected : [];
   const invalid = messageFor(issues, "answer") !== null;
+  // One pick replaces, as a radio group does. Two or more fill up and stop.
+  const pickCount = Math.max(1, screen.pickCount);
+  const atLimit = pickCount > 1 && selected.length >= pickCount;
   return (
     <>
       {screen.negated ? <p class="pq-field-note">{t("pickFalse")}</p> : null}
@@ -102,6 +113,7 @@ export function ChoiceInput({
               answer={answer}
               index={index}
               chosen={selected.includes(answer.id)}
+              blocked={atLimit && !selected.includes(answer.id)}
             />
           </li>
         ))}

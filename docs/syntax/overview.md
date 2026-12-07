@@ -22,15 +22,15 @@ Seed => vinyl-night
 Syntax => 3
 ```
 
-`# Title` names the quiz. `Title => ...` does the same. The header is everything
-above the first block.
+`# Title` names the quiz. `Title => ...` does the same. Everything above the
+first question or round is the header.
 
 Any global setting also works here: `MediaFormats => jpg | png`,
 `ShuffleQuestions => true`, `FilterSections => Round two`. The
 [reference](reference.html) lists every header spelling and its config key.
 
-Code wins over the file. Pass the same key to `new Quiz({ ... })` and your value
-is used.
+If a page builds the player in code, the same key passed there wins over the
+file.
 
 ## The seed
 
@@ -140,8 +140,8 @@ Range => 0
 `Range => 2` accepts 1987 to 1991. `Type => Range` is implied by `Range`, but
 an explicit `Type` wins.
 
-For a guess with a wider margin, use `Estimate`. It takes the same `Range`
-margin. `Unit` is printed next to the number and never graded.
+`Estimate` grades like `Range` and adds a `Unit` that is printed next to the
+number but never graded. Writers often give it a wide margin.
 
 ```txt
 Question => How far away is the moon?

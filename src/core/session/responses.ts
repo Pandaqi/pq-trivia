@@ -167,6 +167,38 @@ export function toggleChoice(response: Response, answerId: string): Response {
   return { kind: ResponseKind.Choice, selected };
 }
 
+/**
+ * A choice that knows how many picks it wants. One pick replaces the last, as
+ * a radio group does; a fixed set fills up and then refuses a further pick
+ * instead of quietly grading an over-answer wrong.
+ */
+export function toggleChoiceLimited(
+  response: Response,
+  answerId: string,
+  limit = 1,
+): Response {
+  if (response.kind !== ResponseKind.Choice) {
+    return response;
+  }
+  if (response.selected.includes(answerId)) {
+    return {
+      kind: ResponseKind.Choice,
+      selected: response.selected.filter((id) => id !== answerId),
+    };
+  }
+  const max = Math.max(1, Math.floor(limit));
+  if (max <= 1) {
+    return { kind: ResponseKind.Choice, selected: [answerId] };
+  }
+  if (response.selected.length >= max) {
+    return response;
+  }
+  return {
+    kind: ResponseKind.Choice,
+    selected: [...response.selected, answerId],
+  };
+}
+
 export function setOpenText(response: Response, text: string): Response {
   return response.kind === ResponseKind.Open
     ? { kind: ResponseKind.Open, text }

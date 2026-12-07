@@ -1,8 +1,14 @@
 # Offline
 
+A quiz should work with no internet at all. This page shows how to put one on a
+USB stick, a laptop or a school computer before you leave.
+
 A pub with bad Wi-Fi is the normal case, not the edge case.
 
 ## The pack
+
+The pack command comes with the project. If `bun` is not set up yet,
+[Install](../appendix/install) has the one-time steps.
 
 ```bash
 bun run cli/index.ts pack questions/my-quiz.trivia --out dist/pack/night

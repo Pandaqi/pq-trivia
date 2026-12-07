@@ -7,6 +7,8 @@ Write a whole quiz in the page. No Notepad open on the other screen.
 The wizard is its own bundle. A normal build leaves it out, so a player page
 never downloads an authoring tool.
 
+In the project folder ([Install](../appendix/install) sets that up once):
+
 ```bash
 bun run build --editor
 ```

@@ -143,13 +143,19 @@ export function Answers(props: InputProps): JSX.Element {
     return h(custom, props);
   }
   const Input = INPUTS[props.screen.type] ?? OpenInput;
+  // Both extras are opt-in: they are useful to a teacher who wants them and
+  // noise to everyone else, so a quiz shows neither unless it asks.
+  const noIdea = props.quiz.config.allowNoIdea === true;
+  const confidence = props.quiz.config.askConfidence === true;
   return (
     <>
       <Input {...props} />
-      <div class="pq-response-extras pq-center">
-        <NoIdea {...props} />
-        <ConfidencePicker {...props} />
-      </div>
+      {noIdea || confidence ? (
+        <div class="pq-response-extras pq-center">
+          {noIdea ? <NoIdea {...props} /> : null}
+          {confidence ? <ConfidencePicker {...props} /> : null}
+        </div>
+      ) : null}
       <WagerPicker {...props} />
     </>
   );

@@ -8,6 +8,7 @@
 import { gradeQuestion } from "../grading/grading";
 import { answerRefs } from "../model/answers";
 import {
+  choicePickCount,
   ContinueMode,
   QuestionType,
   type QuestionModel,
@@ -56,6 +57,7 @@ function issue(
 function isComplete(question: QuestionModel, response: Response): boolean {
   switch (question.type) {
     case QuestionType.Choice:
+      return picksOf(response) === choicePickCount(question);
     case QuestionType.Match:
     case QuestionType.Open:
     case QuestionType.Range:
@@ -127,10 +129,39 @@ export function responseIssues(
     return dedupe(issues);
   }
 
+  const short = shortPicksIssue(question, response);
+  if (short !== null) {
+    issues.push(short);
+  }
   if (policy === InteractivePolicy.Strict && !isComplete(question, response)) {
     issues.push(...completenessIssues(question, response));
   }
   return dedupe(issues);
+}
+
+function picksOf(response: Response): number {
+  return response.kind === ResponseKind.Choice ? response.selected.length : 0;
+}
+
+/**
+ * A choice with more than one right answer wants all of them. One pick of two
+ * is not an answer yet, so `next()` says how many are still missing instead of
+ * moving on or silently grading a half answer wrong.
+ */
+function shortPicksIssue(
+  question: QuestionModel,
+  response: Response,
+): ResponseIssue | null {
+  if (question.type !== QuestionType.Choice) {
+    return null;
+  }
+  const wanted = choicePickCount(question);
+  if (wanted <= 1 || picksOf(response) >= wanted) {
+    return null;
+  }
+  return issue(question, "answer", `Choose ${wanted} answers.`, "needPicks", {
+    count: wanted,
+  });
 }
 
 function messageFor(question: QuestionModel): readonly [string, string] {

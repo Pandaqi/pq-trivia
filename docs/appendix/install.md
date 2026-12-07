@@ -1,5 +1,9 @@
 # Install
 
+Just want to play or print a quiz? The [five-minute quiz](../getting-started/quick-start)
+is the short path. This page is the full list: release, build, package, and the
+worker for very large files.
+
 PQ-Trivia is a JavaScript file and a quiz text file. No account, no server, no
 separate CSS.
 

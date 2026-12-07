@@ -1,10 +1,15 @@
 # Languages
 
+This page is for a quiz that people read in more than one language, or for
+changing the language of the buttons. A quiz in one language needs none of it.
+
 Two things are translated, and they are separate:
 
 - **Content**: `Language`, `Translation` and `SyncAll` in the quiz file.
 - **Interface**: every label, button and status line, in the languages your
   build carries, with your own strings on top.
+
+The file part comes first; the code blocks are for a page you build yourself.
 
 ## One file per language
 
@@ -74,7 +79,8 @@ const quiz = createQuiz({
 ```
 
 - `languageDefault` is the root: shown first, and the one translations copy
-  properties from.
+  properties from. It fills untagged questions and files; a file's own
+  `Language` header still names that file's language.
 - `languages` is a shortlist. Leave it out and every language found in the
   files is available.
 - `quiz.languages()` lists what actually loaded.
@@ -100,7 +106,7 @@ asks for the same for one question; `SyncAll => false` opts one question out.
 The default build carries every file in `src/i18n/locales/`. Pick the language
 with `languageDefault`, or switch with `setLanguage`; the interface follows.
 Build with `--languages` to ship only the ones you need, including none. See
-[builds](builds.html).
+[builds](../appendix/builds).
 
 Settings has two dropdowns. The first picks the quiz language, from the files
 you loaded. The second picks the interface language, from the ones this build

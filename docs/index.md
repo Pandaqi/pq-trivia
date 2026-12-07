@@ -4,60 +4,58 @@ layout: home
 hero:
   name: PQ-Trivia
   text: A quiz is a text file
-  tagline: Write plain text. Play, print or grade it.
+  tagline: Write the questions in plain text. Play them on a screen, or print them.
   actions:
     - theme: brand
-      text: Five-minute quiz
+      text: Make your first quiz
       link: /getting-started/quick-start
     - theme: alt
-      text: Trivia Syntax
+      text: See the file format
       link: /syntax/overview
 ---
 
 ## What it is
 
-Write questions in a file you can email. Open a page. Play.
+You write a quiz the way you write a shopping list, in a plain text file. Open
+the page and the quiz plays: one question at a time, with buttons, a score and a
+results screen. The same file prints on paper.
 
-![A choice question in the paper theme.](/screenshots/03-question.png)
+![A choice question on screen, with points, a timer and answer buttons](/screenshots/03-question.png)
 
-- Rounds, hints, timers, explanations, media, scoring.
-- Interactive play with real grading and a results page.
-- Print a handout, an answer sheet and a grade table.
-- Works from a folder on a USB stick. No account, no backend.
-- Phones can join a live room. Separate bundle, off by default.
+There is nothing to install and no account. Two files in a folder are enough, on
+a laptop, a USB stick or a school computer.
 
-## One seed, one quiz
+## Three steps to a working quiz
 
-A quiz with a seed always plays the same way: same rounds, same question order,
-same answer order. Print and export use that same plan, so the paper you hand
-out matches the screen. Answer order comes from the question itself, not the
-seed, so the letter boxes on a printed form line up with the quiz whenever you
-print it.
+1. **Download two files.** `pq-trivia.min.js` and `index.html`, from the
+   [latest release](https://github.com/Pandaqi/pq-trivia/releases/latest).
+2. **Put them in one folder** and double-click `index.html`.
+3. **Insert a quiz file.** Press the button, pick your `.trivia` file, and play.
 
-## Live, from the same page
+No quiz file yet? [The five-minute quiz](/getting-started/quick-start) has a small
+one you can copy, and walks through the rest.
 
-Press **Go live** on the start screen for the room code and QR. A phone opens
-the same page and presses **Join live**, or scans the QR and lands in the room.
+## What you can do with it
 
-|                                                       |                                                     |
-| ----------------------------------------------------- | --------------------------------------------------- |
-| ![Live host lobby](/screenshots/05-live.png)           | ![Join a live quiz](/screenshots/02-join.png)        |
-| The host.                                             | The player.                                         |
+- **Play on a screen.** One question at a time, with hints, timers and a results
+  page. Keyboard or mouse.
+- **Print it.** The quiz, a blank answer form, and a marking sheet. The paper
+  keeps the order the screen used.
+- **Let phones join.** Everyone answers on their own phone. You reveal on the big
+  screen.
+- **Take it offline.** A folder on a USB stick works with no network at all.
 
-## Where to start
+![The start screen, with Go live and Join live](/screenshots/01-start.png)
 
-| You want to                 | Read                                                     |
-| --------------------------- | -------------------------------------------------------- |
-| Make a quiz this afternoon  | [Five-minute quiz](getting-started/quick-start.html)     |
-| Know what an attribute does | [Reference](syntax/reference.html)                       |
-| Put it in your own app      | [createQuiz](api/create-quiz.html)                       |
-| Bring phones into the room  | [Multiplayer](guides/multiplayer.html)                   |
-| Print or export             | [Exporting](guides/exporting.html)                       |
-| Write quizzes in the page   | [The wizard](guides/wizard.html)                         |
-| Move off V2                 | [Migrating](getting-started/migrating-from-v2.html)      |
+## Where to go next
 
-## A little history
+| I want to                        | Read                                              |
+| -------------------------------- | ------------------------------------------------- |
+| Make a quiz this afternoon       | [Five-minute quiz](/getting-started/quick-start)  |
+| Learn what I can write in a file | [Trivia Syntax](/syntax/overview)                 |
+| Print a handout or answer sheet  | [Printing and exporting](/guides/exporting)       |
+| Run a quiz night with phones     | [Live rooms](/guides/multiplayer)                 |
+| Change how it looks              | [Themes](/guides/themes)                          |
+| Put it on my own website         | [Install](/appendix/install)                      |
 
-V2 sold quizzes at [The Wayward Melody](https://thewaywardmelody.com). V3 keeps
-the same text and rebuilds the engine: parse, plan, play and grade without a
-DOM. Old files still work.
+Something not working? [When something goes wrong](/guides/troubleshooting).

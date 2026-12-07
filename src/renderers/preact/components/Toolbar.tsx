@@ -22,19 +22,30 @@ export function SettingsToggle({
   open,
   onToggle,
   label,
+  iconOnly = false,
 }: {
   readonly open: boolean;
   readonly onToggle: () => void;
   readonly label: string;
+  readonly iconOnly?: boolean;
 }): JSX.Element {
   return (
     <button
       type="button"
       class="pq-settings-toggle"
+      data-display={iconOnly ? "icon" : "text"}
+      aria-label={iconOnly ? label : undefined}
+      title={iconOnly ? label : undefined}
       aria-expanded={open}
       onClick={onToggle}
     >
-      {label}
+      {iconOnly ? (
+        <span class="pq-settings-icon" aria-hidden="true">
+          {"\u2699\uFE0E"}
+        </span>
+      ) : (
+        label
+      )}
     </button>
   );
 }

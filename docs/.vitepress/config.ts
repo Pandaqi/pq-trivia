@@ -2,53 +2,62 @@ import { defineConfig } from "vitepress";
 
 export default defineConfig({
   title: "PQ-Trivia",
-  description: "A plain-text quiz engine for pub quizzes and classrooms.",
+  description: "Write a quiz as plain text. Play it, print it, or grade it.",
   base: "/pq-trivia/",
   cleanUrls: true,
   lastUpdated: true,
   themeConfig: {
     nav: [
-      { text: "Guide", link: "/getting-started/install" },
-      { text: "Syntax", link: "/syntax/overview" },
-      { text: "API", link: "/api/create-quiz" },
+      { text: "Start here", link: "/getting-started/quick-start" },
+      { text: "Make a quiz", link: "/syntax/overview" },
+      { text: "Play, print, share", link: "/guides/exporting" },
+      { text: "Appendix", link: "/appendix/" },
     ],
     sidebar: [
       {
-        text: "Getting started",
+        text: "Start here",
         items: [
-          { text: "Install", link: "/getting-started/install" },
+          { text: "Overview", link: "/" },
           { text: "Five-minute quiz", link: "/getting-started/quick-start" },
           {
-            text: "Migrating from V2",
-            link: "/getting-started/migrating-from-v2",
+            text: "When something goes wrong",
+            link: "/guides/troubleshooting",
           },
         ],
       },
       {
-        text: "Syntax",
+        text: "Make a quiz",
         items: [
-          { text: "Overview", link: "/syntax/overview" },
+          { text: "Trivia Syntax", link: "/syntax/overview" },
           { text: "Attribute reference", link: "/syntax/reference" },
-        ],
-      },
-      {
-        text: "Guides",
-        items: [
+          { text: "The wizard", link: "/guides/wizard" },
           { text: "Themes", link: "/guides/themes" },
           { text: "Languages", link: "/guides/languages" },
-          { text: "Builds", link: "/guides/builds" },
-          { text: "Offline", link: "/guides/offline" },
-          { text: "Multiplayer", link: "/guides/multiplayer" },
-          { text: "Exporting", link: "/guides/exporting" },
-          { text: "Accessibility", link: "/guides/accessibility" },
-          { text: "The wizard", link: "/guides/wizard" },
         ],
       },
       {
-        text: "API",
+        text: "Play, print, share",
         items: [
-          { text: "createQuiz", link: "/api/create-quiz" },
-          { text: "Plugins", link: "/api/plugins" },
+          { text: "Printing and exporting", link: "/guides/exporting" },
+          { text: "Live rooms", link: "/guides/multiplayer" },
+          { text: "Offline", link: "/guides/offline" },
+          { text: "Accessibility", link: "/guides/accessibility" },
+        ],
+      },
+      {
+        text: "Appendix",
+        items: [
+          {
+            text: "For developers and the curious",
+            link: "/appendix/",
+          },
+          { text: "Install", link: "/appendix/install" },
+          { text: "Builds", link: "/appendix/builds" },
+          { text: "createQuiz", link: "/appendix/api/create-quiz" },
+          { text: "Plugins", link: "/appendix/api/plugins" },
+          { text: "Migrating from V2", link: "/appendix/migrating-from-v2" },
+          { text: "How it works", link: "/appendix/how-it-works" },
+          { text: "How we write docs", link: "/STYLE" },
         ],
       },
     ],

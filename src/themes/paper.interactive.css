@@ -868,7 +868,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--pq-gap);
-  margin-top: 0.6rem;
+  margin-top: var(--pq-gap);
 }
 
 .pq-confidence {
@@ -883,7 +883,7 @@
   align-items: center;
   gap: 0.5rem;
   max-width: 30rem;
-  margin-top: 0.5rem;
+  margin-top: var(--pq-gap);
 }
 
 /* The keypad is for thumbs. A mouse keeps the field. */

@@ -36,6 +36,34 @@ function payloadOf(text: string, source: string): LoadInput {
 
 const ELEMENT_NAME = "pq-quiz";
 
+/** A base URL always ends in a slash, so `new URL("media/x", base)` works. */
+function asFolder(url: URL): string {
+  return url.href.endsWith("/") ? url.href : `${url.href}/`;
+}
+
+/**
+ * The folder the quiz file lives in, absolute. Relative media and theme paths
+ * start there, not at the host page: a translated page (`/nl/quizzes/x/`) that
+ * embeds `/quizzes/x/quiz.trivia` would otherwise look for
+ * `/nl/quizzes/x/media/...` and miss every file.
+ */
+function folderOf(source: string): string | null {
+  try {
+    return asFolder(new URL(".", new URL(source, document.baseURI)));
+  } catch {
+    return null;
+  }
+}
+
+/** `base-url` may be a path; every consumer needs an absolute URL. */
+function declaredBase(value: string): string | null {
+  try {
+    return asFolder(new URL(value, document.baseURI));
+  } catch {
+    return null;
+  }
+}
+
 function truthy(value: string | null): boolean {
   return value === "" || value === "true" || value === "1" || value === "yes";
 }
@@ -56,6 +84,8 @@ export class QuizElement extends HTMLElement {
       "subfolder-theme",
       "media-formats",
       "language-default",
+      "ui-language",
+      "settings-display",
       "seed",
       "shuffle-questions",
       "shuffle-rounds",
@@ -69,6 +99,8 @@ export class QuizElement extends HTMLElement {
   #mounted: MountedQuiz | null = null;
   #manifest: QuizManifest | null = null;
   #generation = 0;
+  /** Absolute folder for the quiz's own relative files. */
+  #base: string | null = null;
 
   get quiz(): Quiz | null {
     return this.#quiz;
@@ -103,6 +135,17 @@ export class QuizElement extends HTMLElement {
     this.replaceChildren(host);
 
     const parser = QuizElement.parser;
+    const source = this.getAttribute("src");
+    // An explicit `base-url` wins; otherwise the quiz file's own folder is the
+    // base, so nothing depends on how the host page happens to be addressed.
+    const declared = this.getAttribute("base-url");
+    const baseUrl =
+      declared === null
+        ? source === null
+          ? null
+          : folderOf(source)
+        : declaredBase(declared);
+    this.#base = baseUrl;
     const quiz = createQuiz({
       config: {
         seed: this.getAttribute("seed") ?? "",
@@ -114,9 +157,7 @@ export class QuizElement extends HTMLElement {
         ...(this.hasAttribute("theme-upload")
           ? { themeUpload: truthy(this.getAttribute("theme-upload")) }
           : {}),
-        ...(this.getAttribute("base-url") === null
-          ? {}
-          : { url: this.getAttribute("base-url") as string }),
+        ...(baseUrl === null ? {} : { url: baseUrl }),
         ...(this.getAttribute("subfolder-media") === null
           ? {}
           : { subFolderMedia: this.getAttribute("subfolder-media") as string }),
@@ -131,20 +172,33 @@ export class QuizElement extends HTMLElement {
                 .map((entry) => entry.trim())
                 .filter((entry) => entry.length > 0),
             }),
+        // The host names both languages explicitly; the element never reads the
+        // embedding page. A wrapper hands over `language-default` (content) and
+        // `ui-language` (chrome) — see docs/api/create-quiz.md.
         ...(this.getAttribute("language-default") === null
           ? {}
           : {
               languageDefault: this.getAttribute("language-default") as string,
+            }),
+        ...(this.getAttribute("ui-language") === null
+          ? {}
+          : { uiLanguage: this.getAttribute("ui-language") as string }),
+        ...(this.getAttribute("settings-display") === null
+          ? {}
+          : {
+              settingsDisplay: this.getAttribute("settings-display") as
+                "text" | "icon",
             }),
         answersKey: browserAnswerKey,
       },
       ...(parser === null ? {} : { parseText: parser }),
     });
     this.#quiz = quiz;
-    this.#mounted = mountQuiz(quiz, host);
+    // An element on someone else's page: never rename their tab or relabel
+    // their document. The host states the language and owns the head.
+    this.#mounted = mountQuiz(quiz, host, { keepHead: true });
 
     const theme = this.getAttribute("theme");
-    const source = this.getAttribute("src");
     if (source === null) {
       // The numbered probe is opt-in. Explicit names still work: a page that
       // writes `filenames` has already said which files it wants.
@@ -188,7 +242,7 @@ export class QuizElement extends HTMLElement {
       .filter((extension) => extension.length > 0);
     const pattern = this.getAttribute("filename") ?? "questions";
     const files = await findQuizFiles({
-      base: this.getAttribute("base-url") ?? "",
+      base: this.#base ?? "",
       folder: this.getAttribute("questions-folder") ?? "",
       questions: names.length === 0 ? [`${pattern}-*`] : names,
       extensions,
@@ -232,7 +286,7 @@ export class QuizElement extends HTMLElement {
 
   async #applyTheme(folder: string, generation: number): Promise<void> {
     try {
-      const base = this.getAttribute("base-url") ?? "";
+      const base = this.#base ?? "";
       const path = base.length === 0 ? folder : new URL(folder, base).href;
       const theme = await loadTheme(resolveThemeFolder(path));
       if (generation !== this.#generation) {

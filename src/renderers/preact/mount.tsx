@@ -45,6 +45,12 @@ export interface MountOptions {
    * preview inside an editor turns it off, so the caret stays where it was.
    */
   readonly focusScreens?: boolean;
+  /**
+   * Leave the embedding page's title and `<html lang>` alone. On for any
+   * embedded player: the wrapper owns its document, and a product that
+   * renames the tab or relabels the page is changing someone else's site.
+   */
+  readonly keepHead?: boolean;
 }
 
 const PRINT_VARIANTS: Readonly<Record<PrintKind, PrintVariant>> = {
@@ -77,12 +83,14 @@ export function mountQuiz(
     target,
   );
 
-  // The title, language, charset and viewport come from the quiz, not the page.
-  applyHeadFromQuiz(quiz);
+  // Standalone, the title, language, charset and viewport come from the quiz.
+  // Embedded, the page already has all four and keeps them.
+  const ownsHead = options.keepHead !== true;
+  if (ownsHead) applyHeadFromQuiz(quiz);
 
   // A saved choice wins over the author's default. The switch writes both.
   const syncChrome = (): void => {
-    applyHeadFromQuiz(quiz);
+    if (ownsHead) applyHeadFromQuiz(quiz);
     applyThemeMode(storedThemeMode() ?? quiz.config.themeMode);
   };
   syncChrome();

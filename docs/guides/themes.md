@@ -1,6 +1,10 @@
 # Themes
 
-A theme is a folder, like V2:
+A theme changes how a quiz looks: its colours, its fonts, its background. The
+default is called Paper and it is already inside the player, so you only need
+this page when you want something else.
+
+A theme is a folder:
 
 ```txt
 themes/forest/
@@ -19,7 +23,7 @@ brings its own fonts, colours and backgrounds.
 <pq-quiz src="quiz.trivia" theme="themes/forest/"></pq-quiz>
 ```
 
-Or from a host that builds its own player:
+Or from a page that builds its own player:
 
 ```ts
 const quiz = createQuiz({ config: { theme: "themes/forest/" } });
@@ -91,8 +95,8 @@ The audit checks five text/surface pairs against WCAG AA (4.5:1): ink on paper,
 ink on slide, muted text on paper, accent ink on accent, and strip ink on strip.
 It also loads each background, warns when one is stretched past twice its width,
 and names a background file that is not there. The warning floats over the page in its own colours, so it stays readable
-in any theme. It fades after twelve seconds and a click dismisses it. Turn it off
-with `ThemeAudit => false` or the setting in Settings.
+in any theme. A click dismisses it. Turn it off with `ThemeAudit => false` or the setting
+in Settings.
 
 ## `theme.trivia-theme`
 
@@ -138,7 +142,7 @@ question brings its image back.
 
 ## Upload a folder at quiz start
 
-A host can open a theme folder from disk. Nothing is uploaded; the files stay
+A page can open a theme folder from disk. Nothing is uploaded; the files stay
 local and become blob URLs.
 
 ```html

@@ -15,6 +15,14 @@
   }
 }
 
+/* A question that has all the picks it asked for: the rest stay visible, but
+   they stop looking like something you can still take. */
+.pq-answer[data-pq-blocked="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
 .pq-answer {
   position: relative;
   display: flex;
@@ -183,7 +191,7 @@
   width: 100%;
   max-width: 72rem;
   margin-inline: auto;
-  padding-top: var(--pq-gap);
+  padding-top: var(--pq-gap-lg);
 
   /* Stacked slides read top-down. Stretching the two grid rows split the
      content apart and left a hole between the question and its answers. */
@@ -312,7 +320,10 @@
 }
 
 .pq-media audio {
-  width: min(100%, 26rem);
+  /* A shrink-to-fit figure resolves a percentage width against an indefinite
+     parent, which is 0px. Give the clip a real width instead. */
+  width: 26rem;
+  max-width: 100%;
 }
 
 .pq-media-credit {
@@ -407,7 +418,7 @@
    the answer reveal brings it, so it sits where the eye already is. */
 .pq-explanation {
   max-width: var(--pq-max-text);
-  margin: var(--pq-gap) auto 0;
+  margin: var(--pq-gap-lg) auto 0;
   font-family: var(--pq-font-heading);
   font-style: italic;
   font-size: var(--pq-text-md);

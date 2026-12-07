@@ -5,8 +5,8 @@ reveals, the leaderboard moves.
 
 ![The host lobby: room code, QR, roster and reveal mode.](/screenshots/05-live.png)
 
-The live code lives in its own bundle. The default player does not contain it.
-The one-file build does, and that is the shortest path.
+The live code is a separate file. The normal player page leaves it out; the
+one-file download includes it, and that is the shortest path.
 
 ## One page, two doors
 
@@ -36,6 +36,8 @@ there — but there is no QR to scan.
 ## Two transports
 
 Trystero is inside `multiplayer.js` and the one-file build. Nothing to install.
+
+A host page you build yourself picks a transport and mounts the room:
 
 | Transport          | Reach                    | Setup            |
 | ------------------ | ------------------------ | ---------------- |
@@ -80,7 +82,7 @@ comes from `?pq-live=ABCD`.
 
 ## Watching
 
-A watcher joins the same room with `watch: true`, or `?watch=1` in the link.
+A watcher joins the same room with `watching: true`, or `?watch=1` in the link.
 They get the questions and the reveals, and no answer form. A watcher takes no
 seat, so a full room still lets one in, and never shows up on the board.
 
@@ -189,15 +191,17 @@ That is enforced in `present.ts`, not in the renderer.
 ## Protocol v1
 
 ```ts
-{
-  v: (1, type, id, ts, from, payload);
-}
+{ v: 1, type, id, ts, from, payload }
 ```
+
+`v` is the protocol version, `id` names the message (the host drops a repeat),
+`ts` is when it was sent, and `from` is the sender.
 
 Host to players: `room:state`, `question:show`, `question:close`,
 `answer:reveal`, `score:update`, `quiz:end`, `ping`.
 
-Players to host: `join`, `answer:submit`, `ready`, `pong`.
+Players to host: `join`, `answer:submit`, `ready`, `buzz`, `room:sync` (a
+phone that missed the question asks again), `pong`.
 
 Message ids are deduplicated. The host owns all state.
 
