@@ -1,0 +1,28 @@
+# Twee Talen, Eén Quiz
+Author => Tiamo Pastoor
+Language => nl
+Seed => two-languages
+Description => Dezelfde drie vragen in het Engels en het Nederlands. Druk op L om te wisselen.
+
+## WHAT
+Type => Section
+Question => WHAT
+Comment => Dezelfde drie vragen in beide talen. Druk op L om te wisselen.
+
+Question => Deze vraag hoort meerdere vertalingen te hebben, en heeft een custom ID (willekeurige volgorde).
+ID => question-multilang-2
+Answers => Hoepelepoep
+
+## ANOTHER
+Type => Section
+Question => ANOTHER
+
+Question => Deze vraag hoort meerdere vertalingen te hebben, en heeft een custom ID.
+ID => question-multilang
+Answers => Ja | Nee
+Correct => Ja
+
+Question => Deze vraag hoort meerdere vertalingen te hebben, en heeft GEEN custom ID ( = auto match via index).
+Answers => Ja | Nee
+Correct => Ja
+Section => WHAT

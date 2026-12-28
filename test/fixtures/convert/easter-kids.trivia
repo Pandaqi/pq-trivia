@@ -1,0 +1,204 @@
+# Quiz of Easter Kids
+Author => Tiamo Pastoor
+Language => en
+Seed => quiz-of-easter-kids
+Description => A short Easter quiz for young children: warm-up questions, riddles, true or false, odd one out, bunnies, the story behind the feast, and a little egg spotting.
+
+## General Knowledge
+Type => Section
+Question => General Knowledge
+Comment => Some simple questions to warm up.
+
+Question => Which popular Easter candy is shaped like a marshmallow chick?
+Answers => Peeps | Jellybeans | Gummy bears | Chocohen
+
+Question => What is the name of the traditional Easter bread eaten in many European countries?
+Media => media/hot_cross_buns.webp
+Answers => Hot Cross Buns | Challah | Panettone | Springbread
+
+Question => What is the term for the week leading up to Easter Sunday?
+Answers => Holy Week | Easter Week | Resurrection Week | Passover Week
+
+Question => What's the name for the period of fasting and reflection leading up to Easter?
+Answers => Lent | Advent | Epiphany | Hibernation
+Points => 2
+
+Question => In England, a special Easter Monday sport involves rolling something down a hill. What is it?
+Answers => Hard-boiled Eggs
+
+## Easter Riddles
+Type => Section
+Question => Easter Riddles
+Comment => Every question is an open-ended riddle. The answer is something Easter-related.
+
+Question => I have a shell, but I'm not a snail. What am I?
+Answers => Egg
+Points => 2
+
+Question => I hop and I jump, but I'm not a frog. I have ears as long as a log. What am I?
+Answers => Rabbit
+
+Question => You fill me with treats, then carry me 'round, searching for eggs until they are found. What am I?
+Answers => Basket
+
+Question => I try to hide, though bright colors give me away. I am hunted by many, seen as easy prey. What am I?
+Answers => Chocolate Egg
+
+Question => Easter celebrates me, for the cave I did flee. Who am I?
+Answers => Jesus Christ
+Points => 2
+
+## True or False
+Type => Section
+Question => True or False
+Comment => Every question has a statement about Easter. Answer whether the statement is true or false.
+
+Question => Easter is always celebrated on a Sunday.
+Answers => True | False
+Correct => True
+
+Question => Easter is a celebration of Jesus Christ's resurrection.
+Answers => True | False
+Correct => True
+
+Question => In the Middle Ages, Easter Eggs could only be dyed green or blue.
+Media => media/easter_egg_blue.webp
+Answers => True | False
+Correct => False
+
+Question => The Easter Bunny was Jesus' pet.
+Media => media/easter_bunny.webp
+Answers => True | False
+Correct => False
+
+Question => To the west of Jerusalem, Easter is called Wester instead.
+Answers => True | False
+Correct => False
+
+## Odd One Out
+Type => Section
+Question => Odd One Out
+Comment => Every question shows four answers. Pick the one that does NOT belong.
+
+Question => Which of these is NOT traditionally eaten at Easter?
+Type => Choice
+Negate => true
+Answers => Turkey | Lamb | Hot Cross Buns | Simnel Cake
+Correct => Lamb | Hot Cross Buns | Simnel Cake
+
+Question => Which of these is NOT a common Easter candy?
+Type => Choice
+Negate => true
+Answers => Candy Canes | Peeps | Cadbury Crème Eggs | Jelly Beans
+Correct => Peeps | Cadbury Crème Eggs | Jelly Beans
+
+Question => Which of these colors is NOT commonly associated with Easter?
+Type => Choice
+Negate => true
+Answers => Orange | Purple | Yellow | Pink
+Correct => Purple | Yellow | Pink
+
+Question => Which of these does NOT happen on Easter Sunday?
+Type => Choice
+Negate => true
+Answers => People fast for 40 days | The Pope gives a blessing | Churches hold sunrise services | The Easter Bunny delivers eggs
+Correct => The Pope gives a blessing | Churches hold sunrise services | The Easter Bunny delivers eggs
+Explanation => Fasting happens before Easter, during Lent.
+
+Question => Which of these is NOT a traditional Easter symbol?
+Type => Choice
+Negate => true
+Answers => Star | Egg | Cross | Lamb
+Correct => Egg | Cross | Lamb
+
+## Easter Spotting
+Type => Section
+Question => Easter Spotting
+Comment => Visual questions about counting eggs, spotting the difference and more.
+
+Question => Count the number of eggs.
+ID => count-eggs-1
+Media => media/easter_egg_spotting_kids_1.webp
+Answers => 15
+
+Question => Count the number of eggs.
+ID => count-eggs-2
+Media => media/easter_egg_spotting_kids_2.webp
+Answers => 12
+
+Question => Count the number of eggs.
+ID => count-eggs-3
+Media => media/easter_egg_spotting_kids_3.webp
+Answers => 22
+
+Question => Which egg only appears once?
+Media => media/easter_egg_unique.webp
+Answers => media/egg_1.webp | media/egg_2.webp | media/egg_3.webp | media/egg_4.webp
+Correct => media/egg_1.webp
+
+Question => Solve the rebus.
+Media => media/easter_rebus_kids.webp
+Answers => I wish you a hoppy Easter.
+
+## Rabbit Round
+Type => Section
+Question => Rabbit Round
+Comment => Only questions about rabbits and cute bunnies.
+
+Question => What color rabbit does Alice meet when she arrives in Wonderland?
+Answers => White
+
+Question => Which country first introduced the Easter Bunny?
+Media => media/easter_bunny.webp
+Answers => Germany | The Netherlands | The United States | England
+
+Question => According to legend, what does the Easter Bunny bring to well-behaved children?
+Answers => Eggs, candy, and sometimes toys
+
+Question => What animal was originally associated with Easter before the bunny became the most popular symbol?
+Answers => Lamb | Squirrel | Fox | Deer | Dove | Chicken
+
+Question => What is the name of the rabbit who befriends Bambi?
+Media => media/bambi_thumper.webp
+Answers => Thumper | Jumper | Stumper | Grumper
+
+## Easter Origins
+Type => Section
+Question => Easter Origins
+Comment => General questions about where the feast and its rituals come from.
+
+Question => On which day of the Holy Week was Jesus crucified?
+Answers => Good Friday | Maundy Thursday | Holy Saturday | Palm Sunday
+
+Question => Which apostle betrayed Jesus for 30 pieces of silver?
+Answers => Judas | Peter | John | Thomas
+
+Question => What event does Easter celebrate in Christianity?
+Answers => Jesus' Resurrection | Jesus' Crucifixion | Birth of Easter Bunny | Completion of the Bible
+
+Question => What is the name of the meal Jesus shared with his disciples before his arrest?
+Media => media/the_last_supper.webp
+Answers => The Last Supper | The Feast of the Lamb | The Passover Meal | The Final Banquet
+Points => 2
+
+Question => Which flower is most commonly associated with Easter?
+Answers => Lily | Rose | Daffodil | Tulip
+Explanation => This is due to its bloom in spring
+
+Question => How did rabbits and hares come to be associated with Easter?
+Answers => They represent new life and fertility.
+
+Question => What part of the Easter story does cracking an egg represent?
+Answers => Jesus breaking out of his tomb.
+Points => 2
+
+Question => What Jewish feast was being celebrated when Jesus was crucified?
+Answers => Passover | Ramadan | Christmas | Diwali
+
+Question => What party game is held every Easter, in Washington, on the lawn of the White House?
+Media => media/egg_rolling_white_house.webp
+Answers => Egg Rolling | Egg Hunting | Egg Painting | Egg Throwing
+Points => 2
+
+Question => What was written on Jesus' cross?
+Answers => King of the Jews | Leader of the Apostels | Bearer of Sins | Bringer of Life

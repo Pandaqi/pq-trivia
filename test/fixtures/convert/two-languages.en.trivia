@@ -1,0 +1,28 @@
+# Two Languages, One Quiz
+Author => Tiamo Pastoor
+Language => en
+Seed => two-languages
+Description => The same three questions in English and Dutch. Press L to switch language.
+
+## WHAT
+Type => Section
+Question => WHAT
+Comment => The same three questions in both languages. Press L to switch.
+
+Question => This question should have multiple languages, with given ID (shuffled).
+ID => question-multilang-2
+Answers => Hopelypoop
+
+## ANOTHER
+Type => Section
+Question => ANOTHER
+
+Question => This question should have multiple languages, with given ID.
+ID => question-multilang
+Answers => Yes | No
+Correct => Yes
+
+Question => This question should have multiple languages, and has no custom ID ( = auto-match by index).
+Answers => Yes | No
+Correct => Yes
+Section => WHAT

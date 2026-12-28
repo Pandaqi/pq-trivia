@@ -1,0 +1,256 @@
+# Quiz of Sound
+Author => Tiamo Pastoor
+Language => en
+Seed => quiz-of-sound
+Description => A listening quiz about sounds, rhymes and the words we hear.
+
+## Do These Sound The Same?
+Type => Section
+Question => Do These Sound The Same?
+Comment => Every question has two sounds. Answer YES if they're the same, NO otherwise.
+
+Question => Are These The Same?
+ID => same-sheep
+Media => media/sheep_bleat.ogg | media/sheep_bleat.ogg
+Answers => Yes | No
+Correct => Yes
+Explanation => Sheep Bleat
+
+Question => Are These The Same?
+ID => same-zebra-dolphin
+Media => media/zebra_yap.ogg | media/dolphin_chitter.ogg
+Answers => Yes | No
+Correct => No
+Explanation => Zebra Yap and Dolphin Chitter
+
+Question => Are These The Same?
+ID => same-cow
+Media => media/cow_moo.ogg | media/cow_moo.ogg
+Answers => Yes | No
+Correct => Yes
+Explanation => Cow Moo
+
+Question => Are These The Same?
+ID => same-squirrel-monkey
+Media => media/squirrel_chirping.ogg | media/monkey_screech.ogg
+Answers => Yes | No
+Correct => No
+Explanation => Squirrel Chirp and Monkey Screech
+
+Question => Are These The Same?
+ID => same-guitar
+Media => media/guitar_1.ogg | media/guitar_2.ogg
+Answers => Yes | No
+Correct => No
+Explanation => Two different guitar melodies
+
+Question => Are These The Same?
+ID => same-owl
+Media => media/owl_hoot_1.ogg | media/owl_hoot_1.ogg
+Answers => Yes | No
+Correct => Yes
+Explanation => Owl Hoot
+
+Question => Are These The Same?
+ID => same-elephant
+Media => media/elephant_1.ogg | media/elephant_2.ogg
+Answers => Yes | No
+Correct => No
+Explanation => Two different elephant trumpeting sounds.
+
+Question => Are These The Same?
+ID => same-piano
+Media => media/piano_1.ogg | media/piano_1.ogg
+Answers => Yes | No
+Correct => Yes
+Explanation => Piano
+
+Question => Are These The Same?
+ID => same-bird-ostrich
+Media => media/bird_chirps.ogg | media/ostrich_gobble.ogg
+Answers => Yes | No
+Correct => No
+Explanation => Bird Chirping and Ostrich Gobbling
+
+Question => Are These The Same?
+ID => same-lion-frog
+Media => media/lion_roar.ogg | media/frog_croak.ogg
+Answers => Yes | No
+Correct => No
+Explanation => Lion Roar and Frog Croak
+
+Question => Are These The Same?
+ID => same-lion-thunder
+Media => media/lion_roar.ogg | media/thunder_clap.ogg
+Answers => Yes | No
+Correct => No
+Explanation => Lion Roar and Thunder Clap
+
+Question => Are These The Same?
+ID => same-bee
+Media => media/bee_buzz.ogg | media/bee_buzz.ogg
+Answers => Yes | No
+Correct => Yes
+Explanation => Bee buzz
+
+Question => Are These The Same?
+ID => same-duck
+Media => media/duck_quack.ogg | media/duck_quack.ogg
+Answers => Yes | No
+Correct => Yes
+Explanation => Duck Quack
+
+## What Is This Sound?
+Type => Section
+Question => What Is This Sound?
+Comment => Every question has a sound. Pick the answer that shows what could make that sound.
+
+Question => What Is This Sound?
+ID => sound-bee
+Media => media/bee_buzz.ogg
+Answers => media/bee.webp | media/cow.webp | media/tiger.webp
+
+Question => What Is This Sound?
+ID => sound-bird
+Media => media/bird_chirps.ogg
+Answers => media/bird.webp | media/duck.webp
+
+Question => What Is This Sound?
+ID => sound-car
+Media => media/car_drive_by.ogg
+Answers => media/car.webp | media/train.webp | media/bike.webp
+
+Question => What Is This Sound?
+ID => sound-cow
+Media => media/cow_moo.ogg
+Answers => media/cow.webp | media/sheep.webp | media/elephant.webp
+
+Question => What Is This Sound?
+ID => sound-duck
+Media => media/duck_quack.ogg
+Answers => media/duck.webp | media/frog.webp
+
+Question => What Is This Sound?
+ID => sound-elephant
+Media => media/elephant_1.ogg
+Answers => media/elephant.webp | media/giraffe.webp | media/monkey.webp
+
+Question => What Is This Sound?
+ID => sound-guitar
+Media => media/guitar_1.ogg
+Answers => media/guitar.webp | media/piano.webp
+
+Question => What Is This Sound?
+ID => sound-lion
+Media => media/lion_roar.ogg
+Answers => media/tiger.webp | media/elephant.webp
+
+Question => What Is This Sound?
+ID => sound-piano
+Media => media/piano_1.ogg
+Answers => media/piano.webp | media/guitar.webp
+
+Question => What Is This Sound?
+ID => sound-sheep
+Media => media/sheep_bleat.ogg
+Answers => media/sheep.webp | media/giraffe.webp | media/tree.webp
+
+## What Do We Sense?
+Type => Section
+Question => What Do We Sense?
+Comment => Every question has a sentence such as "I see X" or "I hear Y". Pick the option that shows what the speaker senses.
+
+Question => What Do We Sense?
+ID => sense-pig
+Media => media/i-hear-a-pig.ogg
+Answers => media/pig.webp | media/cow.webp
+
+Question => What Do We Sense?
+ID => sense-tree-female
+Media => media/i-see-a-tree-female.ogg
+Answers => media/tree.webp | media/sheep.webp
+
+Question => What Do We Sense?
+ID => sense-candy
+Media => media/i-taste-candy.ogg
+Answers => media/candy.webp | media/apple.webp
+
+Question => What Do We Sense?
+ID => sense-rain
+Media => media/we-feel-the-rain.ogg
+Answers => media/rain.webp | media/pillow.webp
+
+Question => What Do We Sense?
+ID => sense-tiger
+Media => media/we-hear-a-tiger.ogg
+Answers => media/tiger.webp | media/horse.webp
+
+Question => What Do We Sense?
+ID => sense-chair
+Media => media/we-see-a-chair.ogg
+Answers => media/chair.webp | media/hair.webp
+
+Question => What Do We Sense?
+ID => sense-cow
+Media => media/you-hear-a-cow.ogg
+Answers => media/cow.webp | media/cat.webp
+
+Question => What Do We Sense?
+ID => sense-violin
+Media => media/you-hear-a-violin.ogg
+Answers => media/violin.webp | media/guitar.webp
+
+Question => What Do We Sense?
+ID => sense-door
+Media => media/you-see-a-door.ogg
+Answers => media/door.webp | media/floor.webp
+
+Question => What Do We Sense?
+ID => sense-table
+Media => media/you-see-a-table.ogg
+Answers => media/table.webp | media/tiger.webp
+
+Question => What Do We Sense?
+ID => sense-pie
+Media => media/you-smell-a-pie.ogg
+Answers => media/pie.webp | media/fly.webp
+
+Question => What Do We Sense?
+ID => sense-tree-male
+Media => media/i-see-a-tree-male.ogg
+Answers => media/tree.webp | media/bee.webp
+
+## Audio Adventure
+Type => Section
+Question => Audio Adventure
+Comment => Let's travel into the jungle. Each question contains the next bit of the story, and ends with a spoken question. The possible answers are sounds too.
+
+Question => What do you think Jimsa heard?
+ID => adventure-1
+Media => media/jariboo-adventure-1.ogg
+Answers => media/monkey_screech.ogg | media/car_drive_by.ogg
+
+Question => Which sound is the right one?
+ID => adventure-2
+Media => media/jariboo-adventure-2.ogg
+Answers => media/water_splash.ogg | media/footsteps_dirt.ogg
+
+Question => What magic starts happening?
+ID => adventure-3
+Media => media/jariboo-adventure-3.ogg
+Answers => media/rain_patter.ogg | media/piano_1.ogg
+
+Question => What sound do you make?
+ID => adventure-4
+Media => media/jariboo-adventure-4.ogg
+Answers => media/ouch.ogg | media/laughter.ogg
+
+Question => What did Jimsa probably hear?
+ID => adventure-5
+Media => media/jariboo-adventure-5.ogg
+Answers => media/lion_roar.ogg | media/cow_moo.ogg
+
+Question => Where are you probably?
+ID => adventure-6
+Media => media/jariboo-adventure-6.ogg
+Answers => media/door_bell.ogg | media/siren_ambulance.ogg
