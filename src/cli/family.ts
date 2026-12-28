@@ -110,6 +110,7 @@ async function check(file: string): Promise<Answer> {
     })),
   ];
   const bad =
+    quiz.questions.length === 0 ||
     assets.problems.length > 0 ||
     includes.length > 0 ||
     found.some((entry) => entry.severity === DiagnosticSeverity.Error);

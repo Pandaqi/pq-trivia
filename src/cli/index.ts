@@ -248,7 +248,14 @@ if (command === "validate") {
 
 if (command === "format") {
   for (const file of files) {
-    const formatted = formatText(await readFile(file, "utf8"));
+    const text = await readFile(file, "utf8");
+    // Rewriting a file that was not understood would lose what it says.
+    if (buildQuiz(text).questions.length === 0) {
+      console.error(`${relativeName(file)}: no questions found, left as it is`);
+      errors += 1;
+      continue;
+    }
+    const formatted = formatText(text);
     if (flags["write"] === true) {
       await writeText(file, formatted);
       console.log(`${relativeName(file)}: formatted`);
@@ -256,7 +263,7 @@ if (command === "format") {
       process.stdout.write(formatted);
     }
   }
-  process.exit(0);
+  process.exit(errors > 0 ? 1 : 0);
 }
 
 if (command === "build") {
