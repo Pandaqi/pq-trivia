@@ -436,7 +436,7 @@ export const EDITOR_CSS = `
 }
 .pq-editor-preview-host { position: absolute; inset: 0; transform-origin: top left; }
 /* A page inside a box is not a page: no fixed height, no inner scroller. */
-.pq-editor-preview .pq-quiz { height: auto; min-height: 0; overflow: visible; }
+.pq-editor-preview .pq-trivia { height: auto; min-height: 0; overflow: visible; }
 .pq-editor-preview .pq-screen { height: auto; min-height: 0; overflow: visible; }
 
 /* Status. */

@@ -5,7 +5,7 @@
  * background images. The runtime turns it into a stylesheet link, `@font-face`
  * entries and a few CSS variables. It never touches the quiz model.
  *
- * `player.js` carries this, so `<pq-quiz theme="themes/forest/">` works on its
+ * `player.js` carries this, so `<pq-trivia theme="themes/forest/">` works on its
  * own. `themeFromFiles()` is the same thing for a folder the author picks.
  */
 
@@ -338,7 +338,7 @@ export async function themeAudit(
       ? options.root
       : typeof document === "undefined"
         ? null
-        : document.querySelector<HTMLElement>(".pq-quiz");
+        : document.querySelector<HTMLElement>(".pq-trivia");
   const issues: ThemeIssue[] = (options.warnings ?? themeWarnings(host)).map(
     (pair) => ({ kind: "contrast", ...pair }),
   );
@@ -383,7 +383,7 @@ export function themeWarnings(
   if (typeof document === "undefined") {
     return [];
   }
-  const host = root ?? document.querySelector<HTMLElement>(".pq-quiz");
+  const host = root ?? document.querySelector<HTMLElement>(".pq-trivia");
   if (host === null) {
     return [];
   }
@@ -437,7 +437,7 @@ export function subscribeTheme(
   return () => listeners.delete(listener);
 }
 
-/** The `<pq-quiz theme>` value, resolved against the page. */
+/** The `<pq-trivia theme>` value, resolved against the page. */
 export function resolveThemeFolder(path: string): string {
   const trimmed = path.trim();
   if (/^[a-z][a-z0-9+.-]*:/i.test(trimmed) || trimmed.startsWith("/")) {

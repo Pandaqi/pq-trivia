@@ -70,7 +70,7 @@
  * keeps this at element weight, so every class below still wins: a bare
  * `button` from a custom view gets the shape, `.pq-primary` keeps its colour.
  */
-:where(.pq-quiz) button {
+:where(.pq-trivia) button {
   padding: 0.45rem 0.9rem;
   border: var(--pq-border);
   border-radius: var(--pq-r-pill);
@@ -81,11 +81,11 @@
   cursor: pointer;
 }
 
-:where(.pq-quiz) button:hover:not(:disabled) {
+:where(.pq-trivia) button:hover:not(:disabled) {
   border-color: var(--pq-line-strong);
 }
 
-:where(.pq-quiz) button:disabled {
+:where(.pq-trivia) button:disabled {
   opacity: 0.45;
   cursor: default;
 }

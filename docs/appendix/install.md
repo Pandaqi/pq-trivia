@@ -80,11 +80,11 @@ The wizard is not in a normal build. Add it with `bun run build --editor`; see
 <link rel="stylesheet" href="themes/paper.css" />
 <script type="module" src="player.js"></script>
 
-<pq-quiz
+<pq-trivia
   src="my-quiz.trivia"
   theme="themes/forest/"
   seed="quiz-night"
-></pq-quiz>
+></pq-trivia>
 ```
 
 Those two files are `dist/v3/player.js` and `dist/v3/themes/paper.css` after a

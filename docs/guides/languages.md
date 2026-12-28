@@ -40,11 +40,11 @@ quiz.setLanguage("NL");
 Without JavaScript:
 
 ```html
-<pq-quiz filenames="questions.en.trivia,questions.nl.trivia"></pq-quiz>
+<pq-trivia filenames="questions.en.trivia,questions.nl.trivia"></pq-trivia>
 ```
 
 The V2 naming pattern works too:
-`<pq-quiz filename="questions" file-extensions="trivia">` loads
+`<pq-trivia filename="questions" file-extensions="trivia">` loads
 `questions-0.trivia`, `questions-1.trivia`, and so on.
 
 ## Two languages in one file

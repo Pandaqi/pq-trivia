@@ -244,7 +244,7 @@ export async function loadQuizText(
   return null;
 }
 
-/** The one door for `<pq-quiz src>` and every host that loads from a URL. */
+/** The one door for `<pq-trivia src>` and every host that loads from a URL. */
 export async function loadQuizSource(
   quiz: Quiz,
   source: string,

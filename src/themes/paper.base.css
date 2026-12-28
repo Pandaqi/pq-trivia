@@ -386,10 +386,10 @@
 
 /* --- Shell ------------------------------------------------------------ */
 
-.pq-quiz,
-.pq-quiz *,
-.pq-quiz *::before,
-.pq-quiz *::after,
+.pq-trivia,
+.pq-trivia *,
+.pq-trivia *::before,
+.pq-trivia *::after,
 .pq-print-only *,
 .pq-print-only *::before,
 .pq-print-only *::after {
@@ -406,7 +406,7 @@ body {
 }
 
 /* V2 behaviour: the quiz owns the window. Content scrolls inside it. */
-.pq-quiz {
+.pq-trivia {
   position: relative;
   height: 100vh;
   height: 100dvh;
@@ -533,7 +533,7 @@ body {
 /* Fill the window means fill the window: no desk, no sheet edge, no gutter.
  * The sheet on the desk belongs to the inline layout, where the quiz shares
  * the page with other things. */
-.pq-quiz[data-pq-layout="inline"] {
+.pq-trivia[data-pq-layout="inline"] {
   height: auto;
   min-height: 20rem;
   padding: clamp(0.5rem, 2vw, 1.75rem);
@@ -553,7 +553,7 @@ body {
 
 /* One screen, no scrolling: the layout gives back the room it does not need.
  * One token block instead of eight rules fighting the same spacing. */
-.pq-quiz[data-pq-layout="viewport"] {
+.pq-trivia[data-pq-layout="viewport"] {
   --pq-gap-sm: 0.3rem;
   --pq-gap: 0.55rem;
   --pq-gap-lg: 0.85rem;

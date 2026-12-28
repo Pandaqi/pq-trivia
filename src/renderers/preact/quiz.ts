@@ -58,7 +58,7 @@ function mountInto(quiz: CoreQuiz, id: string | undefined): MountedQuiz | null {
     return mountQuiz(quiz, found);
   }
   // A missing element is a typo, not a reason to throw. The body catches it.
-  // No class here: the app draws its own `.pq-quiz` inside whatever it gets.
+  // No class here: the app draws its own `.pq-trivia` inside whatever it gets.
   const host = document.createElement("div");
   if (named.length > 0) {
     host.id = named;

@@ -38,7 +38,7 @@ Prefer a package? `bun add @pandaqi/pq-trivia`.
 <link rel="stylesheet" href="themes/paper.css" />
 <script type="module" src="player.js"></script>
 
-<pq-quiz src="my-quiz.trivia" seed="quiz-night"></pq-quiz>
+<pq-trivia src="my-quiz.trivia" seed="quiz-night"></pq-trivia>
 ```
 
 Those two files are `dist/v3/player.js` and `dist/v3/themes/paper.css` after a

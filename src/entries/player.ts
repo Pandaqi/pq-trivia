@@ -57,11 +57,18 @@ export {
 } from "../platform/browser/exports";
 export { QuizApp } from "../renderers/preact/QuizApp";
 export { defineQuizElement, QuizElement } from "../renderers/dom/quizElement";
+export {
+  mount,
+  type MountMode,
+  type PlaceOptions,
+  type Placed,
+  type QuizEvents,
+} from "../renderers/dom/mount";
 export { VERSION } from "../core/version";
 
 import { defineQuizElement } from "../renderers/dom/quizElement";
 
-// A page that loads the bundle can write `<pq-quiz src="…">` straight away.
+// A page that loads the bundle can write `<pq-trivia src="…">` straight away.
 if (typeof customElements !== "undefined") {
   defineQuizElement();
 }

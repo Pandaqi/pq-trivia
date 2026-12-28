@@ -127,7 +127,7 @@ function liveTarget(): HTMLElement | null {
   }
   if (liveHost === null) {
     liveHost = document.createElement("div");
-    liveHost.className = "pq-quiz";
+    liveHost.className = "pq-trivia";
     quizHost.after(liveHost);
   }
   quizHost.hidden = true;
@@ -299,7 +299,7 @@ function boot(): void {
   // is where the buttons to insert a quiz file and a theme live.
   const text = source?.textContent ?? "";
   const join = codeFromUrl(location.search);
-  if (document.querySelector("pq-quiz") !== null) {
+  if (document.querySelector("pq-trivia") !== null) {
     return;
   }
   const host = document.createElement("div");

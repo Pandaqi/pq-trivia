@@ -44,18 +44,18 @@ describe("new Quiz", () => {
     await quiz.loading;
     await new Promise((resolve) => setTimeout(resolve, 0));
 
-    expect(host.querySelector(".pq-quiz")).not.toBeNull();
+    expect(host.querySelector(".pq-trivia")).not.toBeNull();
     quiz.destroy();
-    expect(host.querySelector(".pq-quiz")).toBeNull();
+    expect(host.querySelector(".pq-trivia")).toBeNull();
     host.remove();
   });
 
   test("mounts into the body when given no id", async () => {
-    const before = document.querySelectorAll(".pq-quiz").length;
+    const before = document.querySelectorAll(".pq-trivia").length;
     const quiz = new Quiz({ text: TEXT });
     await quiz.loading;
 
-    expect(document.querySelectorAll(".pq-quiz").length).toBe(before + 1);
+    expect(document.querySelectorAll(".pq-trivia").length).toBe(before + 1);
     quiz.destroy();
   });
 });

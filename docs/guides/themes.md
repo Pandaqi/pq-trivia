@@ -20,7 +20,7 @@ brings its own fonts, colours and backgrounds.
 ## Point a quiz at it
 
 ```html
-<pq-quiz src="quiz.trivia" theme="themes/forest/"></pq-quiz>
+<pq-trivia src="quiz.trivia" theme="themes/forest/"></pq-trivia>
 ```
 
 Or from a page that builds its own player:
@@ -56,7 +56,7 @@ background image. A typo in a font name is a console warning otherwise.
 
 `theme: "forest"` loads `themes/forest/` by default. Set `subFolderTheme` to
 change the root, for example `theme: "forest", subFolderTheme: "theme/"`.
-`<pq-quiz subfolder-theme="theme/">` does the same on the element.
+`<pq-trivia subfolder-theme="theme/">` does the same on the element.
 
 ## Colour schemes
 
@@ -146,7 +146,7 @@ A page can open a theme folder from disk. Nothing is uploaded; the files stay
 local and become blob URLs.
 
 ```html
-<pq-quiz src="quiz.trivia" theme-upload></pq-quiz>
+<pq-trivia src="quiz.trivia" theme-upload></pq-trivia>
 ```
 
 That puts **Load a theme folder** on the start screen, whether or not a theme is

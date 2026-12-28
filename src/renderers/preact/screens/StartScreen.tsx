@@ -406,6 +406,7 @@ export function StartScreen({
             <button
               type="button"
               class="pq-primary"
+              data-pq-action="start"
               onClick={() => begin(PlayMode.Questions, false)}
             >
               {t("playQuestions")}

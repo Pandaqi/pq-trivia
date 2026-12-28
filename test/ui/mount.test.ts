@@ -1,7 +1,8 @@
 /** One call to place a quiz, the same events everywhere, nothing left behind. */
 
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
-import { mount } from "../../src/entries/player";
+// The element needs a DOM to exist before its module loads.
+let mount: typeof import("../../src/entries/player").mount;
 import { installDom, settleDom, type TestDom } from "./dom";
 
 const TEXT = `# Two
@@ -20,8 +21,11 @@ const wait = (ms = 20) => new Promise((resolve) => setTimeout(resolve, ms));
 
 let dom: TestDom;
 
-beforeAll(() => {
+beforeAll(async () => {
   dom = installDom();
+  const player = await import("../../src/entries/player");
+  mount = player.mount;
+  player.defineQuizElement();
 });
 
 afterAll(async () => {
@@ -41,7 +45,7 @@ describe("mount", () => {
     }
     await wait();
     for (let click = 0; click < 12; click += 1) {
-      const next = target.querySelector<HTMLButtonElement>('[data-pq-action="next"]:not([disabled])');
+      const next = target.querySelector<HTMLButtonElement>('[data-pq-action="start"], [data-pq-action="next"]:not([disabled])');
       next?.click();
       await wait(5);
     }

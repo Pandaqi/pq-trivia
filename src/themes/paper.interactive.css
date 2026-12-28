@@ -700,9 +700,9 @@
 /* No motion, without a fight: the presets above only ever set a name, so
  * shortening every duration to nothing is enough. */
 @media (prefers-reduced-motion: reduce) {
-  .pq-quiz *,
-  .pq-quiz *::before,
-  .pq-quiz *::after {
+  .pq-trivia *,
+  .pq-trivia *::before,
+  .pq-trivia *::after {
     animation-duration: 0.01ms;
     transition-duration: 0.01ms;
   }
@@ -1519,13 +1519,13 @@
     transform: translateY(1px) scale(0.995);
   }
 
-  .pq-quiz button:not([disabled]) {
+  .pq-trivia button:not([disabled]) {
     transition:
       transform 120ms ease,
       filter 120ms ease;
   }
 
-  .pq-quiz button:not([disabled]):active {
+  .pq-trivia button:not([disabled]):active {
     transform: scale(0.97);
   }
 
@@ -1658,7 +1658,7 @@
   }
 }
 
-/* The live room can sit outside `.pq-quiz`, so it gets its own quiet switch. */
+/* The live room can sit outside `.pq-trivia`, so it gets its own quiet switch. */
 @media (prefers-reduced-motion: reduce) {
   .pq-confetti {
     display: none;

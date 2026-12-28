@@ -58,7 +58,7 @@ reason.
 
 | V2                                                                                                                       | V3                                                                                                      |
 | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
-| `id`                                                                                                                     | One quiz per `<pq-quiz>`; no container ID                                                               |
+| `id`                                                                                                                     | One quiz per `<pq-trivia>`; no container ID                                                               |
 | `title`                                                                                                                  | `title` config, or the `Quiz` header                                                                    |
 | `seed`, `keepQuestionOrder`, `keepSectionOrder`, `keepAnswerOrder`                                                       | `seed`, `shuffleQuestions`, `shuffleRounds`. The three `keep` switches are read and folded into the shuffle flags; answers already stay put unless a question asks for `AnswersOrder => shuffle` |
 | `url`                                                                                                                    | `base-url` on the element, used for probing and themes                                                  |
@@ -68,7 +68,7 @@ reason.
 | `dateCreation`                                                                                                           | `dateCreation` config, shown on the start screen                                                        |
 | `settings`, `hideDefaultSettings`                                                                                        | `settings` config (`button`, `toggle`, `text`) and `hideDefaultSettings`                                |
 | `languageDefault`, `languages`, `translations`, `syncPropertiesWithTranslations`                                         | Same names on `QuizConfig`, except the last is now `syncAll`; see the languages guide                   |
-| `theme`, `themeDisabled`                                                                                                 | `theme` config, `<pq-quiz theme>`, `themeDisabled`, `themeUpload`                                       |
+| `theme`, `themeDisabled`                                                                                                 | `theme` config, `<pq-trivia theme>`, `themeDisabled`, `themeUpload`                                       |
 | `icon`, `bannerImage`                                                                                                    | `icon` config and `bannerImage` config                                                                  |
 | `hideDefaultStyles`                                                                                                      | The host chooses whether to load `themes/paper.css`                                                     |
 | `skipLoadingScreen`, `skipLoadingScreenIfBuiltin`                                                                        | Loading is a promise; the host decides what to show meanwhile                                           |
@@ -135,7 +135,7 @@ from `dist/v3/` after a build, and keep them beside the page:
 ```html
 <link rel="stylesheet" href="themes/paper.css" />
 <script type="module" src="player.js"></script>
-<pq-quiz src="questions/quiz.txt" theme="themes/forest/" seed="my-seed"></pq-quiz>
+<pq-trivia src="questions/quiz.txt" theme="themes/forest/" seed="my-seed"></pq-trivia>
 ```
 
 ## Your old theme

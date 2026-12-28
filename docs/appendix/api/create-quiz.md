@@ -35,7 +35,7 @@ Give both `text` and `load` and `load` wins. Give neither and the quiz waits for
 `quiz.load()`.
 
 The same class without the mount lives in `@pandaqi/pq-trivia/core`. `mountQuiz(quiz,
-element)` still picks the element by hand, and `<pq-quiz>` still exists.
+element)` still picks the element by hand, and `<pq-trivia>` still exists.
 
 `new Quiz({ ... })` takes every config key inline, or in `config`. It is a thin
 shell around the factory, so the state getters stay live.
@@ -348,7 +348,7 @@ setTheme(await themeFromFiles(Array.from(input.files ?? []))); // stays local
 ```
 
 `getTheme()` and `subscribeTheme(fn)` read the active theme. A theme applies
-tokens, fonts and one background per question to `.pq-quiz`.
+tokens, fonts and one background per question to `.pq-trivia`.
 
 ## Destroy
 
@@ -359,10 +359,10 @@ quiz.destroy();
 Listeners, timers, views and actions go. Mount and destroy a hundred times and
 nothing should grow.
 
-## `<pq-quiz>`
+## `<pq-trivia>`
 
 ```html
-<pq-quiz src="quiz.trivia" seed="music-night" shuffle-questions></pq-quiz>
+<pq-trivia src="quiz.trivia" seed="music-night" shuffle-questions></pq-trivia>
 ```
 
 Light DOM. One quiz per element. `element.quiz` gives you the controller;
@@ -380,7 +380,7 @@ Light DOM. One quiz per element. `element.quiz` gives you the controller;
 | `subfolder-media`    | Folder for media                              |
 | `subfolder-theme`    | Folder for bare theme names                   |
 | `media-formats`      | Extensions treated as media                   |
-| `language-default`   | Content language when a file carries no `Language` header. The embedding page sets it |
+| `lang`               | Language of the quiz and its buttons. The embedding page sets it |
 | `ui-language`        | Interface language. The embedding page sets it; the element never reads the host page |
 | `settings-display`   | `text` or `icon` for the settings control      |
 | `filenames`          | Explicit file list, comma separated           |

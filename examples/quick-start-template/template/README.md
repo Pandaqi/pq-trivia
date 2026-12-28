@@ -28,7 +28,7 @@ themes/forest/
 `theme.html` loads it:
 
 ```html
-<pq-quiz src="quiz.trivia" theme="themes/forest/" theme-upload></pq-quiz>
+<pq-trivia src="quiz.trivia" theme="themes/forest/" theme-upload></pq-trivia>
 ```
 
 That page needs a server, because browsers block `fetch` on `file://`:
