@@ -1,5 +1,5 @@
 /**
- * Includes and banks. `Include => shared/music.trivia` merges a file in.
+ * Includes and banks. `include => shared/music.quiz` merges a file in.
  *
  * Core has no filesystem. The caller passes a map of name → text, so the same
  * code serves the CLI, a browser folder picker and a test.
@@ -18,7 +18,7 @@ export interface ExpandResult {
   readonly problems: readonly string[];
 }
 
-const INCLUDE_LINE = /^\s*(?:Include|Import)\s*=>\s*(.+?)\s*$/i;
+const INCLUDE_LINE = /^\s*include\s*=>\s*(.+?)\s*$/i;
 const MAX_DEPTH = 6;
 
 function directoryOf(path: string): string {
@@ -44,7 +44,7 @@ function normalizePath(from: string, target: string): string {
   return out.join("/");
 }
 
-/** `bank.trivia#Bonus` takes that round and nothing else. */
+/** `bank.quiz#Bonus` takes that round and nothing else. */
 function selectRound(text: string, selector: string): string | null {
   const wanted = selector.trim().toLowerCase();
   if (wanted.length === 0) {
@@ -67,13 +67,7 @@ function selectRound(text: string, selector: string): string | null {
 /** A bank may carry its own header. It should not override the host's. */
 function stripHeader(text: string): string {
   const lines = text.split(/\r?\n/);
-  const start = lines.findIndex((line) => {
-    const trimmed = line.trim();
-    return (
-      trimmed.startsWith("##") ||
-      /^(?:Question|Q|Type|Section|Round|Answers|Answer|A)\s*=>/.test(trimmed)
-    );
-  });
+  const start = lines.findIndex((line) => line.trim().startsWith("##"));
   return start <= 0 ? text : lines.slice(start).join("\n");
 }
 

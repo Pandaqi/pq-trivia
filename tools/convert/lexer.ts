@@ -4,7 +4,7 @@
  * Line numbers stay honest, because diagnostics point at them.
  */
 
-import { DiagnosticCodes, syntaxWarning, type Diagnostic } from "./diagnostics";
+import { DiagnosticCodes, syntaxWarning, type Diagnostic } from "../../src/core/syntax/diagnostics";
 
 export interface SourceLine {
   readonly text: string;

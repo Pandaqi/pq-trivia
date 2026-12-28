@@ -10,6 +10,8 @@ export interface AstAttribute {
   /** One entry per value. Inline lists are already split. */
   readonly values: readonly string[];
   readonly location: SourceLocation;
+  /** Written once on the round, so a writer leaves it there. */
+  readonly inherited?: boolean;
 }
 
 export interface AstQuestion {

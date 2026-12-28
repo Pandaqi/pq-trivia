@@ -18,7 +18,7 @@ import { GradeBand, formatDuration } from "../src/core/grading/report";
 import { AnswerMark, markOf } from "../src/core/values/marks";
 
 export const ROOT = join(import.meta.dir, "..");
-export const EXTENSIONS = /\.(trivia|txt|md)$/;
+export const EXTENSIONS = /\.(quiz|trivia)$/;
 
 export type Flags = Readonly<Record<string, string | true>>;
 
@@ -80,7 +80,7 @@ export async function resolveTargets(
         files.push(path);
       } else {
         problems.push(
-          `${target}: not a quiz file. Pass a .trivia file or a folder.`,
+          `${target}: not a quiz file. Pass a .quiz file or a folder.`,
         );
       }
       continue;
@@ -89,7 +89,7 @@ export async function resolveTargets(
       problems.push(`${target}: not a file or a folder.`);
       continue;
     }
-    const glob = new Bun.Glob("**/*.{trivia,txt,md}");
+    const glob = new Bun.Glob("**/*.{quiz,trivia}");
     for await (const found of glob.scan({ cwd: path, onlyFiles: true })) {
       files.push(join(path, found));
     }
@@ -106,7 +106,7 @@ export async function readQuiz(path: string): Promise<QuizModel> {
 export async function readBank(path: string): Promise<Map<string, string>> {
   const base = dirname(path);
   const files = new Map<string, string>();
-  const glob = new Bun.Glob("**/*.{trivia,txt,md}");
+  const glob = new Bun.Glob("**/*.{quiz,trivia}");
   for await (const found of glob.scan({ cwd: base, onlyFiles: true })) {
     files.set(
       found.replaceAll("\\", "/"),

@@ -6,16 +6,16 @@ import { ScreenKind } from "../../src/core/session/viewModel";
 import { ResponseKind } from "../../src/core/session/responses";
 import { QuestionType } from "../../src/core/model/question";
 
-const text = `
-## Round
-Question => Pick one
-Answers => A | B | C
-Type => Choice
-Correct => B
+const text = `## Round
 
-Question => Fill [blank].
-Answers => here
-Type => Cloze
+### Pick one
+type => choice
+answers => A | B | C
+correct => B
+
+### Fill [blank].
+type => cloze
+answers => here
 `;
 
 describe("createQuiz", () => {
@@ -140,7 +140,14 @@ describe("createQuiz", () => {
     const quiz = createQuiz({ config: { addMissingSectionScreens: true } });
     await quiz.load({
       type: "text",
-      text: "## First\nQuestion => One\n## Second\nQuestion => Two",
+      text: `## First
+
+### One
+
+## Second
+
+### Two
+`,
     });
     expect(quiz.state.plan?.questions[0]?.type).toBe(QuestionType.Section);
     quiz.setMode(PlayMode.Answers);
@@ -160,7 +167,19 @@ describe("createQuiz", () => {
     });
     await quiz.load({
       type: "text",
-      text: `Question => One\nAnswers => A | B\nType => Choice\nCorrect => A\nCategory => history\nAuthor => other\n\nQuestion => Two\nAnswers => C | D\nType => Choice\nCorrect => C\nCategory => sport`,
+      text: `### One
+type => choice
+answers => A | B
+correct => A
+category => history
+author => other
+
+### Two
+type => choice
+answers => C | D
+correct => C
+category => sport
+`,
     });
     expect(quiz.state.plan?.questions).toHaveLength(1);
     expect(quiz.state.plan?.questions[0]?.score).toBe(2);
@@ -176,12 +195,11 @@ describe("createQuiz", () => {
     const quiz = createQuiz({ config: { showSources: false } });
     await quiz.load({
       type: "text",
-      text: [
-        "Question => Which one?",
-        "Answers => A | B",
-        "Steps => question | sources | answers",
-        "Sources => https://example.test/where",
-      ].join("\n"),
+      text: `### Which one?
+answers => A | B
+source => https://example.test/where
+steps => question | sources | answers
+`,
     });
     quiz.goTo(0);
     const screen = quiz.currentScreen();
@@ -252,7 +270,8 @@ describe("createQuiz", () => {
       kind: ScreenKind.Start,
       seed: "",
     });
-    await quiz.load({ type: "text", text: "Seed => friday\n" });
+    await quiz.load({ type: "text", text: `seed => friday
+` });
     expect(quiz.state.plan?.seedExplicit).toBe(true);
     expect(quiz.currentScreen()).toMatchObject({ seed: "friday" });
     quiz.destroy();
@@ -264,7 +283,9 @@ describe("createQuiz", () => {
     expect(
       quiz.diagnostics().some((item) => item.message === "Quiz is empty."),
     ).toBe(true);
-    await quiz.load({ type: "text", text: "Question => One\nAnswers => A\n" });
+    await quiz.load({ type: "text", text: `### One
+answers => A
+` });
     expect(
       quiz.diagnostics().some((item) => item.message === "Quiz is empty."),
     ).toBe(false);
@@ -273,7 +294,8 @@ describe("createQuiz", () => {
 
   test("an empty file opens as an empty quiz, not an error", async () => {
     const quiz = createQuiz();
-    await quiz.load({ type: "text", text: "Title => Draft\n" });
+    await quiz.load({ type: "text", text: `# Draft
+` });
     expect(quiz.state.status).toBe(SessionStatus.Ready);
     expect(quiz.currentScreen()?.kind).toBe(ScreenKind.Start);
     expect(quiz.state.plan?.total).toBe(0);

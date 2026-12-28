@@ -6,6 +6,7 @@
  * so a shuffle cannot change the grade.
  */
 
+import { SYMBOLS } from "../syntax/symbols";
 import { answerRefs } from "../model/answers";
 import { groupedAnswers } from "../model/parts";
 import {
@@ -43,7 +44,7 @@ import { gradeList, gradeMatch, gradeRank, gradeSort } from "./structured";
 
 export * from "./types";
 
-const PAIR_SYMBOL = "~";
+const PAIR_SYMBOL = SYMBOLS.match;
 
 function modeOf(question: QuestionModel, options: GradeOptions): GradingMode {
   if (question.grading === GradingMode.Fuzzy) {
@@ -317,7 +318,10 @@ function gradeCloze(
   const blankCount = Math.max(given.length, groups.length);
   const perPart = closePoints(questionMaxScore(question), blankCount);
   const parts = Array.from({ length: blankCount }, (_, index) => {
-    const accepted = groups[index] ?? groups[groups.length - 1] ?? [];
+    const accepted = [
+      ...(groups[index] ?? groups[groups.length - 1] ?? []),
+      ...question.alsoAccept,
+    ];
     const answer = given[index] ?? "";
     const match = matchText(answer, accepted, {
       mode: modeOf(question, options),

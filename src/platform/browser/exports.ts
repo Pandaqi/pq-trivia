@@ -29,7 +29,7 @@ export function downloadQuizTrivia(quiz: Quiz): void {
   if (text === null) {
     return;
   }
-  downloadText(`${fileSlug(title(quiz))}.trivia`, text, "text/plain");
+  downloadText(`${fileSlug(title(quiz))}.quiz`, text, "text/plain");
 }
 
 export function downloadQuizCsv(quiz: Quiz): void {

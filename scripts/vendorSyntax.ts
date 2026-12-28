@@ -7,7 +7,7 @@
  * here, then run this. Without the ecosystem folder there is nothing to do.
  */
 
-import { cp, readdir, readFile, rm } from "node:fs/promises";
+import { cp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 
@@ -15,6 +15,8 @@ const ROOT = join(import.meta.dir, "..");
 const SOURCE = join(ROOT, "..", "..", "ecosystem", "wayward-syntax");
 const TARGET = join(ROOT, "vendor", "wayward-syntax");
 const WHAT = ["src", "package.json", "README.md"];
+/** The ecosystem checks the parser under its own settings, not under ours. */
+const MARK = "// @ts-nocheck\n";
 
 async function contents(folder: string): Promise<string> {
   const files = (
@@ -27,7 +29,7 @@ async function contents(folder: string): Promise<string> {
   const texts = await Promise.all(
     files.map(async (file) => {
       const text = await readFile(join(folder, file), "utf8");
-      return `${file}\n${text.replaceAll("\r\n", "\n")}`;
+      return `${file}\n${text.replaceAll("\r\n", "\n").replace(MARK, "")}`;
     }),
   );
   return texts.join("\n");
@@ -41,6 +43,10 @@ async function copy(): Promise<void> {
   await rm(TARGET, { recursive: true, force: true });
   for (const name of WHAT) {
     await cp(join(SOURCE, name), join(TARGET, name), { recursive: true });
+  }
+  for (const file of new Bun.Glob("src/**/*.ts").scanSync(TARGET)) {
+    const path = join(TARGET, file);
+    await writeFile(path, MARK + (await readFile(path, "utf8")));
   }
 }
 

@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { norm, split, word } from "./text.ts";
 import type { Key, Keys, Node, Part, Schema } from "./types.ts";
 

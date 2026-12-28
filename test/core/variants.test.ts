@@ -3,14 +3,12 @@ import { buildQuiz } from "../../src/core/model/quiz";
 import { planQuiz } from "../../src/core/plan/plan";
 import { applyVariant, withVariants } from "../../src/core/plan/variants";
 
-const source = `Quiz => Variants
-Syntax => 3
+const source = `# Variants
 
-Question => In {1}, who sang {2}?
-Answers => Hey Jude | Let It Be
-
-Variants => 1969 | 1970
-Variants => Hey Jude | Let It Be
+### In {1}, who sang {2}?
+answers => Hey Jude | Let It Be
+variants => 1969 | 1970
+variants => Hey Jude | Let It Be
 `;
 
 describe("variants", () => {
@@ -39,14 +37,12 @@ describe("variants", () => {
 
   test("two slots of one question do not pick the same position", () => {
     // Same list on both slots, so a shared stream would always choose alike.
-    const quiz = buildQuiz(`Quiz => Slots
-Syntax => 3
+    const quiz = buildQuiz(`# Slots
 
-Question => {1} and {2}
-Answers => a | b | c
-
-Variants => a | b | c
-Variants => a | b | c
+### {1} and {2}
+answers => a | b | c
+variants => a | b | c
+variants => a | b | c
 `);
     const question = quiz.questions[0];
     if (question === undefined) {
@@ -59,7 +55,9 @@ Variants => a | b | c
   });
 
   test("a question without variants is untouched", () => {
-    const question = buildQuiz("Question => Plain\nAnswers => a").questions[0];
+    const question = buildQuiz(`### Plain
+answers => a
+`).questions[0];
     if (question === undefined) {
       throw new Error("no question");
     }
@@ -67,7 +65,9 @@ Variants => a | b | c
   });
 
   test("an out-of-range placeholder stays as written", () => {
-    const question = buildQuiz("Question => Ask {9}\nVariants => only")
+    const question = buildQuiz(`### Ask {9}
+variants => only
+`)
       .questions[0];
     if (question === undefined) {
       throw new Error("no question");

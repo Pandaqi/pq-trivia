@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { child, rootPart, spoken } from "./keys.ts";
 import { word } from "./text.ts";
 import type { Node, Part, Schema, Setting } from "./types.ts";

@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { keys } from "../../questions/keys.ts";
 import { checkContrast } from "../../theme/contrast.ts";
 import { OPEN, part, schema } from "../common.ts";

@@ -73,7 +73,7 @@ function plain(text: string): string {
 
 function titleOf(doc: EditorDoc): string {
   const header = doc.document.header;
-  return plain(firstValue(header, "Title") ?? firstValue(header, "Quiz") ?? "");
+  return plain(firstValue(header, "Title") ?? "");
 }
 
 function problemsIn(doc: EditorDoc, index: number): Diagnostic[] {

@@ -1,0 +1,252 @@
+# The Yellow House
+language => en
+theme => vincent
+summary => Five rounds on Vincent van Gogh. Pictures, dates and one ear.
+seed => yellow-house
+maker => Pandaqi
+banner-image => media/wheatfield-crows.jpg
+
+### The Yellow House
+type => start
+buttons => play | interactive | answers | settings
+comment => Five rounds on Vincent van Gogh. One point a question unless it says otherwise. The picture round is in the middle, so keep an eye on the screen.
+
+## The man from Zundert
+
+### Which Dutch town was Vincent van Gogh born in?
+type => open
+answers => Zundert
+category => Life
+grading => normalized
+also-accept => Groot-Zundert
+explain => Zundert, 30 March 1853. His father was the local minister.
+hint => It sits in North Brabant, close to the Belgian border.
+source => https://en.wikipedia.org/wiki/Vincent_van_Gogh
+
+### Vincent's parents had a stillborn son exactly a year before Vincent was born. What first name did they give both boys?
+type => open
+answers => Vincent
+grading => normalized
+explain => Vincent. The first Vincent was buried in the churchyard at Zundert. The second got the name a year later, which is either touching or grim. Probably both.
+hint => It is the name at the top of this quiz.
+
+### How many years older was Vincent than his brother Theo?
+type => range
+answers => 4
+range => 0
+unit => years
+explain => Vincent was born in 1853, Theo in 1857. Theo died six months after him.
+
+### Which painting is this? It was his first major work.
+type => open
+answers => The Potato Eaters
+media => media/potato-eaters.jpg { alt="Five peasants around a table eating potatoes under a hanging lamp", credit="Van Gogh Museum, Amsterdam" }
+category => Paintings
+grading => normalized
+also-accept => Potato Eaters | De Aardappeleters
+explain => The Potato Eaters, 1885. Five peasants, one lamp, no pretty colours. He was proud of it.
+hint => He painted it in Nuenen, where his parents lived.
+
+### Before he settled on painting, Vincent trained for another job. Which one?
+type => choice
+answers => Preacher | Doctor | Architect
+correct => Preacher
+explain => A lay preacher in the Borinage, a coal-mining region in Belgium. He gave most of his belongings away and the church let him go.
+
+## The Yellow House
+
+### Which French city did Vincent move to in February 1888?
+type => open
+answers => Arles
+category => Places
+grading => normalized
+explain => Arles. In May he rented four rooms at 2 Place Lamartine, the building he painted yellow.
+hint => It is in Provence, on the Rhône.
+
+### Where did Vincent paint this café?
+type => choice
+answers => Arles | Paris | Auvers
+correct => Arles
+media => media/cafe-terrace.jpg { alt="A café terrace at night under a yellow awning, with a starry sky above", credit="Kröller-Müller Museum, Otterlo" }
+category => Paintings
+explain => Café Terrace at Night, September 1888. It is the Place du Forum in Arles, and the café is still there.
+
+### In October 1888, the painter Paul [blank] came to stay.
+type => cloze
+answers => Gauguin
+explain => Paul Gauguin. Vincent had painted sunflowers for his room.
+hint => He left for Tahiti a few years later.
+
+### After a quarrel with Gauguin in December 1888, Vincent cut off part of what?
+type => open
+answers => his ear
+note => Keep it light. Someone at every table knows the whole story and wants to tell it.
+grading => normalized
+also-accept => ear | his left ear | left ear
+reject => his nose | his finger | his hand
+explain => Part of his left ear. He gave the piece to a woman at a local brothel. The exact sequence is still argued about.
+hint => It is on the side of your head.
+
+### Match each painting to the place where Vincent painted it.
+type => match
+answers => The Potato Eaters :: Nuenen | Sunflowers :: Arles | The Starry Night :: Saint-Rémy | Wheatfield with Crows :: Auvers
+points => 4
+explain => Nuenen, Arles, Saint-Rémy, Auvers. Four stops, six years.
+
+### Which of these did Vincent paint in Arles? Pick all that apply.
+type => choice
+answers => Sunflowers | The Starry Night | Café Terrace at Night | The Bedroom
+correct => Sunflowers | Café Terrace at Night | The Bedroom
+multiple => true
+points => 3
+scoring => partial
+explain => The Starry Night came later, at Saint-Rémy. The other three are from 1888 and from Arles.
+
+## The studio
+
+### Vincent painted this from the window of his room. Where was that room?
+type => open
+answers => Saint-Rémy-de-Provence
+media => media/starry-night.jpg { alt="A swirling night sky above a small village, with a tall dark cypress in the foreground", credit="Museum of Modern Art, New York" }
+category => Paintings
+grading => normalized
+also-accept => Saint-Rémy | Saint Remy | Saint-Rémy de Provence | Saint Paul de Mausole | the asylum
+explain => Saint-Rémy-de-Provence, June 1889. He painted the view before sunrise. The village below came from memory.
+hint => It is a town in Provence, and he was in an asylum there.
+color-scheme => night
+steps => media | fade | question | hints
+
+### Which museum keeps The Starry Night?
+type => choice
+answers => MoMA | Musée d'Orsay | Van Gogh Museum
+correct => MoMA
+explain => The Museum of Modern Art in New York, since 1941. It rarely leaves the building.
+source => https://www.moma.org/collection/works/79802
+
+### Click the two people walking by the water.
+type => hotspot
+answers => 77,84
+hit-radius => 7
+media => media/starry-night-rhone.jpg { alt="A starry night over a wide river, with gaslights reflected in the water and a couple walking on the bank", credit="Musée d'Orsay, Paris" }
+category => Paintings
+points => 2
+explain => Bottom right, arm in arm. The painting is Starry Night Over the Rhône, from September 1888.
+
+### In February 1890, Vincent painted [blank] blossom for his newborn nephew.
+type => cloze
+answers => almond
+media => media/almond-blossom.jpg { alt="White blossom on twisting branches against a turquoise sky", credit="Van Gogh Museum, Amsterdam" }
+explain => Almond blossom. Theo's son was called Vincent Willem, after his uncle.
+hint => It is the first tree to flower in spring.
+
+### True or false about The Starry Night?
+type => matrix
+answers => True | False
+correct => True | True | False
+rows => It hangs in New York | It shows a cypress tree | Vincent sold it in his lifetime
+points => 3
+explain => MoMA, yes. The cypress, yes. Sold in his lifetime, no. He never saw a buyer for that one.
+
+## A picture round
+round-timer => 6m
+
+### Name this painting.
+type => open
+answers => Sunflowers
+media => media/sunflowers.jpg { alt="A vase of sunflowers against a pale blue-green background", credit="Neue Pinakothek, Munich" }
+category => Paintings
+grading => normalized
+also-accept => Vase with Twelve Sunflowers | Still Life: Vase with Twelve Sunflowers | Zonnebloemen
+explain => Sunflowers, August 1888. The Munich version, with twelve flowers and a blue-green wall. He painted it for Gauguin's room.
+hint => There are twelve of them.
+
+### In which year did Vincent paint this bedroom?
+type => range
+answers => 1888
+range => 1
+unit => year
+media => media/bedroom.jpg { alt="A blue bedroom with a wooden bed, two chairs, a table and framed pictures on the wall", credit="Van Gogh Museum, Amsterdam" }
+explain => October 1888. He made three versions. He wanted the colours to say rest, or sleep.
+hint => The same year he moved to Arles.
+
+### What was this building called?
+type => open
+answers => The Yellow House
+media => media/yellow-house.jpg { alt="A yellow corner house under a deep blue sky, with a shop and a café on the street", credit="Van Gogh Museum, Amsterdam" }
+category => Places
+grading => normalized
+also-accept => The Yellow House (The Street) | Het gele huis | Yellow House
+explain => The Yellow House at 2 Place Lamartine, Arles. It was damaged in 1944 and later pulled down. The painting is all that is left.
+hint => The quiz is named after it.
+
+### Which birds are flying over the field?
+type => choice
+answers => Crows | Swallows | Pigeons
+correct => Crows
+media => media/wheatfield-crows.jpg { alt="A wide golden wheatfield under a dark blue sky, with a flock of black birds", credit="Van Gogh Museum, Amsterdam" }
+category => Paintings
+explain => Crows. Wheatfield with Crows, July 1890, Auvers. People call it his last painting. Nobody actually knows.
+
+### Which of these is in the Musée d'Orsay?
+type => choice
+answers => media/self-portrait.jpg { alt="A self-portrait with a red beard against a pale swirling blue background" } | media/starry-night.jpg { alt="A swirling night sky above a village" } | media/sunflowers.jpg { alt="A vase of sunflowers" }
+correct => media/self-portrait.jpg { alt="A self-portrait with a red beard against a pale swirling blue background" }
+explain => The 1889 self-portrait. The Starry Night is at MoMA, and this version of Sunflowers is in Munich.
+
+## The afterlife
+
+### Which 1971 song by Don McLean opens with "Starry, starry night"?
+type => choice
+answers => Vincent | American Pie | Cinnamon Girl
+correct => Vincent
+category => Legacy
+explain => "Vincent", also known as "Starry, Starry Night". It reached number one in the UK.
+
+### Which Amsterdam museum is devoted to his work?
+type => open
+answers => Van Gogh Museum
+category => Legacy
+grading => normalized
+also-accept => The Van Gogh Museum | Van Gogh Museum Amsterdam
+reject => Rijksmuseum
+explain => The Van Gogh Museum, opened in 1973. Theo's family kept the collection together, which is why it is all in one place.
+
+### Put each person in the right box.
+type => classification
+answers => Theo van Gogh | Jo van Gogh-Bonger | Paul Gauguin | Doctor Gachet
+correct => Theo van Gogh :: Family | Jo van Gogh-Bonger :: Family | Paul Gauguin :: Fellow painter | Doctor Gachet :: Doctor
+buckets => Family | Fellow painter | Doctor
+points => 4
+explain => Theo was his brother and dealer. Jo was Theo's wife, and she got the paintings seen. Gachet looked after Vincent in Auvers.
+
+### About how many oil paintings did Vincent make in his ten working years?
+type => estimate
+answers => 860
+range => 60
+unit => paintings
+slider => 700..1000
+points => 2
+explain => Around 860 oil paintings, plus about 1,300 drawings and watercolours. Ten years of work.
+
+### Put these paintings in the order Vincent painted them, oldest first.
+type => sort
+answers => The Potato Eaters | Sunflowers | The Starry Night | Wheatfield with Crows
+correct => The Potato Eaters | Sunflowers | The Starry Night | Wheatfield with Crows
+points => 4
+explain => 1885, 1888, 1889, 1890. The last one is from the final weeks.
+
+### How many months after Vincent did his brother Theo die?
+type => range
+answers => 6
+range => 1
+unit => months
+note => Take the bets before you reveal. Nothing focuses a room like a wager.
+wager => true
+timer => 1:30
+explain => Vincent died on 29 July 1890. Theo died on 25 January 1891, less than six months later, aged 33.
+hint => Not years. Months.
+
+### That is the yellow house.
+type => end
+buttons => answers | restart | exit
+credits => Questions by Pandaqi. | Paintings from Wikimedia Commons, in the public domain. | Reproductions from the Museum of Modern Art, the Musée d'Orsay, the Van Gogh Museum, the Kröller-Müller Museum and the Neue Pinakothek.

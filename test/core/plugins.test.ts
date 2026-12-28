@@ -14,14 +14,13 @@ import {
   DiagnosticCodes,
 } from "../../src/core/syntax/diagnostics";
 
-const SOURCE = `Quiz => Plugins
-Syntax => 3
+const SOURCE = `# Plugins
 
-Question => Is the sky blue?
-Answers => yes | no
-Correct => yes
-Score => 2
-Type => Confidence
+### Is the sky blue?
+type => confidence
+answers => yes | no
+correct => yes
+points => 2
 `;
 
 /** A tiny type: tap "sure" and the question is worth its points. */

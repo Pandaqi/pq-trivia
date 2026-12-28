@@ -1,7 +1,7 @@
 /**
  * Multiple languages, the V2 way.
  *
- * Two files ending in a language code (`questions.nl.trivia`, `questions.en.trivia`)
+ * Two files ending in a language code (`questions.nl.quiz`, `questions.en.quiz`)
  * are matched by question order. Two questions in one file with the same `ID`
  * are matched by that ID. `syncPropertiesWithTranslations` copies the root
  * language's layout and scoring onto translations that left them alone.
@@ -20,7 +20,7 @@ function code(value: string): string {
   return value.trim().toUpperCase();
 }
 
-/** `questions.nl.trivia` -> `NL`. `quiz.trivia` -> null. */
+/** `questions.nl.quiz` -> `NL`. `quiz.quiz` -> null. */
 export function languageFromFile(name: string | undefined): string | null {
   if (name === undefined) {
     return null;
@@ -35,7 +35,7 @@ export function languageFromFile(name: string | undefined): string | null {
     return null;
   }
   const lower = candidate.toLowerCase();
-  if (["trivia", "txt", "md", "json", "htm", "html"].includes(lower)) {
+  if (["quiz", "trivia", "json", "htm", "html"].includes(lower)) {
     return null;
   }
   return code(candidate);

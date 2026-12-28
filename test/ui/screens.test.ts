@@ -11,21 +11,19 @@ import { Quiz } from "../../src/core/quiz/class";
 import { mountQuiz, type MountedQuiz } from "../../src/renderers/preact/mount";
 import { installDom, settleDom, type TestDom } from "./dom";
 
-const TEXT = `Title => Screen test
-Seed => screen-test
+const TEXT = `# Screen test
+seed => screen-test
 
-# Round one
+### Type your answer.
+answers => Something
 
-Question => Type your answer.
-Answers => Something
+### Pick two.
+answers => One | Two | Three
+correct => One | Two
 
-Question => Pick two.
-Answers => One | Two | Three
-Correct => One | Two
-
-Question => In which year?
-Answers => 1989
-Type => Range
+### In which year?
+type => range
+answers => 1989
 `;
 
 /** Colour needs layout, and happy-dom does not lay anything out. */

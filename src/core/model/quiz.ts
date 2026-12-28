@@ -11,7 +11,7 @@ import {
   type Diagnostic,
 } from "../syntax/diagnostics";
 import { parse, type Strictness } from "../syntax/parser";
-import { resolveSymbols, type Symbols } from "../syntax/symbols";
+import { SYMBOLS } from "../syntax/symbols";
 import { inlineToPlainText, parseInline } from "../format/inline";
 import { stableId } from "./ids";
 import {
@@ -85,11 +85,9 @@ export interface QuizModel {
 
 export interface BuildOptions {
   readonly file?: string;
-  readonly symbols?: Partial<Symbols>;
   readonly strictness?: Strictness;
   readonly defaultPoints?: number;
   readonly defaultLanguage?: string | null;
-  readonly forbidInlineLists?: boolean;
   /** Type names registered with `quiz.registerQuestionType`. */
   readonly pluginTypes?: readonly string[];
 }
@@ -172,7 +170,6 @@ function buildMeta(header: readonly AstAttribute[]): QuizMeta {
 export interface ParsedQuiz {
   readonly document: AstDocument;
   readonly diagnostics: readonly Diagnostic[];
-  readonly symbols: Symbols;
 }
 
 /**
@@ -183,19 +180,15 @@ export function parseQuiz(
   text: string,
   options: BuildOptions = {},
 ): ParsedQuiz {
-  const symbols = resolveSymbols(options.symbols ?? {});
   const parsed = parse(text, {
     ...(options.file !== undefined ? { file: options.file } : {}),
-    symbols,
     ...(options.strictness !== undefined
       ? { strictness: options.strictness }
       : {}),
-    ...(options.forbidInlineLists === true ? { forbidInlineLists: true } : {}),
   });
   return {
     document: parsed.document,
     diagnostics: parsed.diagnostics,
-    symbols,
   };
 }
 
@@ -212,7 +205,6 @@ export function buildQuizFromParsed(
   inputs: readonly ParsedQuiz[],
   options: BuildOptions = {},
 ): QuizModel {
-  const symbols = resolveSymbols(options.symbols ?? inputs[0]?.symbols ?? {});
   const parsed = {
     document: mergeDocuments(inputs.map((input) => input.document)),
   };
@@ -223,7 +215,9 @@ export function buildQuizFromParsed(
   // A file's own `Language` header wins. The host default is for untagged
   // questions and files, so a Dutch wrapper cannot relabel an English quiz.
   const defaultLanguage = meta.language ?? options.defaultLanguage ?? null;
-  const defaultPoints = options.defaultPoints ?? 1;
+  const fromFile = meta.config["defaultPoints"];
+  const defaultPoints =
+    options.defaultPoints ?? (typeof fromFile === "number" ? fromFile : 1);
 
   const rounds: Array<{
     id: string;
@@ -266,7 +260,7 @@ export function buildQuizFromParsed(
         defaultPoints,
         round:
           currentRound !== null ? (rounds[currentRound]?.id ?? null) : null,
-        symbols,
+        symbols: SYMBOLS,
         ...(options.pluginTypes === undefined
           ? {}
           : { pluginTypes: options.pluginTypes }),

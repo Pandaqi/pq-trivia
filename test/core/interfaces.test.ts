@@ -26,67 +26,67 @@ import {
   sessionReducer,
 } from "../../src/core/session/session";
 
-const quiz = buildQuiz(`
-Question => Pick the false one
-Answers => True | Also true | False
-Type => Choice
-Correct => True | Also true
-Negate => true
-Score => 2
+const quiz = buildQuiz(`### Pick the false one
+type => choice
+answers => True | Also true | False
+correct => True | Also true
+negate => true
+points => 2
 
-Question => How heavy
-Answers => 42
-Type => Estimate
-Tolerance => 2
-Unit => kg
-Score => 1
+### How heavy
+type => estimate
+answers => 42
+range => 2
+unit => kg
+points => 1
 
-Question => Rank these
-Answers => One | Two | Three
-Type => Rank
-Score => 3
+### Rank these
+type => rank
+answers => One | Two | Three
+points => 3
 
-Question => Odd one out
-Answers => Cat | Dog | Banana
-Type => OddOneOut
-Correct => Banana
-AlsoAccept => a banana is not an animal
-Score => 2
+### Odd one out
+type => odd-one-out
+answers => Cat | Dog | Banana
+correct => Banana
+points => 2
+also-accept => a banana is not an animal
 
-Question => Where is it
-Media => map.png
-Answers => 40,60
-Type => Hotspot
-HitRadius => 5
-Score => 1
+### Where is it
+type => hotspot
+answers => 40,60
+hit-radius => 5
+media => map.png
+points => 1
 
-Question => Mark the rows
-Type => Matrix
-Answers => True | False
-Rows => Sky is blue | Water is dry
-Correct => True | False
-Score => 2
+### Mark the rows
+type => matrix
+answers => True | False
+correct => True | False
+rows => Sky is blue | Water is dry
+points => 2
 
-Question => Fill both
-Type => Parts
-Parts => open: Capital: 2 | number: Year: 1
-Answers => Paris || 1999
-Score => 3
+### Fill both
+type => parts
+answers => Paris
+answers => 1999
+parts => open :: Capital :: 2 | number :: Year :: 1
+points => 3
 
-Question => Which bucket
-Type => Classification
-Answers => Apple | Banana
-Buckets => Fruit | Vegetable
-Correct => Apple @ Fruit | Banana @ Fruit
-Score => 2
+### Which bucket
+type => classification
+answers => Apple | Banana
+correct => Apple :: Fruit | Banana :: Fruit
+buckets => Fruit | Vegetable
+points => 2
 
-Question => Place the labels
-Type => Diagram
-Media => map.png
-Answers => Door | Window
-Targets => Front @ 20,30 | Side @ 70,40
-Correct => Door @ Front | Window @ Side
-Score => 2
+### Place the labels
+type => diagram
+answers => Door | Window
+correct => Door :: Front | Window :: Side
+targets => Front @ 20,30 | Side @ 70,40
+media => map.png
+points => 2
 `);
 
 const plan = planQuiz(quiz);
@@ -186,11 +186,10 @@ describe("rank", () => {
   test("the score is the share of neighbouring pairs in order", () => {
     // Four items, so moving one leaves some pairs standing.
     const four = planQuiz(
-      buildQuiz(`
-Question => Rank four
-Answers => A | B | C | D
-Type => Rank
-Score => 3
+      buildQuiz(`### Rank four
+type => rank
+answers => A | B | C | D
+points => 3
 `),
     );
     const target = four.questions[0];
@@ -435,19 +434,18 @@ describe("session extras", () => {
 });
 
 describe("a wager", () => {
-  const wagerQuiz = buildQuiz(`
-Question => Warm up
-Answers => A | B
-Type => Choice
-Correct => B
-Score => 5
+  const wagerQuiz = buildQuiz(`### Warm up
+type => choice
+answers => A | B
+correct => B
+points => 5
 
-Question => All in
-Answers => A | B
-Type => Choice
-Correct => B
-Score => 2
-Wager => true
+### All in
+type => choice
+answers => A | B
+correct => B
+wager => true
+points => 2
 `);
   const wagerPlan = planQuiz(wagerQuiz, { seed: "wager" });
   const warmUp = wagerPlan.questions[0];

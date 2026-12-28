@@ -137,7 +137,7 @@ export function InsertQuizFile({
         <input
           type="file"
           hidden
-          accept=".trivia,.txt,.json,text/plain,application/json"
+          accept=".quiz,.trivia,.json,text/plain,application/json"
           onChange={(event) => {
             const input = event.currentTarget;
             const file = input.files?.[0];

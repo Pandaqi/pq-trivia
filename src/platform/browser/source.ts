@@ -76,7 +76,7 @@ export interface QuizFileSearch {
   readonly folder?: string;
   /**
    * Files to read, in order. An exact name, or a pattern with `*`:
-   * `questions-*.trivia` tries `questions-0.trivia`, `questions-1.trivia`, …
+   * `questions-*.quiz` tries `questions-0.quiz`, `questions-1.quiz`, …
    */
   readonly questions?: readonly string[];
   /** Extensions for a pattern that names none, without the dot. */
@@ -85,7 +85,7 @@ export interface QuizFileSearch {
   readonly limit?: number;
 }
 
-const DEFAULT_EXTENSIONS: readonly string[] = ["trivia", "txt", "md"];
+const DEFAULT_EXTENSIONS: readonly string[] = ["quiz", "trivia"];
 
 function cleanExtensions(values: readonly string[] | undefined): string[] {
   return (values ?? DEFAULT_EXTENSIONS)
@@ -110,7 +110,7 @@ async function readNamedFiles(
   return files;
 }
 
-/** `questions-*.trivia` becomes questions-0.trivia, questions-1.trivia, … */
+/** `questions-*.quiz` becomes questions-0.quiz, questions-1.quiz, … */
 async function readPattern(
   pattern: string,
   extensions: readonly string[],

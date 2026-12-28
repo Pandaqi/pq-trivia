@@ -1,0 +1,15 @@
+# Broken On Purpose
+
+### This setting is misspelled.
+answres => One | Two
+id => dup
+
+### Second question, same ID.
+id => dup
+type => choice
+
+### A yes or no that is neither.
+answers => Yes | No
+hidden-at-play => maybe
+type => choice
+correct => Perhaps

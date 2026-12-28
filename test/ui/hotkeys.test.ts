@@ -20,39 +20,40 @@ import { mountQuiz, type MountedQuiz } from "../../src/renderers/preact/mount";
 import { isTyping } from "../../src/renderers/preact/keys";
 import { installDom, settleDom, type TestDom } from "./dom";
 
-const TEXT = `Title => Key test
-Seed => key-test
-Policy => permissive
+const TEXT = `# Key test
+seed => key-test
+policy => permissive
 
-Question => Name the painter.
-Answers => Vincent van Gogh
-Type => Open
+### Name the painter.
+type => open
+answers => Vincent van Gogh
 
-Question => In which year?
-Answers => 1989
-Type => Range
+### In which year?
+type => range
+answers => 1989
 
-Question => Name three colours.
-Answers => red | green | blue
-Type => List
+### Name three colours.
+type => list
+answers => red | green | blue
 
-Question => Fill [blank] and [blank].
-Answers => red | blue
-Type => Cloze
+### Fill [blank] and [blank].
+type => cloze
+answers => red | blue
 
-Question => Fill both parts.
-Type => Parts
-Parts => open: Capital: 1 | number: Year: 1
-Answers => Paris || 1789
+### Fill both parts.
+type => parts
+answers => Paris
+answers => 1789
+parts => open :: Capital :: 1 | number :: Year :: 1
 
-Question => Click the right spot.
-Media => spot.png
-Answers => 50,50
-Type => Hotspot
+### Click the right spot.
+type => hotspot
+answers => 50,50
+media => spot.png
 
-Question => Match these.
-Answers => Alpha ~ One | Beta ~ Two
-Type => Match
+### Match these.
+type => match
+answers => Alpha :: One | Beta :: Two
 `;
 
 const SURFACES: readonly (readonly [number, string])[] = [

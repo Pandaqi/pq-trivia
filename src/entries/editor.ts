@@ -107,7 +107,7 @@ export interface WizardOptions {
 
 const WIZARD_FOLDER_ID = "pq-trivia-wizard";
 const MEDIA_FOLDER = "media";
-const SUFFIXES = [".trivia", ".txt", ".md"];
+const SUFFIXES = [".quiz", ".trivia"];
 const PLAIN_MIME = "text/plain";
 
 /** The folder the author opened, so media and saves land next to the quiz. */
@@ -177,7 +177,7 @@ async function readFiles(files: readonly File[]): Promise<EditorFile | null> {
     return null;
   }
   parts.sort((a, b) => a.name.localeCompare(b.name));
-  const name = parts[0]?.name ?? "quiz.trivia";
+  const name = parts[0]?.name ?? "quiz.quiz";
   return { name, text: parts.map((part) => part.text).join("\n\n") };
 }
 
@@ -203,7 +203,7 @@ async function readFolder(handle: FolderHandle): Promise<EditorFile | null> {
   }
   parts.sort((a, b) => a.name.localeCompare(b.name));
   return {
-    name: `${handle.name}.trivia`,
+    name: `${handle.name}.quiz`,
     text: parts.map((part) => part.text).join("\n\n"),
   };
 }
@@ -227,7 +227,7 @@ async function saveToFolder(title: string, text: string): Promise<boolean> {
   }
   openedFolder = handle;
   try {
-    const file = await handle.getFileHandle(`${fileSlug(title)}.trivia`, {
+    const file = await handle.getFileHandle(`${fileSlug(title)}.quiz`, {
       create: true,
     });
     const writable = await file.createWritable();
@@ -269,7 +269,7 @@ async function pickMedia(): Promise<PickedMedia | null> {
 }
 
 function saveDownload(name: string, text: string): void {
-  downloadText(`${fileSlug(name)}.trivia`, text, PLAIN_MIME);
+  downloadText(`${fileSlug(name)}.quiz`, text, PLAIN_MIME);
 }
 /**
  * The player arrives as its own chunk, the first time a preview is needed.

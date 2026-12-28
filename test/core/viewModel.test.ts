@@ -14,18 +14,17 @@ import {
 import { questionScreen } from "../../src/core/session/viewModel";
 
 const plan = planQuiz(
-  buildQuiz(`
-Question => Pick one
-Answers => A | B | C
-Type => Choice
-Correct => A
-Score => 2
+  buildQuiz(`### Pick one
+type => choice
+answers => A | B | C
+correct => A
+points => 2
 
-Question => Fill [blank] and [blank].
-Answers => one | two
-Type => Cloze
-Score => 4
-Scoring => partial
+### Fill [blank] and [blank].
+type => cloze
+answers => one | two
+points => 4
+scoring => partial
 `),
 );
 
@@ -64,7 +63,10 @@ describe("answer content", () => {
   test("markdown, links and images survive in answers", () => {
     const quiz = planQuiz(
       buildQuiz(
-        "Question => Pick\nAnswers => **Bold** [link](https://example.com) | shot.png | ![tiny](dot.svg)\nType => Choice",
+        `### Pick
+type => choice
+answers => **Bold** [link](https://example.com) | shot.png | ![tiny](dot.svg)
+`,
       ),
     );
     const question = quiz.questions[0];
@@ -85,11 +87,10 @@ describe("answer content", () => {
 
   test("a media answer is correct by path, not by its alt text", () => {
     const quiz = planQuiz(
-      buildQuiz(`
-Question => Pick the map
-Answers => map.png { alt="A map" } | other.png
-Type => Choice
-Correct => map.png
+      buildQuiz(`### Pick the map
+type => choice
+answers => map.png { alt="A map" } | other.png
+correct => map.png
 `),
     );
     const question = quiz.questions[0];
@@ -105,15 +106,14 @@ Correct => map.png
 describe("question options", () => {
   const plan = planQuiz(
     buildQuiz(
-      [
-        "Question => Shuffle these",
-        "Answers => A | B | C | D",
-        "AnswersOrder => shuffle",
-        "Media => one.png | two.png",
-        "MediaOrder => shuffle",
-        "Type => Choice",
-        "Correct => A",
-      ].join("\n"),
+      `### Shuffle these
+type => choice
+answers => A | B | C | D
+correct => A
+answers-order => shuffle
+media-order => shuffle
+media => one.png | two.png
+`,
     ),
   );
   const question = plan.questions[0];
@@ -144,7 +144,10 @@ describe("question options", () => {
   test("FormatText => false leaves text alone", () => {
     const quiz = planQuiz(
       buildQuiz(
-        "Question => **Not bold**\nFormatText => false\nAnswers => **Not bold** | $photo.png",
+        `### **Not bold**
+answers => **Not bold** | $photo.png
+format-text => false
+`,
       ),
     );
     const plain = quiz.questions[0];
@@ -161,7 +164,10 @@ describe("question options", () => {
   test("audio and video answers are recognised by extension", () => {
     const quiz = planQuiz(
       buildQuiz(
-        "Question => Pick\nAnswers => song.mp3 | clip.mp4 | cover.webp | text\nType => Choice",
+        `### Pick
+type => choice
+answers => song.mp3 | clip.mp4 | cover.webp | text
+`,
       ),
     );
     const mediaQuestion = quiz.questions[0];
@@ -208,10 +214,8 @@ describe("answer points", () => {
 
   test("media folders, formats and link prefixes follow the config", () => {
     const mediaPlan = planQuiz(
-      buildQuiz(`
-Question => Look
-Media => photo.jpg
-Media => https://example.test/loud.png
+      buildQuiz(`### Look
+media => photo.jpg | https://example.test/loud.png
 `),
     );
     const question = mediaPlan.questions[0];
@@ -269,11 +273,10 @@ describe("suggestions", () => {
   test("only Suggest feeds autocomplete, never AlsoAccept", () => {
     const quiz = planQuiz(
       buildQuiz(
-        [
-          "Question => Who painted this?",
-          "Answers => Vincent van Gogh",
-          "AlsoAccept => Van Gogh | Vincent",
-        ].join("\n"),
+        `### Who painted this?
+answers => Vincent van Gogh
+also-accept => Van Gogh | Vincent
+`,
       ),
     );
     const question = quiz.questions[0];
@@ -288,11 +291,10 @@ describe("suggestions", () => {
   test("an explicit Suggest list is the only list offered", () => {
     const quiz = planQuiz(
       buildQuiz(
-        [
-          "Question => Who painted this?",
-          "Answers => Vincent van Gogh",
-          "Suggest => Van Gogh | Vincent",
-        ].join("\n"),
+        `### Who painted this?
+answers => Vincent van Gogh
+suggest => Van Gogh | Vincent
+`,
       ),
     );
     const question = quiz.questions[0];
@@ -317,12 +319,10 @@ describe("question numbers", () => {
 
   test("a round screen wears the round's number", () => {
     const rounds = planQuiz(
-      buildQuiz(`
-Type => Section
-Question => Round two
+      buildQuiz(`## Round two
 
-Question => Who is superman?
-Answers => Clark Kent
+### Who is superman?
+answers => Clark Kent
 `),
     );
     const section = rounds.questions[0];

@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { closest, findKey, walk } from "./keys.ts";
 import { problem, SETTING } from "./text.ts";
 import { items, lines, wrong } from "./values.ts";

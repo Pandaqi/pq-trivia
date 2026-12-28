@@ -2,8 +2,8 @@
  * CLI. Same core functions as the browser, no DOM in sight.
  *
  *   bun run cli/index.ts validate test/fixtures
- *   bun run cli/index.ts build test/fixtures/simple.trivia --format html --out quiz.html
- *   bun run cli/index.ts grade quiz.trivia --answers responses.json
+ *   bun run cli/index.ts build test/fixtures/simple.quiz --format html --out quiz.html
+ *   bun run cli/index.ts grade quiz.quiz --answers responses.json
  */
 
 import { mkdir, readFile } from "node:fs/promises";
@@ -16,12 +16,6 @@ import { planQuiz } from "../src/core/plan/plan";
 import { gradeAttempt } from "../src/core/grading/report";
 import type { ResponseMap } from "../src/core/session/responses";
 import { formatText } from "../src/core/syntax/serialize";
-import {
-  detectHeadingStyle,
-  HeadingStyle,
-  looksLikeQuiz,
-  migrateHeadings,
-} from "../src/core/syntax/headings";
 import { listAttributes } from "../src/core/syntax/attributeRegistry";
 import { ATTRIBUTE_DESCRIPTIONS } from "../src/core/syntax/attributeDocs";
 import { gradesCsv, questionsCsv } from "../src/core/export/csv";
@@ -41,7 +35,6 @@ import {
 } from "../src/core/content/import";
 import { nearDuplicates } from "../src/core/content/duplicates";
 import {
-  backup,
   buildWithIncludes,
   parseArgs,
   readExpanded,
@@ -60,11 +53,7 @@ const USAGE = `PQ-Trivia CLI
 
   validate <path...> [--strict]        parse and report
               [--assets]               also check media and theme files
-  format <path...> [--write] [--from-v2|--from-v3]
-                                       rewrite to canonical form
-  migrate <path...> [--write|--check] [--headings] [--from-v2]
-                                       canonicalise, keep a .bak
-                                       --headings shifts heading levels only
+  format <path...> [--write]           rewrite to canonical form
   build <file> [--format json|html|gift|qti|csv] [--out file] [--answers]
   import <file.csv|file.md> [--out file]  a spreadsheet or notes into Trivia Syntax
   pack <file> [--out dir] [--seed text] [--key private.pem]
@@ -89,21 +78,6 @@ function formatFrom(
     return ImportFormat.Markdown;
   }
   return importFormatOf(source);
-}
-
-/** `--from-v2` and `--from-v3` beat the detector; they never fight each other. */
-function headingStyle(
-  fromV2: boolean,
-  fromV3: boolean,
-  text: string,
-): HeadingStyle {
-  if (fromV2) {
-    return HeadingStyle.Legacy;
-  }
-  if (fromV3) {
-    return HeadingStyle.Current;
-  }
-  return detectHeadingStyle(text);
 }
 
 const [command, ...rest] = process.argv.slice(2);
@@ -196,7 +170,7 @@ if (command === "import") {
   const out =
     typeof flags["out"] === "string"
       ? flags["out"]
-      : `${source.replace(/\.[^.]+$/, "")}.trivia`;
+      : `${source.replace(/\.[^.]+$/, "")}.quiz`;
   if (flags["out"] === undefined) {
     process.stdout.write(result.text);
   } else {
@@ -224,15 +198,8 @@ let warnings = 0;
 if (command === "validate") {
   const strict = flags["strict"] === true;
   for (const file of files) {
-    const text = await readFile(file, "utf8");
-    const style = detectHeadingStyle(text);
     const quiz = await readQuiz(file);
     const name = relativeName(file);
-    if (style === HeadingStyle.Legacy) {
-      console.log(
-        `${name}: V2 headings. Run migrate ${relativeName(file)} --headings --write.`,
-      );
-    }
     // Duplicate wording is an authoring smell, not a broken file. Only the
     // content check looks for it; a player never pays for the scan.
     const counted = reportDiagnostics([
@@ -271,80 +238,14 @@ if (command === "validate") {
 }
 
 if (command === "format") {
-  const fromV2 = flags["from-v2"] === true;
-  const fromV3 = flags["from-v3"] === true || flags["current"] === true;
-  if (fromV2 && fromV3) {
-    console.error("Use --from-v2 or --from-v3, not both.");
-    process.exit(2);
-  }
   for (const file of files) {
-    const name = relativeName(file);
-    const text = await readFile(file, "utf8");
-    if (!looksLikeQuiz(text)) {
-      console.error(`${name}: not a quiz, skipped`);
-      continue;
-    }
-    const style = headingStyle(fromV2, fromV3, text);
-    if (style === HeadingStyle.Ambiguous) {
-      console.error(
-        `${name}: headings are ambiguous. Add --from-v2 for old content. Add --from-v3 or --current for a title-only V3 quiz.`,
-      );
-      continue;
-    }
-    const source =
-      style === HeadingStyle.Legacy
-        ? migrateHeadings(text, { force: true })
-        : text;
-    const formatted = formatText(source, {});
+    const formatted = formatText(await readFile(file, "utf8"));
     if (flags["write"] === true) {
       await writeText(file, formatted);
       console.log(`${relativeName(file)}: formatted`);
     } else {
       process.stdout.write(formatted);
     }
-  }
-  process.exit(0);
-}
-
-if (command === "migrate") {
-  const headingsOnly = flags["headings"] === true;
-  const forceLegacy = flags["from-v2"] === true;
-  let changed = 0;
-  for (const file of files) {
-    const name = relativeName(file);
-    const text = await readFile(file, "utf8");
-    if (!looksLikeQuiz(text)) {
-      console.log(`${name}: not a quiz, skipped`);
-      continue;
-    }
-    const style = forceLegacy ? HeadingStyle.Legacy : detectHeadingStyle(text);
-    if (style === HeadingStyle.Ambiguous) {
-      console.log(
-        `${name}: headings are ambiguous. Add --from-v2 if this is old content.`,
-      );
-    }
-    const source = migrateHeadings(text, forceLegacy ? { force: true } : {});
-    const migrated = headingsOnly ? source : formatText(source, {});
-    if (migrated === text) {
-      console.log(
-        `${name}: ${headingsOnly ? "headings already current" : "already canonical"}`,
-      );
-      continue;
-    }
-    changed += 1;
-    if (flags["write"] === true) {
-      await backup(file);
-      await writeText(file, migrated);
-      console.log(
-        `${name}: ${headingsOnly ? "headings migrated" : "migrated"} (backup kept)`,
-      );
-    } else {
-      console.log(`${name}: needs ${headingsOnly ? "heading " : ""}migration`);
-    }
-  }
-  if (changed > 0 && flags["check"] === true) {
-    console.error(`\n${changed} file(s) need migration.`);
-    process.exit(1);
   }
   process.exit(0);
 }

@@ -19,10 +19,9 @@ const QUIZ = `# Test quiz
 ## Round one
 
 ### First question
-
-Type => Choice
-Answers => One | Two
-Correct => One
+type => choice
+answers => One | Two
+correct => One
 `;
 
 function store(): EditorStore {
@@ -41,11 +40,13 @@ describe("editor text", () => {
     const doc = readText(QUIZ);
     const text = blockTextAt(QUIZ, doc, 1);
     expect(text.startsWith("### First question")).toBe(true);
-    expect(text.endsWith("Correct => One")).toBe(true);
+    expect(text.endsWith("correct => One")).toBe(true);
   });
 
   test("replacing one block leaves the other alone", () => {
-    const next = withBlockText(QUIZ, 1, "### Second question\nAnswers => Yes");
+    const next = withBlockText(QUIZ, 1, `### Second question
+answers => Yes
+`);
     expect(next).toContain("## Round one");
     expect(next).toContain("### Second question");
     expect(next).not.toContain("First question");

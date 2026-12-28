@@ -91,19 +91,20 @@ describe("importing Markdown", () => {
       ImportFormat.Markdown,
     );
     expect(result.diagnostics.length).toBe(1);
-    expect(result.text.startsWith("Quiz => First")).toBe(true);
+    expect(result.text.startsWith(`# First
+`)).toBe(true);
     expect(result.text).not.toContain("Second");
   });
 
   test("bold means correct, and the bold goes", () => {
     const result = importContent(markdown, ImportFormat.Markdown);
-    expect(result.text).toContain("Correct => Paul McCartney");
+    expect(result.text).toContain("correct => Paul McCartney");
     expect(result.text).not.toContain("**");
   });
 
   test("a note becomes the explanation", () => {
     const result = importContent(markdown, ImportFormat.Markdown);
-    expect(result.text).toContain("Explanation => He gave it away");
+    expect(result.text).toContain("explain => He gave it away");
   });
 
   test("a stray line is named, not swallowed", () => {

@@ -4,15 +4,12 @@ import { createQuiz } from "../../src/core/quiz";
 import { SessionStatus } from "../../src/core/session/session";
 import { browserAnswerKey, encryptQuiz } from "../../src/platform/answerKey";
 
-const TEXT = [
-  "Title: Locked Quiz",
-  "",
-  "Question => What is 2 + 2?",
-  "Answer => 4",
-  "",
-  "Question => Name a primary colour.",
-  "Answer => red",
-].join("\n");
+const TEXT = `### What is 2 + 2?
+answers => 4
+
+### Name a primary colour.
+answers => red
+`;
 
 describe("encrypted answers", () => {
   test("the envelope hides the answers", async () => {

@@ -1,5 +1,5 @@
 /**
- * `<pq-quiz src="quiz.trivia">`, the drop-in element.
+ * `<pq-quiz src="quiz.quiz">`, the drop-in element.
  *
  * Light DOM on purpose: author themes target `.pq-*` the same way whether they
  * mounted with JS or wrote a tag. One element, one quiz.
@@ -44,7 +44,7 @@ function asFolder(url: URL): string {
 /**
  * The folder the quiz file lives in, absolute. Relative media and theme paths
  * start there, not at the host page: a translated page (`/nl/quizzes/x/`) that
- * embeds `/quizzes/x/quiz.trivia` would otherwise look for
+ * embeds `/quizzes/x/quiz.quiz` would otherwise look for
  * `/nl/quizzes/x/media/...` and miss every file.
  */
 function folderOf(source: string): string | null {
@@ -228,15 +228,15 @@ export class QuizElement extends HTMLElement {
   }
 
   /**
-   * V2's filename probing: `filenames` exactly, or `questions-0.trivia`,
-   * `questions-1.trivia`, ... until a number is missing.
+   * V2's filename probing: `filenames` exactly, or `questions-0.quiz`,
+   * `questions-1.quiz`, ... until a number is missing.
    */
   async #loadProbed(quiz: Quiz, generation: number): Promise<void> {
     const names = (this.getAttribute("filenames") ?? "")
       .split(",")
       .map((name) => name.trim())
       .filter((name) => name.length > 0);
-    const extensions = (this.getAttribute("file-extensions") ?? "trivia,txt,md")
+    const extensions = (this.getAttribute("file-extensions") ?? "quiz,trivia")
       .split(",")
       .map((extension) => extension.trim().replace(/^\./, ""))
       .filter((extension) => extension.length > 0);

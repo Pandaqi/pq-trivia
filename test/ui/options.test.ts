@@ -10,80 +10,81 @@ import { Quiz } from "../../src/core/quiz/class";
 import { mountQuiz, type MountedQuiz } from "../../src/renderers/preact/mount";
 import { installDom, settleDom, type TestDom } from "./dom";
 
-const TEXT = `Title => Options test
-Seed => options-test
-Policy => permissive
+const TEXT = `# Options test
+seed => options-test
+policy => permissive
 
-Question => Mark each claim.
-Answers => True | False
-Rows => The sky is blue | Water is dry
-Correct => True | False
-Type => Matrix
+### Mark each claim.
+type => matrix
+answers => True | False
+correct => True | False
+rows => The sky is blue | Water is dry
 
-Question => Label the parts.
-Media => map.png { alt="A diagram of a door" }
-Answers => Handle | Hinge
-Targets => Handle spot @ 30,50 | Hinge spot @ 70,50
-Correct => Handle @ Handle spot | Hinge @ Hinge spot
-Type => Diagram
+### Label the parts.
+type => diagram
+answers => Handle | Hinge
+correct => Handle :: Handle spot | Hinge :: Hinge spot
+targets => Handle spot @ 30,50 | Hinge spot @ 70,50
+media => map.png { alt="A diagram of a door" }
 
-Question => Put these in the right bucket.
-Answers => Apple | Carrot
-Buckets => Fruit | Vegetable
-Correct => Apple @ Fruit | Carrot @ Vegetable
-Type => Classification
+### Put these in the right bucket.
+type => classification
+answers => Apple | Carrot
+correct => Apple :: Fruit | Carrot :: Vegetable
+buckets => Fruit | Vegetable
 
-Question => Which one is not a planet?
-Answers => Mars | Venus | Pluto
-Type => OddOneOut
-Correct => Pluto
+### Which one is not a planet?
+type => odd-one-out
+answers => Mars | Venus | Pluto
+correct => Pluto
 
-Question => Rank these.
-Answers => One | Two | Three
-Type => Rank
+### Rank these.
+type => rank
+answers => One | Two | Three
 
-Question => Sort these.
-Answers => Ant | Dog | Whale
-Type => Sort
+### Sort these.
+type => sort
+answers => Ant | Dog | Whale
 
-Question => Name the band and the singer.
-Parts => open: Band: 2 | open: Singer: 1
-Answers => The Beatles || Paul McCartney
-Type => Parts
+### Name the band and the singer.
+type => parts
+answers => The Beatles
+answers => Paul McCartney
+parts => open :: Band :: 2 | open :: Singer :: 1
 
-Question => How far away is the moon?
-Answers => 384400
-Type => Estimate
-Tolerance => 500
-Unit => km
+### How far away is the moon?
+type => estimate
+answers => 384400
+range => 500
+unit => km
 
-Question => How many years did the wall stand?
-Answers => 28
-Type => Range
-Range => 1
-Unit => years
+### How many years did the wall stand?
+type => range
+answers => 28
+range => 1
+unit => years
 `;
 
-const LIFELINES = `Title => Lifeline test
-Seed => lifeline-test
-Policy => permissive
+const LIFELINES = `# Lifeline test
+seed => lifeline-test
+policy => permissive
 
-Question => Pick one.
-Answers => A | B | C
-Correct => A
-Type => Choice
+### Pick one.
+type => choice
+answers => A | B | C
+correct => A
 
-Question => Mark each row.
-Answers => True | False
-Rows => One | Two
-Correct => True | False
-Type => Matrix
+### Mark each row.
+type => matrix
+answers => True | False
+correct => True | False
+rows => One | Two
 
-Question => Pick one before time runs out.
-Answers => A | B
-Correct => A
-Type => Choice
-Timer => 30
+### Pick one before time runs out.
+type => choice
+answers => A | B
+correct => A
+timer => 30s
 `;
 
 async function waitFor(ready: () => boolean): Promise<void> {

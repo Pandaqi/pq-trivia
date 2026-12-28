@@ -2,11 +2,11 @@ import { describe, expect, test } from "bun:test";
 import { Quiz } from "../../src/core/session/quiz";
 import { SessionStatus } from "../../src/core/session/session";
 
-const TEXT = `Title => One liner
-Seed => one
+const TEXT = `# One liner
+seed => one
 
-Question => Ready?
-Answers => Yes
+### Ready?
+answers => Yes
 `;
 
 describe("new Quiz", () => {

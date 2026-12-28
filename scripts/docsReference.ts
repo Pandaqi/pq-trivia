@@ -44,29 +44,21 @@ lines.push("");
 lines.push("## Global settings in the header");
 lines.push("");
 lines.push(
-  "Put these under the top header, next to `Title` and `Seed`. The same keys work in `createQuiz({ config })` and `new Quiz({ ... })`. Code wins over the file.",
+  "Put these under the top header, under the `#` title. The same keys work in `createQuiz({ config })` and `new Quiz({ ... })`. Code wins over the file.",
 );
 lines.push("");
 lines.push("| Header attribute | Config key | Value |");
 lines.push("| --- | --- | --- |");
 for (const row of CONFIG_HEADER_ROWS) {
-  const old =
-    (row.aliases ?? []).length === 0
-      ? ""
-      : ` (old: ${(row.aliases ?? []).map((name) => `\`${name}\``).join(", ")})`;
-  lines.push(`| \`${row.attribute}\`${old} | \`${row.key}\` | ${row.kind} |`);
+  lines.push(`| \`${row.attribute}\` | \`${row.key}\` | ${row.kind} |`);
 }
 lines.push("");
 lines.push(
-  "Old header names in the table still parse. New files should write the current name.",
+  "`pairs` reads `Key = value` entries: `include => Author = Pandaqi | Type = Choice`.",
 );
 lines.push("");
 lines.push(
-  "`pairs` reads `Key = value` entries: `Include => Author = Pandaqi | Type = Choice`.",
-);
-lines.push("");
-lines.push(
-  "`Seed`, `Title` (or `Quiz`), `Language`, `Languages` and `Theme` keep their own header rows.",
+  "`seed`, `language`, `languages` and `theme` sit there too. The title is the `#` line.",
 );
 lines.push("");
 lines.push("## Code-only settings");

@@ -5,6 +5,7 @@
  * become general feedback.
  */
 
+import { pairOf } from "../values/pair";
 import { inlineToPlainText, parseInline } from "../format/inline";
 import { QuestionType, type QuestionModel } from "../model/question";
 import type { QuizMeta } from "../model/quiz";
@@ -32,13 +33,6 @@ function feedback(question: QuestionModel): string {
   return question.explanation === null
     ? ""
     : `\n#### ${escapeGift(plain(question.explanation))}`;
-}
-
-function pairOf(text: string): [string, string] | null {
-  const index = text.indexOf("~");
-  return index < 0
-    ? null
-    : [text.slice(0, index).trim(), text.slice(index + 1).trim()];
 }
 
 function choices(question: QuestionModel): string {

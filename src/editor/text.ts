@@ -5,8 +5,8 @@
  * block's own text, then writes bytes back into the same buffer. There is no
  * second model to keep in sync, which is why the wizard is cheap.
  *
- * Blocks are found by line span. A block runs from its first attribute to the
- * line before the next block starts, so a `#### Answers` block keeps its values.
+ * Blocks are found by line span. A block runs from its heading to the line
+ * before the next heading, so a `#### answers` block keeps its values.
  */
 
 import type {
@@ -46,18 +46,12 @@ export function splitLines(text: string): string[] {
   return text.split(/\r?\n/);
 }
 
-function firstLine(question: AstQuestion): number {
-  let line = Number.POSITIVE_INFINITY;
-  for (const attribute of question.attributes) {
-    line = Math.min(line, attribute.location.line);
-  }
-  return Number.isFinite(line) ? line : 1;
-}
-
 export function readText(text: string): EditorDoc {
   const parsed = parse(text);
   const count = splitLines(text).length;
-  const starts = parsed.document.questions.map(firstLine);
+  const starts = parsed.document.questions.map(
+    (question) => question.location.line,
+  );
   const blocks = starts.map((start, index) => ({
     start,
     end: (starts[index + 1] ?? count + 1) - 1,

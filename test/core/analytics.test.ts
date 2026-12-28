@@ -10,16 +10,15 @@ import {
   questionStats,
 } from "../../src/core/export/analytics";
 
-const SOURCE = `Quiz => Class
-Syntax => 3
+const SOURCE = `# Class
 
-Question => One
-Answers => a
-Correct => a
+### One
+answers => a
+correct => a
 
-Question => Two
-Answers => b
-Correct => b
+### Two
+answers => b
+correct => b
 `;
 
 function attempt(

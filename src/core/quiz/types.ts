@@ -166,9 +166,6 @@ export interface QuizConfig {
   readonly hideSecretThemeMessage?: boolean;
 
   readonly randomizeMedia?: boolean;
-  readonly forbidInlineLists?: boolean;
-  /** V2's `symbols`: swap the syntax characters. */
-  readonly symbols?: Readonly<Record<string, string>>;
   readonly hideErrors?: boolean;
   readonly hideDefaultStyles?: boolean;
   readonly hideDefaultSettings?: boolean;

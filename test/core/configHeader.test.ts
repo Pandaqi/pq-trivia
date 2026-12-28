@@ -3,21 +3,21 @@ import { buildQuiz } from "../../src/core/model/quiz";
 import { createQuiz } from "../../src/core/quiz/create";
 import { ThemeMode } from "../../src/core/quiz/types";
 
-const QUIZ = `Title => Header quiz
-ShuffleQuestions => true
-MediaFormats => jpg | png
-Include => Author = Pandaqi | Type = Choice
-FilterSections => Round two | Round five
-DefaultTimer => 30
-LanguageDefault => nl
-ThemeMode => dark
-LayoutMode => inline
+const QUIZ = `# Header quiz
+shuffle-questions => true
+only => Author = Pandaqi | Type = Choice
+only-rounds => Round two | Round five
+default-language => nl
+color-mode => dark
+default-layout => inline
+default-timer => 30s
+media-formats => jpg | png
 
 ## Round one
 
-Question => First?
-Answers => Yes | No
-Correct => Yes
+### First?
+answers => Yes | No
+correct => Yes
 `;
 
 describe("header settings", () => {
@@ -38,19 +38,21 @@ describe("header settings", () => {
 
   test("a setting after a round belongs to the block, not the header", () => {
     const quiz = buildQuiz(
-      QUIZ.replace("## Round one", "## Round one\n\nShuffleRounds => true"),
+      QUIZ.replace("## Round one", `## Round one
+ShuffleRounds => true
+`),
     );
 
     expect(quiz.meta.config["shuffleRounds"]).toBeUndefined();
   });
 
   test("header settings still work without a round", () => {
-    const quiz = buildQuiz(`Title => Solo
-ThemeMode => light
+    const quiz = buildQuiz(`# Solo
+color-mode => light
 
 ### Question one
-Answers => A | B
-Correct => A
+answers => A | B
+correct => A
 `);
 
     expect(quiz.meta.config["themeMode"]).toBe("light");
@@ -59,7 +61,14 @@ Correct => A
 
   test("the theme audit can be turned off in the header", () => {
     const quiz = buildQuiz(
-      "Title => Quiet\nThemeAudit => false\n\n## Round one\nQuestion => Q\nAnswers => A\n",
+      `# Quiet
+check-contrast => false
+
+## Round one
+
+### Q
+answers => A
+`,
     );
     expect(quiz.meta.config["themeAudit"]).toBe(false);
   });

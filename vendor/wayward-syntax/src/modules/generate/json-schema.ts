@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { Key, Keys, Part, Schema } from "../../core/types.ts";
 
 type Json = Record<string, any>;

@@ -14,10 +14,9 @@ export const STARTER_TEXT = `# Untitled quiz
 ## Round one
 
 ### What do you call a group of flamingos?
-
-Type => Choice
-Answers => A flamboyance | A flock | A wiggle
-Correct => A flamboyance
+type => choice
+answers => A flamboyance | A flock | A wiggle
+correct => A flamboyance
 `;
 
 const MAX_HISTORY = 100;

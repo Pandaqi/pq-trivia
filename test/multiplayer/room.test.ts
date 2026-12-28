@@ -20,45 +20,43 @@ import {
   type LiveQuestion,
 } from "../../src/multiplayer/types";
 
-const TEXT = `
-Title => Live test
-Seed => live
+const TEXT = `# Live test
+seed => live
 
-Question => Pick B
-Answers => A | B | C
-Type => Choice
-Correct => B
-Explanation => B is the one.
+### Pick B
+type => choice
+answers => A | B | C
+correct => B
+explain => B is the one.
 
-Question => Say hello
-Answers => hello
+### Say hello
+answers => hello
 `;
 
 const tick = (): Promise<void> =>
   new Promise((resolve) => setTimeout(resolve, 0));
 
-const ROUNDS = `
-Title => Modes
-Seed => modes
+const ROUNDS = `# Modes
+seed => modes
 
 ## First
 
-Question => One
-Answers => A | B
-Type => Choice
-Correct => B
+### One
+type => choice
+answers => A | B
+correct => B
 
-Question => Two
-Answers => A | B
-Type => Choice
-Correct => B
+### Two
+type => choice
+answers => A | B
+correct => B
 
 ## Second
 
-Question => Three
-Answers => A | B
-Type => Choice
-Correct => B
+### Three
+type => choice
+answers => A | B
+correct => B
 `;
 
 async function quizFrom(text: string): Promise<ReturnType<typeof createQuiz>> {
@@ -402,7 +400,17 @@ describe("a live round", () => {
     });
     await quiz.load({
       type: "text",
-      text: "Title => Secret\nSeed => secret\n\n## Instruments\nSecret => Instruments\nQuestion => One\nAnswers => A | B\nType => Choice\nCorrect => B",
+      text: `# Secret
+seed => secret
+
+## Instruments
+secret => Instruments
+
+### One
+type => choice
+answers => A | B
+correct => B
+`,
     });
     const host = await createHost({
       quiz,
@@ -595,20 +603,19 @@ describe("reveal modes", () => {
   });
 });
 
-const BUZZ = `
-Title => Buzz
-Seed => buzz
+const BUZZ = `# Buzz
+seed => buzz
 
-Question => Fast one
-Answers => A | B
-Type => Choice
-Correct => B
-Buzzer => true
+### Fast one
+type => choice
+answers => A | B
+correct => B
+buzzer => true
 
-Question => Calm one
-Answers => A | B
-Type => Choice
-Correct => B
+### Calm one
+type => choice
+answers => A | B
+correct => B
 `;
 
 describe("the buzzer", () => {
@@ -658,22 +665,21 @@ describe("the buzzer", () => {
   });
 });
 
-const WAGER_ROOM = `
-Title => Bets
-Seed => bets
+const WAGER_ROOM = `# Bets
+seed => bets
 
-Question => Warm up
-Answers => A | B
-Type => Choice
-Correct => B
-Score => 2
+### Warm up
+type => choice
+answers => A | B
+correct => B
+points => 2
 
-Question => All in
-Answers => A | B
-Type => Choice
-Correct => B
-Score => 2
-Wager => true
+### All in
+type => choice
+answers => A | B
+correct => B
+wager => true
+points => 2
 `;
 
 describe("a live wager", () => {

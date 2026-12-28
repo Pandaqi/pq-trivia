@@ -1,0 +1,123 @@
+# Every Type Once
+id => every-type
+maker => Pandaqi
+language => en
+points => 1
+topics => dinosaurs | planets
+
+A few words about the whole quiz.
+
+## Basics
+points => 2
+
+### What does the word "dinosaur" mean?
+answers => Terrible lizard
+also-accept => Fearful lizard | Terrible reptile
+hint => The second half means "lizard".
+explain => From the Greek deinos and sauros.
+
+### Which of these was NOT a dinosaur?
+answers => T. rex | Triceratops | Pterodactyl | Stegosaurus
+correct => Pterodactyl
+feedback => A famous one. | With a frill. | A pterosaur. | With plates.
+
+### Which of these are planets?
+answers => Mars | Pluto | Venus | The Moon
+correct => Mars | Venus
+scoring => partial
+
+### Name the three periods of the Mesozoic Era.
+type => list
+answers => Triassic | Jurassic | Cretaceous
+scoring => partial
+points => 3
+
+### Sort these from smallest to biggest.
+type => sort
+answers => Velociraptor | Triceratops | Brachiosaurus | Argentinosaurus
+scoring => partial
+points => 4
+
+### Rank these from longest to shortest.
+type => rank
+answers => Argentinosaurus | Brachiosaurus | Triceratops | Velociraptor
+scoring => partial
+points => 3
+
+### Match each dinosaur to its nickname.
+answers => T. rex :: Tyrant king | Triceratops :: Three-horned face | Stegosaurus :: Roof lizard
+scoring => partial
+points => 3
+
+### A dinosaur that eats only plants is called a [blank].
+answers => herbivore
+also-accept => plant-eater
+
+### True or false about dinosaurs?
+type => matrix
+rows => Some dinosaurs had feathers | Every dinosaur was huge | Birds are living dinosaurs
+answers => True | False
+correct => True | False | True
+scoring => partial
+points => 3
+
+### Put each dinosaur in the right lunch box.
+type => classification
+buckets => Meat | Plants
+answers => T. rex | Triceratops | Velociraptor
+correct => T. rex :: Meat | Velociraptor :: Meat | Triceratops :: Plants
+scoring => partial
+points => 3
+
+## Harder
+
+### How many horns did Triceratops have, and how many claws on each T. rex hand?
+type => parts
+parts => number :: Horns :: 2
+parts => number :: Claws :: 2
+answers => 3
+answers => 2
+scoring => partial
+
+### About how many million years ago did the non-bird dinosaurs disappear?
+answers => 66
+range => 5
+unit => million years
+
+### How long could a T. rex grow, from nose to tail?
+type => estimate
+answers => 12
+range => 2
+unit => metres
+slider => 4..20
+
+### Put each label on the right spot in the dig site.
+type => diagram
+media => media/dig-site.svg
+answers => Skull | Leg bone | Egg
+targets => A @ 20,30 | B @ 50,72 | C @ 79,32
+correct => Skull :: A | Leg bone :: B | Egg :: C
+scoring => partial
+points => 3
+
+### Click the amber with the insect inside.
+type => hotspot
+media => media/amber.svg
+answers => 69,48
+hit-radius => 7
+
+### Which one did not eat meat?
+type => odd-one-out
+answers => T. rex | Velociraptor | Triceratops | Spinosaurus
+correct => Triceratops
+also-accept => it ate plants | plants
+
+### Which one is not a planet?
+answers => Mars | Venus | Pluto
+correct => Mars | Venus
+type => choice
+negate => yes
+
+### Who won the first round?
+answer => Ardex
+wrong => Feria | Alix

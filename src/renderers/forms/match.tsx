@@ -1,5 +1,6 @@
 /** Match: two columns. Click left then right, or drag left onto right. */
 
+import { pairOf } from "../../core/values/pair";
 import type { JSX } from "preact";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import { parseInline } from "../../core/format/inline";
@@ -11,12 +12,8 @@ import { allowDrop, connectPair, dragPayload } from "./drag";
 import { FieldError, messageFor } from "./fields";
 import type { InputProps } from "./fields";
 
-function splitPair(text: string): [string, string] {
-  const index = text.indexOf("~");
-  if (index < 0) {
-    return [text.trim(), ""];
-  }
-  return [text.slice(0, index).trim(), text.slice(index + 1).trim()];
+function splitPair(text: string): readonly [string, string] {
+  return pairOf(text) ?? [text.trim(), ""];
 }
 
 /** One line, and the two dots that anchor it. */

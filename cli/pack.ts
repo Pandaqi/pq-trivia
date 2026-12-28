@@ -43,7 +43,7 @@ export async function packCommand(
     typeof outFlag === "string" ? outFlag : `dist/pack/${slug}`,
   );
   // Includes are already written out, so the pack is one self-contained file.
-  const text = formatText(expanded, {}).replaceAll("</script", "<\\/script");
+  const text = formatText(expanded).replaceAll("</script", "<\\/script");
   const seed = typeof flags["seed"] === "string" ? flags["seed"] : "";
   // Media travels with the pack. A path to the author's laptop is not offline.
   const configured = quiz.meta.config?.["subFolderMedia"];

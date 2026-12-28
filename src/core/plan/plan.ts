@@ -13,7 +13,7 @@ import {
   type QuestionModel,
 } from "../model/question";
 import { createQuestion } from "../model/questionBuilder";
-import { DEFAULT_SYMBOLS } from "../syntax/symbols";
+import { SYMBOLS } from "../syntax/symbols";
 import type { AstAttribute, AstQuestion } from "../syntax/ast";
 import { applyPlacement } from "./order";
 import { drawPool } from "./pool";
@@ -173,7 +173,7 @@ function sectionQuestion(
       defaultLanguage: null,
       defaultPoints: 0,
       round: round.id,
-      symbols: DEFAULT_SYMBOLS,
+      symbols: SYMBOLS,
     },
     [],
   );
@@ -208,7 +208,7 @@ function secretQuestion(
       defaultLanguage: null,
       defaultPoints: 1,
       round: round.id,
-      symbols: DEFAULT_SYMBOLS,
+      symbols: SYMBOLS,
     },
     [],
   );

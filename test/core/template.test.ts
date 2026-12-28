@@ -10,7 +10,7 @@ const read = (path: string): Promise<string> =>
 
 describe("the shipped template", () => {
   test("parses as a choice question", async () => {
-    const file = "examples/quick-start-template/template/quiz.trivia";
+    const file = "examples/quick-start-template/template/quiz.quiz";
     const quiz = buildQuiz(await read(file), { file });
     expect(
       quiz.diagnostics.filter((d) => d.severity === DiagnosticSeverity.Error),
@@ -28,8 +28,8 @@ describe("the shipped template", () => {
 
 describe("a V2-style file", () => {
   test("keeps V2 inference and shorthand", async () => {
-    const quiz = buildQuiz(await read("test/fixtures/v2-real.trivia"), {
-      file: "v2-real.trivia",
+    const quiz = buildQuiz(await read("test/fixtures/v2-real.quiz"), {
+      file: "v2-real.quiz",
     });
     expect(quiz.questions).toHaveLength(5);
     expect(quiz.questions[0]?.type).toBe(QuestionType.Choice);

@@ -24,19 +24,19 @@ import {
 } from "../../src/core/session/responses";
 import { QuestionType } from "../../src/core/model/question";
 
-const model = buildQuiz(`
-## Round
-Question => Pick one
-Answers => A | B | C
-Type => Choice
+const model = buildQuiz(`## Round
 
-Question => Write a number
-Answers => 7
-Type => Range
+### Pick one
+type => choice
+answers => A | B | C
 
-Question => Fill [blank] and [blank].
-Answers => one | two
-Type => Cloze
+### Write a number
+type => range
+answers => 7
+
+### Fill [blank] and [blank].
+type => cloze
+answers => one | two
 `);
 
 const plan = planQuiz(model, { addMissingSectionScreens: false });

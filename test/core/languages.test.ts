@@ -10,23 +10,27 @@ import { buildQuiz } from "../../src/core/model/quiz";
 import { ResponseKind } from "../../src/core/session/responses";
 
 const EN = `## Round
-Question => Which sea flooded in 1953?
-ID => flood
-Answers => North Sea
-Question => What is the capital of the Netherlands?
-ID => capital
-Answers => Amsterdam
+
+### Which sea flooded in 1953?
+answers => North Sea
+id => flood
+
+### What is the capital of the Netherlands?
+answers => Amsterdam
+id => capital
 `;
 
 const NL = `## Round
-Question => Welke zee overstroomde in 1953?
-ID => flood
-Language => NL
-Answers => Noordzee
-Question => Wat is de hoofdstad van Nederland?
-ID => capital
-Language => NL
-Answers => Amsterdam
+
+### Welke zee overstroomde in 1953?
+answers => Noordzee
+id => flood
+language => NL
+
+### Wat is de hoofdstad van Nederland?
+answers => Amsterdam
+id => capital
+language => NL
 `;
 
 describe("language files", () => {
@@ -105,7 +109,9 @@ describe("language files", () => {
     });
     await quiz.load({
       type: "text",
-      text: "Question => Een\nAnswers => 1",
+      text: `### Een
+answers => 1
+`,
       file: "quiz.nl.trivia",
     });
     expect(quiz.state.language).toBe("NL");
@@ -123,7 +129,9 @@ describe("language files", () => {
     });
     await quiz.load({
       type: "text",
-      text: "Question => Een\nAnswers => 1",
+      text: `### Een
+answers => 1
+`,
       file: "quiz.nl.trivia",
     });
     expect(quiz.t("next")).toBe("Verder");
@@ -143,11 +151,20 @@ describe("language files", () => {
       files: [
         {
           name: "quiz.en.trivia",
-          text: "## R\nQuestion => One\nAnswers => 1\nScore => 3\n",
+          text: `## R
+
+### One
+answers => 1
+points => 3
+`,
         },
         {
           name: "quiz.nl.trivia",
-          text: "## R\nQuestion => Een\nAnswers => 1\n",
+          text: `## R
+
+### Een
+answers => 1
+`,
         },
       ],
     });
@@ -158,10 +175,17 @@ describe("language files", () => {
   });
 
   test("models merge across files of one language", async () => {
-    const root = buildQuiz(`## R\nQuestion => One\nScore => 3\n`, {
+    const root = buildQuiz(`## R
+
+### One
+points => 3
+`, {
       defaultLanguage: "EN",
     });
-    const child = buildQuiz(`## R\nQuestion => Een\n`, {
+    const child = buildQuiz(`## R
+
+### Een
+`, {
       defaultLanguage: "NL",
     });
     const merged = mergeModels([root, child]);

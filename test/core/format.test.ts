@@ -38,7 +38,7 @@ function comparable(quiz: QuizModel): string {
 }
 
 describe("formatter round-trip", () => {
-  for (const name of ["simple.trivia", "all-types.trivia"]) {
+  for (const name of ["simple.quiz", "all-types.quiz"]) {
     test(`${name} keeps its model`, async () => {
       const text = await fixture(name);
       const before = buildQuiz(text, { file: name });

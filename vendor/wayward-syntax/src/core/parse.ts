@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { child, findKey, rootPart } from "./keys.ts";
 import { check } from "./check.ts";
 import { node, problem, SETTING } from "./text.ts";
@@ -88,17 +89,17 @@ function heading(state: State, level: number, text: string, raw: string) {
   const root = state.stack.length === 1;
   const schema = state.schema;
   const def = root ? level === 2 || schema?.parts["*"] : top.part.holds === "items" || top.part.inside;
-  if (schema && !def && !(root && level === 2)) {
-    if (!root && top.part.holds !== "prose")
-      state.problems.push(problem(line, `A part with ${top.part.holds} has no items`, "Remove the # signs or use ##"));
-    return content(state, raw);
-  }
   const long = !root && !top.part.inside && level === 4 && top.node.level === 3 && findKey(top.part.keys, text);
   if (long && long[1].help !== "") {
     const setting = { key: long[0], value: "", line };
     top.node.settings.push(setting);
     state.long = { setting, lines: [] };
     return;
+  }
+  if (schema && !def && !(root && level === 2)) {
+    if (!root && top.part.holds !== "prose")
+      state.problems.push(problem(line, `A part with ${top.part.holds} has no items`, "Remove the # signs or use ##"));
+    return content(state, raw);
   }
   if (root && level === 2 && schema && !Object.keys(schema.parts).length) return content(state, raw);
   const found = child(schema, top.part, root, level, text);

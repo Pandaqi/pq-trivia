@@ -5,11 +5,15 @@ import {
   HeadingStyle,
   looksLikeQuiz,
   migrateHeadings,
-} from "../../src/core/syntax/headings";
+} from "../../tools/convert/headings";
+import { convert } from "../../tools/convert/convert";
+
+/** Old files are only read by the converter now. */
+const read = (text: string) => buildQuiz(convert(text));
 
 describe("heading shorthand", () => {
   test("# is the quiz, ## the section, ### the question, #### the block", () => {
-    const quiz = buildQuiz(`# The Big Quiz
+    const quiz = read(`# The Big Quiz
 
 ## Round one
 
@@ -33,7 +37,7 @@ Correct => Queen
   });
 
   test("every level is optional", () => {
-    const quiz = buildQuiz(`Question => Solo
+    const quiz = read(`Question => Solo
 Answers => A | B
 Correct => A
 `);
@@ -44,7 +48,7 @@ Correct => A
   });
 
   test("### never starts a section and ## never a question", () => {
-    const quiz = buildQuiz(`## One
+    const quiz = read(`## One
 
 ### First
 Answers => A | B
@@ -60,7 +64,7 @@ Correct => C
   });
 
   test("the title heading can sit above the header settings", () => {
-    const quiz = buildQuiz(`# Titled
+    const quiz = read(`# Titled
 ShuffleQuestions => true
 
 ## Round
@@ -101,7 +105,7 @@ Answers => 1989
     expect(migrated).toContain("#### Answers");
     expect(migrated).toContain("## Round two");
 
-    const quiz = buildQuiz(migrated);
+    const quiz = read(migrated);
     expect(quiz.meta.title).toBe("Old one");
     expect(quiz.rounds.map((round) => round.name)).toEqual([
       "General",

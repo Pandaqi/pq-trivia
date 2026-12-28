@@ -19,7 +19,7 @@ import {
   syntaxWarning,
   type Diagnostic,
 } from "../syntax/diagnostics";
-import { DEFAULT_SYMBOLS } from "../syntax/symbols";
+import { SYMBOLS } from "../syntax/symbols";
 import { parseQuestionValue, ValueMask } from "../values/qval";
 import type { MediaDescriptor } from "../values/media";
 import type { AstQuestion } from "../syntax/ast";
@@ -146,7 +146,7 @@ const EMPTY_CONTEXT: BuildContext = {
   defaultLanguage: null,
   defaultPoints: 1,
   round: null,
-  symbols: DEFAULT_SYMBOLS,
+  symbols: SYMBOLS,
 };
 
 /** A question with every default filled in, for importers to override. */
@@ -158,7 +158,7 @@ function blankQuestion(): QuestionModel {
 function toValues(
   texts: readonly string[],
 ): ReturnType<typeof parseQuestionValue>[] {
-  return texts.map((text) => parseQuestionValue(text, DEFAULT_SYMBOLS));
+  return texts.map((text) => parseQuestionValue(text, SYMBOLS));
 }
 
 function questionFromEmbedded(

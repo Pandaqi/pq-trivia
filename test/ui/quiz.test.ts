@@ -11,18 +11,16 @@ import {
 import { Quiz } from "../../src/renderers/preact/quiz";
 import { installDom, settleDom, type TestDom } from "./dom";
 
-const TEXT = `Title => One liner
-Seed => one
+const TEXT = `# One liner
+seed => one
 
-# Round one
+### Pick one.
+answers => One | Two
+correct => One
 
-Question => Pick one.
-Answers => One | Two
-Correct => One
-
-Question => In which year?
-Answers => 1989
-Type => Range
+### In which year?
+type => range
+answers => 1989
 `;
 
 let dom: TestDom;

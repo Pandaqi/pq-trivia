@@ -1,8 +1,8 @@
 /**
- * Canonical formatter.
+ * Canonical writer: an AST back to the family form.
  *
  * `parse(format(x))` gives the same model as `parse(x)`. That promise is what
- * lets the wizard, the CLI and the tests share one path.
+ * lets the wizard, the CLI and the converter share one path.
  */
 
 import type { AstAttribute, AstDocument, AstQuestion } from "./ast";
@@ -12,197 +12,196 @@ import {
   HEADER_KEYS,
   isListAttribute,
 } from "./attributeRegistry";
-import { resolveSymbols, type Symbols } from "./symbols";
 import { parse } from "./parser";
 
 export interface FormatOptions {
-  readonly symbols?: Partial<Symbols>;
-  /** Write the header block. Default true. */
+  /** Write the head. Default true. */
   readonly header?: boolean;
 }
 
-interface GroupedAttribute {
-  key: string;
-  rawKey: string;
-  values: string[];
+interface Group {
+  readonly key: string;
+  readonly rawKey: string;
+  readonly values: string[];
 }
 
-function groupAttributes(
-  attributes: readonly AstAttribute[],
-): GroupedAttribute[] {
-  const order: string[] = [];
-  const groups = new Map<string, GroupedAttribute>();
+/** Model words that the family writes differently. */
+const WORDS: Readonly<Record<string, string>> = {
+  ID: "id",
+  Author: "maker",
+  Description: "summary",
+  Explanation: "explain",
+  Notes: "note",
+  Hints: "hint",
+  Sources: "source",
+};
+
+const ITEM_WORDS: Readonly<Record<string, string>> = {
+  ...WORDS,
+  Author: "author",
+  Description: "description",
+};
+
+const kebab = (name: string): string =>
+  name.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
+
+function groupsOf(attributes: readonly AstAttribute[]): Group[] {
+  const groups = new Map<string, Group>();
   for (const attribute of attributes) {
-    const existing = groups.get(attribute.key);
-    if (existing) {
-      existing.values.push(...attribute.values);
+    if (attribute.inherited) {
       continue;
     }
-    order.push(attribute.key);
-    groups.set(attribute.key, {
+    const group = groups.get(attribute.key) ?? {
       key: attribute.key,
       rawKey: attribute.rawKey,
-      values: [...attribute.values],
-    });
+      values: [],
+    };
+    group.values.push(...attribute.values);
+    groups.set(attribute.key, group);
   }
-  const grouped = order
-    .map((key) => groups.get(key))
-    .filter((group): group is GroupedAttribute => group !== undefined);
-  return grouped.sort((a, b) => attributeOrder(a.key) - attributeOrder(b.key));
+  return [...groups.values()].sort(
+    (a, b) => attributeOrder(a.key) - attributeOrder(b.key),
+  );
 }
 
-/** Escape the pairing symbol inside a value, leaving existing escapes alone. */
-function escapeSeparator(value: string, separator: string): string {
-  let out = "";
-  let index = 0;
-  while (index < value.length) {
-    const char = value.charAt(index);
-    if (char === "\\") {
-      out += value.slice(index, index + 2);
-      index += 2;
-      continue;
-    }
-    if (value.startsWith(separator, index)) {
-      out += `\\${separator}`;
-      index += separator.length;
-      continue;
-    }
-    out += char;
-    index += 1;
+/** A `|` inside a value stays part of it. Existing escapes stay as they are. */
+const escapeList = (value: string): string =>
+  value.replace(/\\.|\|/g, (found) => (found === "|" ? "\\|" : found));
+
+function setting(key: string, value: string): string {
+  if (!value.includes("\n")) {
+    return `${key} => ${value}`;
   }
-  return out;
+  const indented = value.split("\n").map((line) => (line ? `  ${line}` : ""));
+  return `${key} =>\n${indented.join("\n")}`;
 }
 
-function emitGroup(group: GroupedAttribute, symbols: Symbols): string[] {
-  const spec = findAttribute(group.key);
-  const listLike = spec !== undefined && isListAttribute(spec.key);
+const joined = (values: readonly string[]): string =>
+  values.map(escapeList).join(" | ");
+
+/** Empty values split answers into groups: one line per group. */
+function groupLines(values: readonly string[]): string[][] {
+  const lines: string[][] = [[]];
+  for (const value of values) {
+    if (value.length === 0) {
+      lines.push([]);
+    } else {
+      lines[lines.length - 1]!.push(value);
+    }
+  }
+  return lines.filter((line) => line.length > 0);
+}
+
+function linesOf(
+  group: Group,
+  words: Readonly<Record<string, string>>,
+  type: string,
+): string[] {
+  const known = findAttribute(group.key) !== undefined;
+  const key =
+    words[group.key] ?? (known || HEADER_KEYS.includes(group.key) ? kebab(group.key) : group.rawKey);
   const values = group.values.filter((value) => value.length > 0);
   if (values.length === 0) {
     return [];
   }
-
-  if (listLike) {
-    const joined = values
-      .map((value) => escapeSeparator(value, symbols.inlineList))
-      .join(` ${symbols.inlineList} `);
-    return [`${group.rawKey} ${symbols.pairing} ${joined}`];
+  if (group.key === "Answers") {
+    const grouped = group.values.includes("");
+    if (grouped) {
+      return groupLines(group.values).map((line) => setting(key, joined(line)));
+    }
+    if (type === "parts") {
+      return values.map((value) => setting(key, escapeList(value)));
+    }
   }
-
-  return values.map(
-    (value) =>
-      `${group.rawKey} ${symbols.pairing} ${escapeSeparator(value, symbols.pairing)}`,
-  );
+  if (group.key === "Variants") {
+    return [setting(key, joined(values))];
+  }
+  const isList =
+    isListAttribute(group.key) || (!known && values.length > 1);
+  return isList
+    ? [setting(key, joined(values))]
+    : values.map((value) => setting(key, value));
 }
 
-function isSection(question: AstQuestion): boolean {
-  const type = question.attributes.find(
-    (attribute) => attribute.key === "Type",
+const typeOf = (question: AstQuestion): string =>
+  question.attributes
+    .find((attribute) => attribute.key === "Type")
+    ?.values[0]?.trim()
+    .toLowerCase() ?? "";
+
+function blockOf(question: AstQuestion): string[] {
+  const type = typeOf(question);
+  const [text = "", ...more] = question.attributes
+    .filter((attribute) => attribute.key === "Question")
+    .flatMap((attribute) => attribute.values);
+  const [heading = "", ...body] = text.split("\n");
+  const mark = type === "section" ? "##" : "###";
+  const lines = [`${mark} ${heading || type}`];
+  if (more.length > 0) {
+    lines.push(setting("question", joined(more)));
+  }
+  const rest = groupsOf(
+    question.attributes.filter(
+      (attribute) =>
+        attribute.key !== "Question" &&
+        !(type === "section" && attribute.key === "Type"),
+    ),
   );
-  return (
-    type?.values.some((value) => value.trim().toLowerCase() === "section") ??
-    false
-  );
-}
-
-function emitQuestion(question: AstQuestion, symbols: Symbols): string[] {
-  const groups = groupAttributes(question.attributes);
-  const lines: string[] = [];
-
-  const questionGroup = groups.find((group) => group.key === "Question");
-  const rest = groups.filter((group) => group.key !== "Question");
-  const typeGroup = groups.find((group) => group.key === "Type");
-  const screenType = typeGroup?.values[0]?.trim().toLowerCase();
-
-  // Start and End blocks write Type first, so a re-parse keeps them one block.
-  if (
-    typeGroup !== undefined &&
-    (screenType === "start" || screenType === "end")
-  ) {
-    lines.push(...emitGroup(typeGroup, symbols));
-    if (questionGroup !== undefined) {
-      lines.push(...emitGroup(questionGroup, symbols));
-    }
-    for (const group of rest) {
-      if (group.key === "Type") {
-        continue;
-      }
-      lines.push(...emitGroup(group, symbols));
-    }
-    return lines;
-  }
-
-  if (
-    isSection(question) &&
-    questionGroup !== undefined &&
-    questionGroup.values.length === 1
-  ) {
-    const name = questionGroup.values[0] ?? "";
-    lines.push(`${symbols.section} ${escapeSeparator(name, symbols.section)}`);
-    for (const group of rest) {
-      if (group.key === "Type") {
-        continue;
-      }
-      lines.push(...emitGroup(group, symbols));
-    }
-    return lines;
-  }
-
-  if (questionGroup !== undefined) {
-    lines.push(...emitGroup(questionGroup, symbols));
-  }
   for (const group of rest) {
-    lines.push(...emitGroup(group, symbols));
+    lines.push(
+      ...(group.key === "Variants"
+        ? question.attributes
+            .filter((attribute) => attribute.key === "Variants")
+            .map((attribute) => setting("variants", joined(attribute.values)))
+        : linesOf(group, ITEM_WORDS, type)),
+    );
+  }
+  if (body.length > 0) {
+    lines.push("", ...body);
   }
   return lines;
 }
 
-function headerOrder(key: string): number {
-  const index = HEADER_KEYS.findIndex(
-    (candidate) => candidate.toLowerCase() === key.toLowerCase(),
-  );
+const headerOrder = (key: string): number => {
+  const index = HEADER_KEYS.indexOf(key);
   return index >= 0 ? index : HEADER_KEYS.length + attributeOrder(key);
+};
+
+function headOf(attributes: readonly AstAttribute[]): string[] {
+  const groups = groupsOf(attributes).sort(
+    (a, b) => headerOrder(a.key) - headerOrder(b.key),
+  );
+  const title = groups.find((group) => group.key === "Title")?.values[0]?.trim();
+  const lines = title ? [`# ${title}`] : [];
+  for (const group of groups) {
+    if (group.key === "Title") {
+      continue;
+    }
+    const isList = group.values.length > 1;
+    const key = WORDS[group.key] ?? kebab(group.key);
+    const values = group.values.filter((value) => value.length > 0);
+    if (values.length > 0) {
+      lines.push(setting(key, isList ? joined(values) : values[0]!));
+    }
+  }
+  return lines;
 }
 
 export function format(doc: AstDocument, options: FormatOptions = {}): string {
-  const symbols = resolveSymbols(options.symbols);
   const sections: string[] = [];
-
   if (options.header !== false) {
-    const headerGroups = groupAttributes(doc.header).sort(
-      (a, b) => headerOrder(a.key) - headerOrder(b.key),
-    );
-    const title = headerGroups.find((group) => group.key === "Title");
-    const headerLines: string[] = [];
-    const titleText = title?.values[0]?.trim() ?? "";
-    if (titleText.length > 0) {
-      headerLines.push(`${symbols.title} ${titleText}`);
-    }
-    for (const group of headerGroups) {
-      if (group.key === "Title") {
-        continue;
-      }
-      headerLines.push(...emitGroup(group, symbols));
-    }
-    if (headerLines.length > 0) {
-      sections.push(headerLines.join("\n"));
+    const head = headOf(doc.header);
+    if (head.length > 0) {
+      sections.push(head.join("\n"));
     }
   }
-
   for (const question of doc.questions) {
-    const lines = emitQuestion(question, symbols);
-    if (lines.length > 0) {
-      sections.push(lines.join("\n"));
-    }
+    sections.push(blockOf(question).join("\n"));
   }
-
   return `${sections.join("\n\n")}\n`;
 }
 
 /** Parse a string and write it back in canonical form. */
-export function formatText(text: string, options: FormatOptions = {}): string {
-  const result = parse(
-    text,
-    options.symbols ? { symbols: options.symbols } : {},
-  );
-  return format(result.document, options);
+export function formatText(text: string): string {
+  return format(parse(text).document);
 }

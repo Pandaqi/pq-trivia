@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { child, findKey, rootPart } from "./keys.ts";
 import { single, type Data } from "./to-data.ts";
 import { escape, node, SETTING } from "./text.ts";

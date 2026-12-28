@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { keys } from "../../questions/keys.ts";
 import { OPEN, part, schema } from "../common.ts";
 

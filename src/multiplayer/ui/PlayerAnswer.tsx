@@ -1,5 +1,6 @@
 /** One big tap target per answer. Typing only where typing is required. */
 
+import { pairOf } from "../../core/values/pair";
 import type { JSX } from "preact";
 import { useEffect, useState } from "preact/hooks";
 import { QuestionType } from "../../core/model/question";
@@ -274,13 +275,8 @@ function SortInput({ question, disabled, onSubmit }: InputProps): JSX.Element {
 function MatchInput({ question, disabled, onSubmit }: InputProps): JSX.Element {
   const t = useT();
   const parsed = question.answers.map((answer) => {
-    const at = answer.text.indexOf("~");
-    return at < 0
-      ? { left: answer.text.trim(), right: "" }
-      : {
-          left: answer.text.slice(0, at).trim(),
-          right: answer.text.slice(at + 1).trim(),
-        };
+    const [left, right] = pairOf(answer.text) ?? [answer.text.trim(), ""];
+    return { left, right };
   });
   const rights = parsed.map((pair) => pair.right);
   const [picked, setPicked] = useState<Readonly<Record<string, string>>>({});

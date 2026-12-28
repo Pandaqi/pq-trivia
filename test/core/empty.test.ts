@@ -4,7 +4,8 @@ import { planQuiz } from "../../src/core/plan/plan";
 
 describe("empty quiz", () => {
   test("warns once, with one wording", () => {
-    const quiz = buildQuiz("Title => Nothing here\n");
+    const quiz = buildQuiz(`# Nothing here
+`);
     const empty = quiz.diagnostics.filter(
       (diagnostic) => diagnostic.message === "Quiz is empty.",
     );
@@ -13,23 +14,24 @@ describe("empty quiz", () => {
   });
 
   test("plan buttons come from the Start block", () => {
-    const quiz = buildQuiz(`Title => Gated
-Type => Start
-Question => Ready?
-Buttons => play
+    const quiz = buildQuiz(`# Gated
 
-Question => One
-Answers => A | B
-Correct => A
+### Ready?
+type => start
+buttons => play
+
+### One
+answers => A | B
+correct => A
 `);
 
     expect(planQuiz(quiz).buttons).toEqual(["play"]);
   });
 
   test("a quiz without a Start block has no button gate", () => {
-    const quiz = buildQuiz(`Question => One
-Answers => A | B
-Correct => A
+    const quiz = buildQuiz(`### One
+answers => A | B
+correct => A
 `);
 
     expect(planQuiz(quiz).buttons).toEqual([]);

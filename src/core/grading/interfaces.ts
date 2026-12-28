@@ -6,6 +6,7 @@
  * browser, the CLI and the live room all call `gradeQuestion`.
  */
 
+import { SYMBOLS } from "../syntax/symbols";
 import { answerRefs } from "../model/answers";
 import { groupsForParts, partPoints, PartKind } from "../model/parts";
 import {
@@ -21,7 +22,7 @@ import { matchText, parseNumber } from "./normalize";
 import { closePoints, gradeKind, part, round2 } from "./parts";
 import { GradeKind, type GradeOptions, type GradeResult } from "./types";
 
-const PAIR_SEPARATOR = "@";
+const PAIR_SEPARATOR = SYMBOLS.match;
 
 function splitMapping(text: string): [string, string] | null {
   const index = text.lastIndexOf(PAIR_SEPARATOR);

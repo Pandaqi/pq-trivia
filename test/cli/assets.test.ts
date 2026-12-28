@@ -16,7 +16,7 @@ afterEach(async () => {
 });
 
 function quizPath(): string {
-  return join(folder, "quiz.trivia");
+  return join(folder, "quiz.quiz");
 }
 
 async function writeQuiz(options: {
@@ -24,21 +24,21 @@ async function writeQuiz(options: {
   readonly theme?: string;
 }): Promise<string> {
   const media =
-    options.media === undefined ? "" : `Media => ${options.media}\n`;
+    options.media === undefined ? "" : `media => ${options.media}\n`;
   const theme =
-    options.theme === undefined ? "" : `Theme => ${options.theme}\n`;
-  const text = `Title => Asset test
+    options.theme === undefined ? "" : `theme => ${options.theme}\n`;
+  const text = `# Asset test
 ${theme}
-Question => Which painting?
-${media}Type => Open
-Answers => The Starry Night
+### Which painting?
+${media}type => open
+answers => The Starry Night
 `;
   await writeFile(quizPath(), text);
   return text;
 }
 
 function quizOf(text: string): ReturnType<typeof buildQuiz> {
-  return buildQuiz(text, { file: "quiz.trivia" });
+  return buildQuiz(text, { file: "quiz.quiz" });
 }
 
 describe("asset checking", () => {

@@ -8,20 +8,19 @@ import { defaultResponse, setOpenText } from "../../src/core/session/responses";
 import { planQuiz } from "../../src/core/plan/plan";
 import { buildQuiz } from "../../src/core/model/quiz";
 
-const source = `Quiz => Play
-Syntax => 3
-Seed => music
+const source = `# Play
+seed => music
 
-Question => Who sang this?
-Answers => Adele
-Notes => Point at the poster on the left.
-Timer => 20
+### Who sang this?
+answers => Adele
+note => Point at the poster on the left.
+timer => 20s
 
-Question => Pick a year
-Answers => 1969 | 1970 | 1971
-Correct => 1969
-Type => Choice
-Notes => It was the moon landing.
+### Pick a year
+type => choice
+answers => 1969 | 1970 | 1971
+correct => 1969
+note => It was the moon landing.
 `;
 
 async function loaded(

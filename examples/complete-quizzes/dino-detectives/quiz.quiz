@@ -1,0 +1,281 @@
+# Dino Detectives
+language => en
+theme => jurassic
+summary => Five rounds of dinosaurs, fossils and very big teeth. Made for curious kids and the grown-ups beside them.
+seed => dino-detectives
+maker => Pandaqi
+celebration => true
+banner-image => media/banner.jpg
+streaks => true
+lifelines => 50/50 | extra-time
+
+### Dino Detectives
+type => start
+buttons => play | interactive | answers | settings
+comment => Five rounds. One point a question unless it says otherwise. Bring a pencil for the picture round, or use the buttons.
+
+## Meet the dinosaurs
+
+### What does the word "dinosaur" mean?
+type => open
+answers => Terrible lizard
+category => Words
+grading => normalized
+also-accept => Fearful lizard | Terrible reptile | Terrible lizards
+explain => From the Greek deinos (terrible) and sauros (lizard). Richard Owen made up the name in 1842.
+hint => The first half means "fearful" or "terrible". The second half means "lizard".
+
+### Which of these was NOT a dinosaur?
+type => choice
+answers => T. rex | Triceratops | Pterodactyl | Stegosaurus
+correct => Pterodactyl
+feedback => A dinosaur, and a famous one. | A dinosaur with a frill. | A pterosaur. It flew, but it was not a dinosaur. | A dinosaur with plates on its back.
+category => Families
+explain => Pterodactyls were pterosaurs: flying cousins of the dinosaurs, not dinosaurs themselves.
+
+### Name the three periods of the Mesozoic Era. Any order.
+type => list
+answers => Triassic | Jurassic | Cretaceous
+suggest => Triassic | Jurassic | Cretaceous
+category => Timeline
+points => 3
+scoring => partial
+grading => normalized
+explain => Triassic, Jurassic, Cretaceous. The dinosaurs lived through all three, for about 165 million years.
+
+### True or false about dinosaurs?
+type => matrix
+answers => True | False
+correct => True | False | True | False
+rows => Some dinosaurs had feathers | Every dinosaur was huge | Birds are living dinosaurs | Every dinosaur ate meat
+category => Facts
+points => 4
+scoring => partial
+explain => Feathers, yes. Huge, no: many were the size of a chicken. Birds are the dinosaurs that survived. And plenty of dinosaurs ate plants.
+
+### A dinosaur that eats only plants is called a [blank].
+type => cloze
+answers => herbivore
+category => Words
+grading => normalized
+also-accept => plant-eater | plant eater | a herbivore
+explain => Herbivore. A meat-eater is a carnivore. An omnivore eats both.
+hint => It starts with "herb".
+
+## Bones and fossils
+
+### Put each label on the right spot in the dig site.
+type => diagram
+answers => Skull | Leg bone | Egg
+correct => Skull :: A | Leg bone :: B | Egg :: C
+targets => A @ 20,30 | B @ 50,72 | C @ 79,32
+media => media/dig-site.svg { alt="A cartoon fossil dig with a dinosaur skull, a long leg bone and an egg", credit="Made for this quiz" }
+category => Digging
+points => 3
+scoring => partial
+explain => Three finds, one hole in the ground. A real dig is slower and involves more tea.
+hint => The skull is the round thing with teeth. The egg is the oval on the right.
+description => A fossil dig with a dinosaur skull, a leg bone and an egg.
+
+### Click the amber with the insect inside.
+type => hotspot
+answers => 69,48
+hit-radius => 7
+media => media/amber.svg { alt="Three pieces of amber on a wooden table, one with a small insect trapped inside", credit="Made for this quiz" }
+category => Digging
+points => 2
+explain => Amber is tree resin that went hard over millions of years. Small creatures sometimes got stuck in it, which is very bad luck for the insect and very good luck for us.
+hint => Look for the piece with legs and antennae.
+
+### About how many million years ago did the non-bird dinosaurs disappear?
+type => range
+answers => 66
+range => 5
+unit => million years
+category => Timeline
+explain => About 66 million years ago. The last of the non-bird dinosaurs were gone, and the age of mammals began.
+hint => It is between 60 and 70.
+
+### What is this spiral fossil called?
+type => open
+answers => Ammonite
+media => media/ammonite.jpg { alt="A spiral ammonite fossil in a square block of grey stone", credit="Made for this quiz" }
+category => Fossils
+grading => normalized
+also-accept => Ammonites | Ammonoid | Ammonoids
+explain => An ammonite. These sea creatures lived in coiled shells and died out with the dinosaurs.
+hint => It starts with "amm".
+
+### A scientist who studies fossils is called a [blank].
+type => cloze
+answers => palaeontologist
+suggest => palaeontologist | paleontologist
+category => Words
+grading => normalized
+also-accept => paleontologist | palaeontologists | paleontologists
+explain => Palaeontologist. In the US it is spelled paleontologist. Either way, they spend a lot of time with a small brush.
+hint => The American spelling drops the "a".
+
+### How long could a T. rex grow, from nose to tail?
+type => estimate
+answers => 12
+range => 2
+unit => metres
+slider => 4..20
+category => Giants
+points => 2
+explain => Around 12 metres. Its teeth were up to 20 centimetres long, and its arms were famously small.
+hint => About the length of a bus.
+
+## Dinner time
+
+### Put each dinosaur in the right lunch box.
+type => classification
+answers => T. rex | Triceratops | Stegosaurus | Velociraptor | Brachiosaurus
+correct => T. rex :: Meat | Velociraptor :: Meat | Triceratops :: Plants | Stegosaurus :: Plants | Brachiosaurus :: Plants
+buckets => Meat | Plants
+category => Food
+points => 5
+scoring => partial
+explain => T. rex and Velociraptor hunted. The others ate plants, and spent a lot of the day chewing.
+
+### Which one did not eat meat?
+type => odd-one-out
+answers => T. rex | Velociraptor | Triceratops | Spinosaurus
+correct => Triceratops
+category => Food
+also-accept => it ate plants | plants | it was a plant eater | because it ate plants
+explain => Triceratops had a beak for cropping plants. The other three were hunters.
+hint => Look at the horns.
+
+### Which of these did NOT live in the Cretaceous period?
+type => choice
+answers => Triceratops | T. rex | Stegosaurus | Ankylosaurus
+correct => Triceratops | T. rex | Ankylosaurus
+negate => true
+feedback => Cretaceous, and very common. | Cretaceous, and very toothy. | Jurassic. Wrong period. | Cretaceous, with a club on its tail.
+category => Timeline
+points => 3
+scoring => partial
+explain => Stegosaurus lived in the Jurassic, tens of millions of years before the others.
+
+### Match each dinosaur to its nickname.
+type => match
+answers => T. rex :: Tyrant king | Triceratops :: Three-horned face | Stegosaurus :: Roof lizard | Velociraptor :: Swift thief
+category => Words
+points => 4
+scoring => partial
+explain => The names are descriptions in Greek. Tyrannosaurus rex really does mean "tyrant lizard king".
+reveal => zoom-in
+
+## Giants and small fries
+
+### Rank these dinosaurs from longest to shortest.
+type => rank
+answers => Argentinosaurus | Brachiosaurus | Triceratops | Velociraptor
+correct => Argentinosaurus | Brachiosaurus | Triceratops | Velociraptor
+category => Giants
+points => 3
+scoring => partial
+explain => Argentinosaurus may have reached 30 metres. Brachiosaurus was around 20. Triceratops was about 9, and Velociraptor about 2.
+hint => The chicken-sized one goes last.
+
+### How many horns did Triceratops have, and how many claws on each T. rex hand?
+type => parts
+answers => 3
+answers => 2
+parts => number :: Horns :: 2 | number :: Claws :: 2
+category => Body
+points => 4
+scoring => partial
+explain => Three horns, two claws. The T. rex arms were short, but they were not useless.
+hint => One horn sits on the nose. The other two are above the eyes.
+
+### Sort these from smallest to biggest.
+type => sort
+answers => Velociraptor | Triceratops | Brachiosaurus | Argentinosaurus
+answers-order => shuffle
+category => Giants
+points => 4
+scoring => partial
+explain => Velociraptor, Triceratops, Brachiosaurus, Argentinosaurus. The last one is only known from a handful of bones.
+
+### Which of these is a Triceratops?
+type => choice
+answers => media/triceratops.svg { alt="A cartoon dinosaur with three horns and a big red frill" } | media/stegosaurus.svg { alt="A cartoon dinosaur with orange plates along its back" } | media/brachiosaurus.svg { alt="A cartoon dinosaur with a very long neck" }
+correct => media/triceratops.svg
+category => Pictures
+explain => The horns and the frill are the giveaway. The plates belong to Stegosaurus, and the long neck to Brachiosaurus.
+
+### In which period did the {1} live?
+type => choice
+answers => Cretaceous | Jurassic | Triassic
+correct => Cretaceous
+variants => T. rex | Triceratops | Velociraptor
+category => Timeline
+points => 2
+explain => All three lived in the Cretaceous. The Jurassic had Stegosaurus and Brachiosaurus.
+
+## The last day
+
+### What do most scientists think ended the age of the dinosaurs?
+type => choice
+answers => A giant asteroid | A worldwide flood | A long cold winter | A volcano in France
+correct => A giant asteroid
+media => media/asteroid.jpg { alt="A bright asteroid streaks across an orange sunset above a green plain with long-necked dinosaurs", credit="Made for this quiz" }
+category => The end
+explain => A 10-kilometre asteroid hit near Chicxulub, in Mexico, about 66 million years ago. The dust darkened the sky and the food chains fell apart.
+hint => It came from space.
+color-scheme => night
+steps => media | question | answers
+
+### Which animals alive today are the direct descendants of dinosaurs?
+type => open
+answers => Birds
+category => The end
+grading => normalized
+also-accept => birds | avian dinosaurs | birds and their cousins
+reject => lizards | crocodiles | mammals
+explain => Birds. Crocodiles are close cousins, but birds are the dinosaurs that made it through.
+hint => Look up.
+
+### True or false about the last day of the dinosaurs?
+type => matrix
+answers => True | False
+correct => True | False | True
+rows => The asteroid hit near Mexico | Every dinosaur died on the same day | Birds survived
+category => The end
+points => 3
+scoring => partial
+explain => The crater is at Chicxulub. The dying took a long time, and birds survived. They are still everywhere.
+
+### From the first dinosaurs to the last, about how many million years passed?
+type => range
+answers => 165
+range => 20
+unit => million years
+note => Take the bets before the reveal. Nothing focuses a room like a wager.
+wager => true
+timer => 1:30
+category => Timeline
+points => 3
+explain => About 165 million years, from the Triassic to the end of the Cretaceous. Humans have been here for a few hundred thousand.
+hint => More than 100. Less than 200.
+
+### Riddle: I had three horns, a big frill, and I ate plants. Who am I?
+type => open
+answers => Triceratops
+category => Pictures
+points => 2
+also-accept => triceratops | Triceratops horridus
+explain => Triceratops. The frill may have been for display, defence, or both. Nobody can ask one.
+hint => You met me in the picture round.
+class => center spotlight
+layout => center
+transition => zoom-in
+
+### Case closed, detectives.
+type => end
+buttons => answers | restart | exit
+comment => That is the end of the dig. If you missed one, the answers are a click away.
+credits => Questions by Pandaqi. | Art made for this quiz. | Facts checked against the Natural History Museum and Wikipedia.

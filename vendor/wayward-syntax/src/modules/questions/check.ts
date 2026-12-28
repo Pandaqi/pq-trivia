@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { inherit } from "../../core/keys.ts";
 import { problem } from "../../core/text.ts";
 import { items } from "../../core/values.ts";

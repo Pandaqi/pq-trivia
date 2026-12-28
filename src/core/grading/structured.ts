@@ -1,5 +1,7 @@
 /** List, sort and match. The types where order or pairing is the answer. */
 
+import { pairOf } from "../values/pair";
+import { SYMBOLS } from "../syntax/symbols";
 import {
   GradingMode,
   questionMaxScore,
@@ -11,18 +13,7 @@ import { matchText, normalizeText } from "./normalize";
 import { closePoints, gradeKind, part, round2, scoringPoints } from "./parts";
 import type { GradeOptions, GradeResult } from "./types";
 
-const PAIR_SYMBOL = "~";
-
-export function splitPair(text: string): [string, string] | null {
-  const index = text.indexOf(PAIR_SYMBOL);
-  if (index < 0) {
-    return null;
-  }
-  return [
-    text.slice(0, index).trim(),
-    text.slice(index + PAIR_SYMBOL.length).trim(),
-  ];
-}
+const PAIR_SYMBOL = SYMBOLS.match;
 
 export function gradeList(
   question: QuestionModel,
@@ -176,7 +167,7 @@ export function gradeMatch(
 ): GradeResult {
   const given = response.kind === ResponseKind.Match ? response.pairs : [];
   const expected = question.answers
-    .map((value) => splitPair(value.text))
+    .map((value) => pairOf(value.text))
     .filter((pair): pair is [string, string] => pair !== null);
   const perPart = closePoints(questionMaxScore(question), expected.length);
   const used = new Set<number>();

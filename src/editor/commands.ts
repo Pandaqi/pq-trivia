@@ -32,12 +32,12 @@ export enum SlideTemplate {
 }
 
 export const TEMPLATES: Readonly<Record<SlideTemplate, string>> = {
-  [SlideTemplate.Question]: "Question => New question\nAnswers => One | Two",
+  [SlideTemplate.Question]: "### New question\nanswers => One | Two",
   [SlideTemplate.Choice]:
-    "Question => New question\nType => Choice\nAnswers => One | Two\nCorrect => One",
-  [SlideTemplate.Round]: "Type => Section\nQuestion => New round",
-  [SlideTemplate.Start]: "Type => Start\nQuestion => Welcome",
-  [SlideTemplate.End]: "Type => End\nQuestion => That's all, folks!",
+    "### New question\ntype => choice\nanswers => One | Two\ncorrect => One",
+  [SlideTemplate.Round]: "## New round",
+  [SlideTemplate.Start]: "### Welcome\ntype => start",
+  [SlideTemplate.End]: "### That's all, folks!\ntype => end",
 };
 
 const NEW_ANSWER = "New answer";

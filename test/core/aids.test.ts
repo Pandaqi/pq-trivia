@@ -18,10 +18,10 @@ import {
 import { defaultResponse, setOpenText } from "../../src/core/session/responses";
 import { remainingOf } from "../../src/core/session/timers";
 
-const choice = buildQuiz(`Question => Pick one
-Answers => one | two | three
-Correct => one
-Type => Choice
+const choice = buildQuiz(`### Pick one
+type => choice
+answers => one | two | three
+correct => one
 `).questions[0];
 
 describe("lifelines", () => {
@@ -47,12 +47,11 @@ describe("lifelines", () => {
   });
 
   test("a lifeline fits the question it sits on", () => {
-    const matrix = buildQuiz(`
-Question => Mark each row
-Answers => True | False
-Rows => One | Two
-Correct => True | False
-Type => Matrix
+    const matrix = buildQuiz(`### Mark each row
+type => matrix
+answers => True | False
+correct => True | False
+rows => One | Two
 `).questions[0];
     if (choice === undefined || matrix === undefined) {
       throw new Error("fixture is broken");
@@ -81,11 +80,11 @@ Type => Matrix
 
 describe("undo and extra time in the session", () => {
   const plan = planQuiz(
-    buildQuiz(`Question => First
-Answers => a
+    buildQuiz(`### First
+answers => a
 
-Question => Second
-Answers => b
+### Second
+answers => b
 `),
   );
   const loaded = sessionReducer(
@@ -122,9 +121,9 @@ Answers => b
 
   test("extra time buys milliseconds, not progress", () => {
     const timed = planQuiz(
-      buildQuiz(`Question => Fast
-Answers => a
-Timer => 10
+      buildQuiz(`### Fast
+answers => a
+timer => 10s
 `),
     );
     const state = sessionReducer(

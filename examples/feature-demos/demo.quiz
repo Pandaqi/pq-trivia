@@ -1,0 +1,25 @@
+# The Wayward Melody Demo
+summary => Three questions, one winner, one element.
+seed => music-night
+maker => Pandaqi
+
+## Warm-up
+
+### Which superhero is called the Man of Steel?
+type => choice
+answers => Superman | Batman | Spider-Man
+correct => Superman
+category => Comics
+explain => Clark Kent, mild-mannered reporter.
+
+### In which year did the Berlin Wall fall?
+type => range
+answers => 1989
+range => 0
+hint => It was a year ending in nine.
+
+## Odd one out
+
+### The first moon landing was in [blank].
+type => cloze
+answers => 1969

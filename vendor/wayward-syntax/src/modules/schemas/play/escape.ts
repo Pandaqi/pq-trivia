@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { Node } from "../../../core/types.ts";
 import { checkQuestion, expandShort } from "../../questions/check.ts";
 import { keys, QUESTION_KEYS } from "../../questions/keys.ts";

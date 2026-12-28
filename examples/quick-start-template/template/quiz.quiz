@@ -1,0 +1,26 @@
+# Friday Night
+summary => One file, a handful of questions, a whole evening.
+seed => friday
+maker => Pandaqi
+
+### What do you think about this trivia framework?
+answers => Amazing | Wonderful | Incredible | Groundbreaking
+correct => Groundbreaking
+author => Pandaqi
+points => 2
+explain => Thank you. It is **one file** and it works offline.
+
+### Which band wrote "Bohemian Rhapsody"?
+answers => Queen
+
+## Round two
+
+### In which year did the Berlin Wall fall?
+type => range
+answers => 1989
+range => 0.5
+
+### Put these in order, oldest first.
+type => sort
+answers => The wheel | The printing press | The internet
+correct => The wheel | The printing press | The internet

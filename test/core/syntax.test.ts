@@ -13,8 +13,8 @@ const fixture = (name: string): Promise<string> =>
 
 describe("parser", () => {
   test("reads the header", async () => {
-    const quiz = buildQuiz(await fixture("simple.trivia"), {
-      file: "simple.trivia",
+    const quiz = buildQuiz(await fixture("simple.quiz"), {
+      file: "simple.quiz",
     });
     expect(quiz.meta.title).toBe("The Wayward Melody Test");
     expect(quiz.meta.theme).toBe("vinyl");
@@ -26,7 +26,7 @@ describe("parser", () => {
   });
 
   test("groups rounds and questions", async () => {
-    const quiz = buildQuiz(await fixture("simple.trivia"));
+    const quiz = buildQuiz(await fixture("simple.quiz"));
     expect(quiz.questions).toHaveLength(4);
     expect(quiz.rounds.map((round) => round.name)).toEqual(["Warm-up"]);
     expect(quiz.rounds[0]?.questions).toHaveLength(4);
@@ -35,7 +35,7 @@ describe("parser", () => {
   });
 
   test("every type survives a parse", async () => {
-    const quiz = buildQuiz(await fixture("simple.trivia"));
+    const quiz = buildQuiz(await fixture("simple.quiz"));
     expect(quiz.questions.map((question) => question.type)).toEqual([
       QuestionType.Choice,
       QuestionType.Range,
@@ -47,7 +47,7 @@ describe("parser", () => {
 
   test("real booleans, not strings", () => {
     const quiz = buildQuiz(
-      `Question => Text\nFormatText => false\nHiddenAtExport => yes`,
+      `### Text\nformat-text => no\nhidden-at-export => yes`,
     );
     expect(quiz.questions[0]?.formatText).toBe(false);
     expect(quiz.questions[0]?.hiddenAtExport).toBe(true);
@@ -55,7 +55,7 @@ describe("parser", () => {
 
   test("masks stay attached to values", () => {
     const quiz = buildQuiz(
-      `Question => Pick one\nAnswers => ?only here | !only there\nType => Choice\nCorrect => only here`,
+      `### Pick one\nanswers => ?only here | !only there\ntype => choice\ncorrect => only here`,
     );
     const answers = quiz.questions[0]?.answers ?? [];
     expect(answers[0]?.mask).toBe(ValueMask.Question);
@@ -63,19 +63,19 @@ describe("parser", () => {
   });
 
   test("unknown attributes warn and suggest", async () => {
-    const quiz = buildQuiz(await fixture("broken.trivia"), {
-      file: "broken.trivia",
+    const quiz = buildQuiz(await fixture("../../examples/broken.quiz"), {
+      file: "broken.quiz",
     });
     const unknown = quiz.diagnostics.find(
       (diagnostic) => diagnostic.code === "PQ101",
     );
     expect(unknown?.severity).toBe(DiagnosticSeverity.Warning);
-    expect(unknown?.suggestion).toContain("Question");
+    expect(unknown?.suggestion).toContain("answers");
   });
 
   test("empty lists are errors, duplicates are errors", async () => {
-    const quiz = buildQuiz(await fixture("broken.trivia"), {
-      file: "broken.trivia",
+    const quiz = buildQuiz(await fixture("../../examples/broken.quiz"), {
+      file: "broken.quiz",
     });
     const codes = quiz.diagnostics.map((diagnostic) => diagnostic.code);
     expect(codes).toContain("PQ110");
@@ -89,24 +89,24 @@ describe("parser", () => {
     expect(coerceDuration("banana")).toBeUndefined();
   });
 
-  test("### is the question shorthand", () => {
-    const quiz = buildQuiz("### Who wrote it?\nAnswers => Queen\n");
+  test("### is a question", () => {
+    const quiz = buildQuiz("### Who wrote it?\nanswers => Queen\n");
     expect(quiz.questions).toHaveLength(1);
     expect(quiz.questions[0]?.text[0]?.text).toBe("Who wrote it?");
     expect(quiz.questions[0]?.answers[0]?.text).toBe("Queen");
   });
 
-  test("#### Key blocks take one value per line", () => {
+  test("#### key blocks take one value per line", () => {
     const quiz = buildQuiz(
       [
         "### Pick one",
-        "#### Answers",
+        "correct => Alpha",
+        "type => choice",
+        "#### answers",
         "Alpha",
         "Beta with **bold** and [a link](https://example.com)",
         "Gamma",
-        "Correct => Alpha",
-        "Type => Choice",
-        "#### Media",
+        "#### media",
         "one.png",
         "two.mp3",
       ].join("\n"),
@@ -127,17 +127,17 @@ describe("parser", () => {
     );
   });
 
-  test("a #### block ends at the next key or heading", () => {
+  test("a #### block ends at the next heading", () => {
     const quiz = buildQuiz(
       [
         "### First question",
-        "#### Answers",
+        "#### answers",
         "First",
         "Second",
-        "Question => A later question",
-        "Answers => one | two",
+        "### A later question",
+        "answers => one | two",
         "## Round two",
-        "Question => Another",
+        "### Another",
       ].join("\n"),
     );
     expect(quiz.questions[0]?.text[0]?.text).toBe("First question");
@@ -154,8 +154,8 @@ describe("parser", () => {
   });
 
   test("lists work on one line and on their own lines", () => {
-    const inline = buildQuiz("Question => Q\nAnswers => A | B | C");
-    const lines = buildQuiz("Question => Q\nAnswers =>\nA\nB\nC");
+    const inline = buildQuiz("### Q\nanswers => A | B | C");
+    const lines = buildQuiz("### Q\nanswers =>\n  A\n  B\n  C");
     expect(inline.questions[0]?.answers.map((a) => a.text)).toEqual([
       "A",
       "B",
@@ -169,7 +169,7 @@ describe("parser", () => {
   });
 
   test("the formatter is idempotent", async () => {
-    const text = await fixture("all-types.trivia");
+    const text = await fixture("all-types.quiz");
     const once = formatText(text);
     const twice = formatText(once);
     expect(twice).toBe(once);

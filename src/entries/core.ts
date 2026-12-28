@@ -18,7 +18,6 @@ export * from "../core/syntax/symbols";
 export * from "../core/syntax/attributes";
 export * from "../core/syntax/attributeRegistry";
 export * from "../core/syntax/diagnostics";
-export * from "../core/syntax/lexer";
 export * from "../core/syntax/parser";
 export * from "../core/syntax/serialize";
 

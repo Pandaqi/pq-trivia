@@ -4,23 +4,22 @@ import { planQuiz } from "../../src/core/plan/plan";
 import { drawPool } from "../../src/core/plan/pool";
 import type { QuestionModel } from "../../src/core/model/question";
 
-const source = `Quiz => Pools
-Syntax => 3
+const source = `# Pools
 
-Question => One
-Answers => a
+### One
+answers => a
 
-Question => Two
-Answers => b
+### Two
+answers => b
 
-Question => Three
-Answers => c
+### Three
+answers => c
 
-Question => Four
-Answers => d
+### Four
+answers => d
 
-Question => Five
-Answers => e
+### Five
+answers => e
 `;
 
 function questions(): readonly QuestionModel[] {

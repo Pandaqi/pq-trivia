@@ -6,21 +6,32 @@ import { Rng } from "../../src/core/plan/rng";
 
 const quiz = (body: string) => buildQuiz(body);
 
-const eight = `
-## Round
-Question => One
-Question => Two
-Question => Three
-Question => Four
-Question => Five
-Question => Six
-Question => Seven
-Question => Eight
+const eight = `## Round
+
+### One
+
+### Two
+
+### Three
+
+### Four
+
+### Five
+
+### Six
+
+### Seven
+
+### Eight
 `;
 
 describe("V2 defaults on the plan", () => {
   test("defaultTimer fills in questions without a Timer", () => {
-    const model = quiz("Question => One\nQuestion => Two\nTimer => 10");
+    const model = quiz(`### One
+
+### Two
+timer => 10s
+`);
     const plan = planQuiz(model, { defaultTimerMs: 30_000 });
     expect(plan.questions.map((question) => question.timerMs)).toEqual([
       30_000, 10_000,
@@ -28,7 +39,14 @@ describe("V2 defaults on the plan", () => {
   });
 
   test("section screens can open a round, with or without a timer", () => {
-    const model = quiz("## First\nQuestion => One\n## Second\nQuestion => Two");
+    const model = quiz(`## First
+
+### One
+
+## Second
+
+### Two
+`);
     const plan = planQuiz(model, {
       addMissingSectionScreens: true,
       defaultTimerMs: 30_000,
@@ -50,7 +68,8 @@ describe("V2 defaults on the plan", () => {
   });
 
   test("disableTextFormatting turns formatting off everywhere", () => {
-    const plan = planQuiz(quiz("Question => **Bold**"), {
+    const plan = planQuiz(quiz(`### **Bold**
+`), {
       disableTextFormatting: true,
     });
     expect(plan.questions[0]?.formatText).toBe(false);
@@ -58,7 +77,13 @@ describe("V2 defaults on the plan", () => {
 
   test("a secret round can ask its own theme", () => {
     const model = quiz(
-      "## Instruments\nSecret => Instruments\nQuestion => One\nQuestion => Two",
+      `## Instruments
+secret => Instruments
+
+### One
+
+### Two
+`,
     );
     const plan = planQuiz(model, {
       addMissingSectionScreens: false,
@@ -105,15 +130,17 @@ describe("plan", () => {
   });
 
   test("placement beats the shuffle", () => {
-    const model = quiz(`
-## Round
-Question => One
-ID => one
-Question => Two
-ID => two
-Question => Three
-ID => three
-PlaceBefore => one
+    const model = quiz(`## Round
+
+### One
+id => one
+
+### Two
+id => two
+
+### Three
+id => three
+place-before => one
 `);
     const plan = planQuiz(model, { seed: "any", shuffleQuestions: true });
     const ids = plan.questions.map((question) => question.id);
@@ -121,15 +148,17 @@ PlaceBefore => one
   });
 
   test("PlaceAt is one-based", () => {
-    const model = quiz(`
-## Round
-Question => One
-ID => one
-Question => Two
-ID => two
-Question => Three
-ID => three
-PlaceAt => 1
+    const model = quiz(`## Round
+
+### One
+id => one
+
+### Two
+id => two
+
+### Three
+id => three
+place-at => 1
 `);
     const plan = planQuiz(model, { addMissingSectionScreens: false });
     expect(plan.questions[0]?.id).toBe("three");

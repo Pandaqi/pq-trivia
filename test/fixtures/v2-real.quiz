@@ -1,0 +1,27 @@
+### What do you think about this trivia framework?
+answers => Amazing | Wonderful | Incredible | Groundbreaking
+correct => Groundbreaking
+media => some-image-of-a-quiz-or-something.webp
+author => Pandaqi
+points => 2
+
+### Old shorthand question
+answers => Yes | No
+correct => Yes
+scoring => partial
+
+## A round with a secret
+secret => Instruments
+
+### Which instrument has 88 keys?
+answers => Piano
+
+### What is the capital of the Netherlands?
+type => open
+answers => Amsterdam
+points => 1.5
+
+### Name two colours.
+type => list
+answers => Red | Blue
+hidden-at-play => false

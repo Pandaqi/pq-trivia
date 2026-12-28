@@ -13,10 +13,8 @@ export * from "./syntax/symbols";
 export * from "./syntax/attributes";
 export * from "./syntax/attributeRegistry";
 export * from "./syntax/diagnostics";
-export * from "./syntax/lexer";
 export * from "./syntax/parser";
 export * from "./syntax/serialize";
-export * from "./syntax/headings";
 
 // values
 export * from "./values/coerce";

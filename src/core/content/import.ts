@@ -280,42 +280,40 @@ function toBlock(
   fields: Readonly<Record<string, string>>,
   markdown: boolean,
 ): string {
-  const lines: string[] = [];
-  const question = (fields["question"] ?? "").trim();
-  lines.push(`Question => ${question}`);
+  const lines = [`### ${(fields["question"] ?? "").trim()}`];
   const answers = (fields["answer"] ?? "")
     .split("|")
     .map((value) => (markdown ? markdownAnswer(value) : value.trim()))
     .filter((value) => value.length > 0);
   if (answers.length > 0) {
-    lines.push(`Answers => ${answers.join(" | ")}`);
+    lines.push(`answers => ${answers.join(" | ")}`);
     const marked = (fields["answer"] ?? "")
       .split("|")
       .filter((value) => BOLD.test(value.trim()));
     if (markdown && marked.length > 0) {
       lines.push(
-        `Correct => ${marked.map((value) => markdownAnswer(value)).join(" | ")}`,
+        `correct => ${marked.map((value) => markdownAnswer(value)).join(" | ")}`,
       );
     }
   }
-  for (const [key, attribute] of [
-    ["type", "Type"],
-    ["score", "Points"],
-    ["difficulty", "Difficulty"],
-    ["explanation", "Explanation"],
-    ["comment", "Comment"],
-    ["media", "Media"],
-    ["category", "Category"],
+  for (const [column, key] of [
+    ["type", "type"],
+    ["score", "points"],
+    ["difficulty", "difficulty"],
+    ["explanation", "explain"],
+    ["comment", "comment"],
+    ["media", "media"],
+    ["category", "category"],
   ] as const) {
-    const value = (fields[key] ?? "").trim();
+    const value = (fields[column] ?? "").trim();
     if (value.length > 0) {
-      lines.push(`${attribute} => ${value}`);
+      lines.push(`${key} => ${value}`);
     }
   }
   return lines.join("\n");
 }
 
-/** One file in, one `.trivia` file out. Problems name the row they came from. */
+/** One file in, one `.quiz` file out. Problems name the row they came from. */
 export function importContent(
   source: string,
   format: ImportFormat,
@@ -360,11 +358,10 @@ export function importContent(
   const sections: string[] = [];
   if (parsed.title !== undefined) {
     // The title goes first, before any round heading.
-    sections.push(`Quiz => ${parsed.title}`);
+    sections.push(`# ${parsed.title}`);
   }
   for (const [round, blocks] of byRound) {
     if (round.length > 0) {
-      // V3 rounds are `##`; `#` is the quiz title.
       sections.push(`## ${round}`);
     }
     sections.push(...blocks);

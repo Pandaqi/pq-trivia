@@ -14,8 +14,8 @@ const fixture = (name: string): Promise<string> =>
 
 describe("embedded JSON v3", () => {
   test("survives a round trip", async () => {
-    const quiz = buildQuiz(await fixture("simple.trivia"), {
-      file: "simple.trivia",
+    const quiz = buildQuiz(await fixture("simple.quiz"), {
+      file: "simple.quiz",
     });
     const data = toEmbedded(quiz);
     const back = fromEmbedded(JSON.parse(JSON.stringify(data))).quiz;
@@ -45,7 +45,7 @@ describe("embedded JSON v3", () => {
   });
 
   test("correct answers travel as IDs", async () => {
-    const quiz = buildQuiz(await fixture("simple.trivia"));
+    const quiz = buildQuiz(await fixture("simple.quiz"));
     const data = toEmbedded(quiz);
     const first = quiz.questions[0];
     if (first === undefined) {
@@ -56,7 +56,7 @@ describe("embedded JSON v3", () => {
   });
 
   test("compact and pretty parse the same", async () => {
-    const quiz = buildQuiz(await fixture("all-types.trivia"));
+    const quiz = buildQuiz(await fixture("all-types.quiz"));
     const compact = toEmbeddedJson(quiz, { compact: true, pretty: false });
     const readable = toEmbeddedJson(quiz, { compact: true });
     const a = fromEmbedded(JSON.parse(compact)).quiz;

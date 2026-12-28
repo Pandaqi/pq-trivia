@@ -17,14 +17,13 @@ import {
 } from "../../src/core/session/session";
 import { questionScreen } from "../../src/core/session/viewModel";
 
-const TEXT = `
-Question => Who is superman?
-Answers => Clark Kent | Bruce Wayne | Peter Parker
+const TEXT = `### Who is superman?
+answers => Clark Kent | Bruce Wayne | Peter Parker
 
-Question => Which clip is this?
-Media => intro.mp4
-Steps => media | question | answers
-Answers => Song A | Song B
+### Which clip is this?
+answers => Song A | Song B
+media => intro.mp4
+steps => media | question | answers
 `;
 
 const plan = planQuiz(buildQuiz(TEXT));
@@ -164,12 +163,11 @@ describe("the step view", () => {
   test("a hidden sources step does not become a blank slide", () => {
     const quiz = planQuiz(
       buildQuiz(
-        [
-          "Question => Which one?",
-          "Answers => A | B",
-          "Steps => question | sources | answers",
-          "Sources => https://example.test/where",
-        ].join("\n"),
+        `### Which one?
+answers => A | B
+source => https://example.test/where
+steps => question | sources | answers
+`,
       ),
     );
     const question = quiz.questions[0];
@@ -223,12 +221,11 @@ describe("the step view", () => {
   test("a part keeps the transition it arrived with", () => {
     const quiz = planQuiz(
       buildQuiz(
-        [
-          "Question => Wait for it",
-          "Media => intro.mp4",
-          "Steps => media | fade | question | slide-up | answers",
-          "Answers => A | B",
-        ].join("\n"),
+        `### Wait for it
+answers => A | B
+media => intro.mp4
+steps => media | fade | question | slide-up | answers
+`,
       ),
     );
     const question = quiz.questions[0];
@@ -264,7 +261,10 @@ describe("walking the steps", () => {
 
   test("a typo in Steps is reported, not ignored in silence", () => {
     const model = buildQuiz(
-      "Question => Which?\nAnswers => A | B\nSteps => media | questoin",
+      `### Which?
+answers => A | B
+steps => media | questoin
+`,
     );
     expect(
       model.diagnostics.some((entry) => entry.message.includes("questoin")),
@@ -273,7 +273,10 @@ describe("walking the steps", () => {
 
   test("a transition name is not reported as a typo", () => {
     const model = buildQuiz(
-      "Question => Which?\nAnswers => A | B\nSteps => media | slide-up | answers",
+      `### Which?
+answers => A | B
+steps => media | slide-up | answers
+`,
     );
     expect(model.diagnostics).toEqual([]);
   });

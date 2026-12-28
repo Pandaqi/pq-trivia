@@ -6,7 +6,8 @@ const encoder = new TextEncoder();
 function pack(): Record<string, Uint8Array> {
   return {
     "index.html": encoder.encode("<h1>Quiz</h1>"),
-    "quiz.trivia": encoder.encode("Quiz => Signed\n"),
+    "quiz.trivia": encoder.encode(`# Signed
+`),
     "sw.js": encoder.encode("self.addEventListener('install', () => {});"),
   };
 }
@@ -25,7 +26,8 @@ describe("signed packs", () => {
     const signature = signPack(pack(), keys.privateKey);
     const changed = {
       ...pack(),
-      "quiz.trivia": encoder.encode("Quiz => Changed\n"),
+      "quiz.trivia": encoder.encode(`# Changed
+`),
     };
     const check = verifyPack(changed, signature);
     expect(check.ok).toBe(false);

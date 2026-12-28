@@ -3,6 +3,8 @@
 
 [install]
 exact = false
+# A workspace (vendor/) must not reshuffle node_modules.
+linker = "hoisted"
 
 [test]
 root = "."

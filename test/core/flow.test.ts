@@ -16,20 +16,19 @@ import {
   sessionReducer,
 } from "../../src/core/session/session";
 
-const quiz = buildQuiz(`
-Question => Warm up
-Answers => A
-Score => 1
-ID => warm
+const quiz = buildQuiz(`### Warm up
+answers => A
+id => warm
+points => 1
 
-Question => Unlocked only after a correct answer
-Answers => B
-When => correct(warm) and score >= 1
-ID => bonus
+### Unlocked only after a correct answer
+answers => B
+id => bonus
+when => correct(warm) and score >= 1
 
-Question => Always here
-Answers => C
-ID => always
+### Always here
+answers => C
+id => always
 `);
 
 const plan = planQuiz(quiz);
@@ -78,10 +77,9 @@ describe("flow expressions", () => {
 
   test("a bad expression keeps the question and reports the reason", () => {
     const broken = planQuiz(
-      buildQuiz(`
-Question => Hidden
-Answers => A
-When => nonsense(
+      buildQuiz(`### Hidden
+answers => A
+when => nonsense(
 `),
     );
     const result = applyFlow(broken, {});
@@ -166,12 +164,11 @@ describe("next checks", () => {
 });
 
 describe("choice picks", () => {
-  const pickQuiz = buildQuiz(`
-Question => Pick two
-Answers => A | B | C | D
-Type => Choice
-Correct => A | B
-ID => picks
+  const pickQuiz = buildQuiz(`### Pick two
+type => choice
+answers => A | B | C | D
+correct => A | B
+id => picks
 `);
   const pickPlan = planQuiz(pickQuiz);
   const target = pickPlan.questions[0];

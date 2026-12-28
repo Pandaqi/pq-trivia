@@ -44,7 +44,7 @@ describe("the family form", () => {
     expect(quiz.meta.seed).toBe("small");
     expect(quiz.meta.authors).toEqual(["Pandaqi"]);
     expect(quiz.rounds.map((round) => round.name)).toEqual(["First", "Second"]);
-    expect(quiz.questions.map((q) => q.type)).toEqual(["choice", "cloze", "choice", "match"]);
+    expect(quiz.questions.map((q): string => q.type)).toEqual(["choice", "cloze", "choice", "match"]);
     expect(quiz.diagnostics).toEqual([]);
   });
 

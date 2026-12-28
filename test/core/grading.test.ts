@@ -16,54 +16,53 @@ import {
   type Response,
 } from "../../src/core/session/responses";
 
-const quiz = buildQuiz(`
-Question => Pick two
-Answers => A | B | C
-Type => Choice
-Correct => A | B
-Score => 2
-Scoring => partial
+const quiz = buildQuiz(`### Pick two
+type => choice
+answers => A | B | C
+correct => A | B
+points => 2
+scoring => partial
 
-Question => Capital of France?
-Answers => Paris
-AlsoAccept => City of Paris
-Grading => fuzzy
-Score => 1
+### Capital of France?
+answers => Paris
+points => 1
+grading => fuzzy
+also-accept => City of Paris
 
-Question => The moon landing
-Answers => 1969 | Apollo 11
-Type => Cloze
-Score => 4
-Scoring => partial
+### The moon landing
+type => cloze
+answers => 1969 | Apollo 11
+points => 4
+scoring => partial
 
-Question => Put these in order
-Answers => One | Two | Three
-Type => Sort
-Score => 3
-Scoring => per-correct
+### Put these in order
+type => sort
+answers => One | Two | Three
+points => 3
+scoring => per-correct
 
-Question => Match them
-Answers => A ~ 1 | B ~ 2
-Type => Match
-Score => 2
-Scoring => partial
+### Match them
+type => match
+answers => A :: 1 | B :: 2
+points => 2
+scoring => partial
 
-Question => Name three colours
-Answers => Red | Green | Blue
-Type => List
-Score => 3
-Scoring => partial
+### Name three colours
+type => list
+answers => Red | Green | Blue
+points => 3
+scoring => partial
 
-Question => Which year?
-Answers => 1989
-Type => Range
-Range => 1
-Score => 1
+### Which year?
+type => range
+answers => 1989
+range => 1
+points => 1
 
-Question => Truly exact
-Answers => Yes
-Grading => exact
-Score => 1
+### Truly exact
+answers => Yes
+points => 1
+grading => exact
 `);
 
 const plan = planQuiz(quiz);
@@ -131,12 +130,11 @@ describe("choice", () => {
 
   test("a media answer is matched by its path, not its alt text", () => {
     const media = planQuiz(
-      buildQuiz(`
-Question => Pick the map
-Answers => map.png { alt="A map" } | other.png
-Type => Choice
-Correct => map.png
-Score => 2
+      buildQuiz(`### Pick the map
+type => choice
+answers => map.png { alt="A map" } | other.png
+correct => map.png
+points => 2
 `),
     );
     const question = media.questions[0];
@@ -275,20 +273,19 @@ describe("report", () => {
 
   test("a perfect streak run still reads as 100 percent", () => {
     const streakPlan = planQuiz(
-      buildQuiz(`
-Streaks => true
+      buildQuiz(`streaks => true
 
-Question => One
-Answers => A
+### One
+answers => A
 
-Question => Two
-Answers => B
+### Two
+answers => B
 
-Question => Three
-Answers => C
+### Three
+answers => C
 
-Question => Four
-Answers => D
+### Four
+answers => D
 `),
     );
     const responses: Record<string, Response> = {};
@@ -305,16 +302,15 @@ Answers => D
 
   test("categories are grouped and scored separately", () => {
     const tagged = planQuiz(
-      buildQuiz(`
-Question => One
-Answers => A
-Category => History
-Score => 2
+      buildQuiz(`### One
+answers => A
+category => History
+points => 2
 
-Question => Two
-Answers => B
-Category => Music
-Score => 3
+### Two
+answers => B
+category => Music
+points => 3
 `),
     );
     const report = gradeAttempt(tagged, {

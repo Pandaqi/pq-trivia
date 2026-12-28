@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { Node, Problem } from "./types.ts";
 
 export function split(value: string, sign: string): string[] {

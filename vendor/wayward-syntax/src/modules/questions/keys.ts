@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { Key, Keys, Kind } from "../../core/types.ts";
 
 export const TYPES = [

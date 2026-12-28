@@ -1,0 +1,40 @@
+# The Wayward Melody Test
+language => en
+theme => vinyl
+seed => music-night
+maker => Tiamo
+
+### The Wayward Melody presents
+type => start
+buttons => play | interactive | answers | settings
+comment => A night of questionable music knowledge.
+
+## Warm-up
+
+### Which superhero is called the Man of Steel?
+type => choice
+answers => Superman | Batman | Spider-Man
+correct => Superman
+category => comics
+
+### In which year did the Berlin Wall fall?
+type => range
+answers => 1989
+range => 0
+points => 2
+explain => The wall came down on 9 November 1989.
+
+### The first moon landing was in [blank] and the mission was [blank].
+type => cloze
+answers => 1969 | Apollo 11
+hint => It was the sixties. | You know the name.
+
+### Match the artist to the album.
+type => match
+answers => The Beatles :: Abbey Road | Daft Punk :: Discovery | Björk :: Homogenic
+points => 3
+
+### That's all, folks!
+type => end
+buttons => answers | restart | exit
+credits => Questions by Tiamo

@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { problem } from "../../core/text.ts";
 import type { Node, Problem } from "../../core/types.ts";
 import { readQuestion } from "../questions/read.ts";

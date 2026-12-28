@@ -8,6 +8,7 @@
  *   (or their pairs) is the answer.
  */
 
+import { pairOf } from "../../../core/values/pair";
 import type { JSX } from "preact";
 import { derivedRng, shuffleAway } from "../../../core/plan/shuffle";
 import { parseInline } from "../../../core/format/inline";
@@ -221,11 +222,7 @@ function PartsReveal({
 }
 
 function splitPair(text: string): readonly [string, string] {
-  const index = text.indexOf("~");
-  if (index < 0) {
-    return [text.trim(), ""];
-  }
-  return [text.slice(0, index).trim(), text.slice(index + 1).trim()];
+  return pairOf(text) ?? [text.trim(), ""];
 }
 
 /** The option cards for choice, odd-one-out, rank and sort. */

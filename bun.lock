@@ -8,7 +8,7 @@
         "preact": "^11.2.0",
       },
       "devDependencies": {
-        "@thewaywardmelody/wayward-syntax": "file:./vendor/wayward-syntax",
+        "@thewaywardmelody/wayward-syntax": "workspace:*",
         "@types/bun": "^1.3.0",
         "axe-core": "^4.14.1",
         "happy-dom": "^21.0.4",
@@ -17,6 +17,10 @@
         "uqr": "^0.1.3",
         "vitepress": "^1.6.4",
       },
+    },
+    "vendor/wayward-syntax": {
+      "name": "@thewaywardmelody/wayward-syntax",
+      "version": "0.1.0",
     },
   },
   "packages": {
@@ -192,7 +196,7 @@
 
     "@shikijs/vscode-textmate": ["@shikijs/vscode-textmate@10.1.0", "", {}, "sha512-cVBuhDQjBZaNMTwBquYfPydrUP+E3hE6oYGasx8h6ZrODIM7/r+gxLDXdd66oszbrggZHEntdE6j+5gYIVyMWQ=="],
 
-    "@thewaywardmelody/wayward-syntax": ["@thewaywardmelody/wayward-syntax@file:vendor/wayward-syntax", {}],
+    "@thewaywardmelody/wayward-syntax": ["@thewaywardmelody/wayward-syntax@workspace:vendor/wayward-syntax"],
 
     "@trystero-p2p/core": ["@trystero-p2p/core@0.27.0", "", {}, "sha512-8e85VEYLMOUSwBZDr9D+StbMrRYQRWn1egWvgdqHG1OwO//eZEwG9CvslY60D+Yqnq8XhkDobuIdXdBjNu/gnA=="],
 

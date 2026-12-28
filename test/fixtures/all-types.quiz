@@ -1,0 +1,97 @@
+# Every Type Once
+languages => en | nl
+
+## Masks and media
+
+### Which photo shows the **moon**?
+type => choice
+answers => ?moon.jpg | earth.jpg
+correct => moon.jpg
+media => moon.jpg { alt="The moon, up close", credit="NASA", fit=cover }
+format-text => false
+
+### Name the three colours in the flag.
+type => list
+answers => Red | White | Blue
+correct => Red | White | Blue
+scoring => partial
+also-accept => Rouge
+reject => Purple
+
+### Sort these from smallest to largest.
+type => sort
+answers => Ant | Dog | Whale
+answers-order => shuffle
+
+### A tiny poem about printers.
+answers => Paper jam
+class => spotlight | center
+layout => media-left
+background => color:#101820
+transition => fade
+print => no-background
+direction => ltr
+
+### Where is the lighthouse?
+type => hotspot
+answers => 30,40
+hit-radius => 6
+media => map.png { alt="A coastline map" }
+
+### Rank the albums.
+type => rank
+answers => First | Second | Third
+
+### How far away is the moon?
+type => estimate
+answers => 384400
+range => 500
+unit => km
+slider => 380000..390000
+
+### Which one is not a planet?
+type => odd-one-out
+answers => Mars | Venus | Pluto
+correct => Pluto
+also-accept => pluto is a dwarf planet
+
+### Mark each claim.
+answers => True | False
+correct => True | False
+rows => The sky is blue | Water is dry
+
+### Name the band and the singer.
+type => parts
+answers => The Beatles
+answers => Paul McCartney
+parts => open :: Band :: 2 | open :: Singer :: 1
+
+### Put these in the right bucket.
+type => classification
+answers => Apple | Carrot
+correct => Apple :: Fruit | Carrot :: Vegetable
+buckets => Fruit | Vegetable
+
+### Label the parts.
+type => diagram
+answers => Handle | Hinge
+correct => Handle :: Handle spot | Hinge :: Hinge spot
+targets => Handle spot @ 30,50 | Hinge spot @ 70,50
+media => map.png { alt="A diagram of a door" }
+
+### Which planet is the odd one out?
+type => choice
+answers => Mars | Venus | Pluto
+correct => Mars | Venus
+negate => true
+feedback => A rocky neighbour. | Also a rocky neighbour. | Not a planet any more.
+wager => true
+buzzer => true
+
+### Which year did the moon landing happen?
+type => range
+answers => 1969
+range => 0
+slider => 1900..2000
+suggest => 1969 | 1968
+play-limit => 1

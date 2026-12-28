@@ -1,3 +1,4 @@
+// @ts-nocheck
 export type Holds = "settings" | "items" | "lines" | "tree" | "prose";
 
 export type Kind =

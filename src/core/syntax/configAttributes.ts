@@ -1,16 +1,14 @@
 /**
- * Global settings a `.trivia` file can set for itself.
+ * Global settings a quiz file can set for itself.
  *
- * Every row is one header attribute and one `QuizConfig` key. Write it under
- * the top header, next to `Title` and `Seed`:
+ * Every row is one head setting and one `QuizConfig` key. Write it under the
+ * title:
  *
- *   ShuffleQuestions => true
- *   MediaFormats => jpg | png | webp
- *   FilterSections => Round two | Round five
+ *   shuffle-questions => yes
+ *   media-formats => jpg | png | webp
+ *   only-rounds => Round two | Round five
  *
- * The parser only splits `|` for attributes it knows as lists, so this module
- * splits the values itself. Every name is normalised, which means `SubFolderMedia`,
- * `sub_folder_media` and `subfoldermedia` are the same key.
+ * The names are words for players. The keys are words for code.
  */
 
 import type { AstAttribute } from "./ast";
@@ -32,8 +30,6 @@ export interface ConfigHeaderRow {
   readonly attribute: string;
   readonly key: string;
   readonly kind: ConfigValueKind;
-  /** Old spellings. Still read, never written or printed. */
-  readonly aliases?: readonly string[];
 }
 
 /** A setting that has no honest text form, with the reason it stays in code. */
@@ -42,160 +38,126 @@ export interface CodeOnlyConfigRow {
   readonly why: string;
 }
 
-/** One header row, short enough to read in the table. */
 const row = (
   attribute: string,
   key: string,
   kind: ConfigValueKind,
-  aliases: readonly string[] = [],
-): ConfigHeaderRow => ({ attribute, key, kind, aliases });
+): ConfigHeaderRow => ({ attribute, key, kind });
 
 export const CONFIG_HEADER_ROWS: readonly ConfigHeaderRow[] = [
   // Order.
-  row("ShuffleQuestions", "shuffleQuestions", ConfigValueKind.Boolean),
-  row("ShuffleRounds", "shuffleRounds", ConfigValueKind.Boolean),
-  row("RandomizeMedia", "randomizeMedia", ConfigValueKind.Boolean),
+  row("shuffle-questions", "shuffleQuestions", ConfigValueKind.Boolean),
+  row("shuffle-rounds", "shuffleRounds", ConfigValueKind.Boolean),
+  row("shuffle-media", "randomizeMedia", ConfigValueKind.Boolean),
 
   // Which questions make it into the quiz.
-  row("Include", "include", ConfigValueKind.Pairs),
-  row("Exclude", "exclude", ConfigValueKind.Pairs),
-  row("GroupBy", "groupBy", ConfigValueKind.Text),
-  row("QuestionTypesAllowed", "questionTypesAllowed", ConfigValueKind.List),
-  row("FilterSections", "filterSections", ConfigValueKind.List),
-  row("ExcludeSections", "excludeSections", ConfigValueKind.Boolean),
-  row(
-    "MinAnswersPerQuestion",
-    "minAnswersPerQuestion",
-    ConfigValueKind.Number,
-    ["MinAnswers"],
-  ),
-  row(
-    "MaxAnswersPerQuestion",
-    "maxAnswersPerQuestion",
-    ConfigValueKind.Number,
-    ["MaxAnswers"],
-  ),
+  row("only", "include", ConfigValueKind.Pairs),
+  row("skip", "exclude", ConfigValueKind.Pairs),
+  row("group-by", "groupBy", ConfigValueKind.Text),
+  row("allowed-types", "questionTypesAllowed", ConfigValueKind.List),
+  row("only-rounds", "filterSections", ConfigValueKind.List),
+  row("skip-those-rounds", "excludeSections", ConfigValueKind.Boolean),
+  row("min-answers", "minAnswersPerQuestion", ConfigValueKind.Number),
+  row("max-answers", "maxAnswersPerQuestion", ConfigValueKind.Number),
 
   // Points. `Score` stays for the total, never for one question.
-  row("MinPoints", "minPoints", ConfigValueKind.Number, ["MinScore"]),
-  row("MaxPoints", "maxPoints", ConfigValueKind.Number, ["MaxScore"]),
-  row("DefaultPoints", "defaultPoints", ConfigValueKind.Number, [
-    "DefaultScore",
-  ]),
-  row("HidePoints", "hidePoints", ConfigValueKind.Points, ["HideScore"]),
-  row("DefaultAuthor", "defaultAuthor", ConfigValueKind.Text),
-  row("PossibleAuthors", "possibleAuthors", ConfigValueKind.List),
-  row("HideAuthor", "hideAuthor", ConfigValueKind.Boolean),
-  row("DefaultCategory", "defaultCategory", ConfigValueKind.Text),
-  row("PossibleCategories", "possibleCategories", ConfigValueKind.List),
-  row("HideCategory", "hideCategory", ConfigValueKind.Boolean),
+  row("min-points", "minPoints", ConfigValueKind.Number),
+  row("max-points", "maxPoints", ConfigValueKind.Number),
+  row("default-points", "defaultPoints", ConfigValueKind.Number),
+  row("hide-points", "hidePoints", ConfigValueKind.Points),
+  row("default-author", "defaultAuthor", ConfigValueKind.Text),
+  row("possible-authors", "possibleAuthors", ConfigValueKind.List),
+  row("hide-author", "hideAuthor", ConfigValueKind.Boolean),
+  row("default-category", "defaultCategory", ConfigValueKind.Text),
+  row("possible-categories", "possibleCategories", ConfigValueKind.List),
+  row("hide-category", "hideCategory", ConfigValueKind.Boolean),
 
   // Shape of the play.
-  row(
-    "AddMissingSectionScreens",
-    "addMissingSectionScreens",
-    ConfigValueKind.Boolean,
-  ),
-  row(
-    "AddSecretThemeQuestions",
-    "addSecretThemeQuestions",
-    ConfigValueKind.Boolean,
-  ),
-  row(
-    "HideSecretThemeMessage",
-    "hideSecretThemeMessage",
-    ConfigValueKind.Boolean,
-  ),
-  row(
-    "DisableTextFormatting",
-    "disableTextFormatting",
-    ConfigValueKind.Boolean,
-  ),
-  row("SyncAll", "syncAll", ConfigValueKind.Boolean),
-  row("LanguageDefault", "languageDefault", ConfigValueKind.Text),
+  row("round-screens", "addMissingSectionScreens", ConfigValueKind.Boolean),
+  row("secret-theme-questions", "addSecretThemeQuestions", ConfigValueKind.Boolean),
+  row("hide-secret-theme-message", "hideSecretThemeMessage", ConfigValueKind.Boolean),
+  row("plain-text", "disableTextFormatting", ConfigValueKind.Boolean),
+  row("same-in-all-languages", "syncAll", ConfigValueKind.Boolean),
+  row("default-language", "languageDefault", ConfigValueKind.Text),
 
   // Staged reveals, for a whole quiz at once.
-  row("DefaultSteps", "defaultSteps", ConfigValueKind.List),
-  row("DefaultStepTransition", "defaultStepTransition", ConfigValueKind.Text),
+  row("default-steps", "defaultSteps", ConfigValueKind.List),
+  row("default-step-transition", "defaultStepTransition", ConfigValueKind.Text),
 
   // Interface switches.
-  row("HideErrors", "hideErrors", ConfigValueKind.Boolean),
-  row("HideDefaultStyles", "hideDefaultStyles", ConfigValueKind.Boolean),
-  row("HideDefaultSettings", "hideDefaultSettings", ConfigValueKind.Boolean),
-  row("SettingsDisplay", "settingsDisplay", ConfigValueKind.Text),
-  row("ThemeMode", "themeMode", ConfigValueKind.Text),
-  row("LayoutMode", "layoutMode", ConfigValueKind.Text),
-  row("ThemeDisabled", "themeDisabled", ConfigValueKind.Boolean),
-  row("ThemeUpload", "themeUpload", ConfigValueKind.Boolean),
-  row("ThemeAudit", "themeAudit", ConfigValueKind.Boolean),
-  row("Celebration", "celebration", ConfigValueKind.Boolean),
-  row("ShowSources", "showSources", ConfigValueKind.Boolean),
-  row("Dictation", "dictation", ConfigValueKind.Boolean),
-  row("PrintAnswerLines", "printAnswerLines", ConfigValueKind.Boolean),
-  row("PrintTypeHints", "printTypeHints", ConfigValueKind.Boolean),
-  row("EnableSafety", "enableSafety", ConfigValueKind.Boolean),
-  row("EnableMouse", "enableMouse", ConfigValueKind.Boolean),
-  row("DisableKeys", "disableKeys", ConfigValueKind.Boolean),
-  row("DisableUI", "disableUI", ConfigValueKind.Boolean),
-  row("DisableTouch", "disableTouch", ConfigValueKind.Boolean),
-  row("AllowHotkeyMapping", "allowHotkeyMapping", ConfigValueKind.Boolean),
-  row("Buttons", "buttons", ConfigValueKind.List),
-  row("AnswerLabels", "answerLabels", ConfigValueKind.Text),
-  row("MetadataIcons", "metadataIcons", ConfigValueKind.Boolean),
-  row("QuestionTypeHints", "questionTypeHints", ConfigValueKind.Boolean),
-  row("AllowNoIdea", "allowNoIdea", ConfigValueKind.Boolean),
-  row("AskConfidence", "askConfidence", ConfigValueKind.Boolean),
-  row("QuestionNumbers", "questionNumbers", ConfigValueKind.Boolean),
-  row("AllowInput", "allowInput", ConfigValueKind.Boolean),
-  row("CodeHighlight", "codeHighlight", ConfigValueKind.Boolean),
-  row("AllowScripts", "allowScripts", ConfigValueKind.Boolean),
+  row("hide-errors", "hideErrors", ConfigValueKind.Boolean),
+  row("unstyled", "hideDefaultStyles", ConfigValueKind.Boolean),
+  row("hide-settings", "hideDefaultSettings", ConfigValueKind.Boolean),
+  row("settings-button", "settingsDisplay", ConfigValueKind.Text),
+  row("color-mode", "themeMode", ConfigValueKind.Text),
+  row("default-layout", "layoutMode", ConfigValueKind.Text),
+  row("no-themes", "themeDisabled", ConfigValueKind.Boolean),
+  row("theme-upload", "themeUpload", ConfigValueKind.Boolean),
+  row("check-contrast", "themeAudit", ConfigValueKind.Boolean),
+  row("celebration", "celebration", ConfigValueKind.Boolean),
+  row("show-sources", "showSources", ConfigValueKind.Boolean),
+  row("dictation", "dictation", ConfigValueKind.Boolean),
+  row("print-answer-lines", "printAnswerLines", ConfigValueKind.Boolean),
+  row("print-type-hints", "printTypeHints", ConfigValueKind.Boolean),
+  row("safe-mode", "enableSafety", ConfigValueKind.Boolean),
+  row("mouse", "enableMouse", ConfigValueKind.Boolean),
+  row("no-keyboard", "disableKeys", ConfigValueKind.Boolean),
+  row("no-controls", "disableUI", ConfigValueKind.Boolean),
+  row("no-touch", "disableTouch", ConfigValueKind.Boolean),
+  row("change-hotkeys", "allowHotkeyMapping", ConfigValueKind.Boolean),
+  row("buttons", "buttons", ConfigValueKind.List),
+  row("answer-labels", "answerLabels", ConfigValueKind.Text),
+  row("metadata-icons", "metadataIcons", ConfigValueKind.Boolean),
+  row("question-type-hints", "questionTypeHints", ConfigValueKind.Boolean),
+  row("allow-no-idea", "allowNoIdea", ConfigValueKind.Boolean),
+  row("ask-confidence", "askConfidence", ConfigValueKind.Boolean),
+  row("question-numbers", "questionNumbers", ConfigValueKind.Boolean),
+  row("allow-input", "allowInput", ConfigValueKind.Boolean),
+  row("code-highlight", "codeHighlight", ConfigValueKind.Boolean),
+  row("allow-scripts", "allowScripts", ConfigValueKind.Boolean),
 
   // Timers.
-  row("DateCreation", "dateCreation", ConfigValueKind.Number),
-  row("Hotkeys", "hotkeys", ConfigValueKind.Pairs),
-  row("HideTimerGlobal", "hideTimerGlobal", ConfigValueKind.Boolean),
-  row("HideTimerQuestion", "hideTimerQuestion", ConfigValueKind.Boolean),
-  row("AllowTimerOnSections", "allowTimerOnSections", ConfigValueKind.Boolean),
-  row("TimerStrategy", "timerStrategy", ConfigValueKind.Text),
-  row("TimerSound", "timerSound", ConfigValueKind.Boolean),
-  row("DefaultTimer", "defaultTimer", ConfigValueKind.Number),
+  row("created", "dateCreation", ConfigValueKind.Number),
+  row("hotkeys", "hotkeys", ConfigValueKind.Pairs),
+  row("hide-quiz-timer", "hideTimerGlobal", ConfigValueKind.Boolean),
+  row("hide-question-timer", "hideTimerQuestion", ConfigValueKind.Boolean),
+  row("time-round-screens", "allowTimerOnSections", ConfigValueKind.Boolean),
+  row("timer-strategy", "timerStrategy", ConfigValueKind.Text),
+  row("timer-sound", "timerSound", ConfigValueKind.Boolean),
+  row("default-timer", "defaultTimer", ConfigValueKind.Number),
 
   // Media and files.
-  row("MediaAutoPlay", "mediaAutoPlay", ConfigValueKind.Boolean),
-  row(
-    "LoadExternalMediaAsIframe",
-    "loadExternalMediaAsIframe",
-    ConfigValueKind.Boolean,
-  ),
-  row("Url", "url", ConfigValueKind.Text),
-  row("LinkPrefixes", "linkPrefixes", ConfigValueKind.List),
-  row("MediaFormats", "mediaFormats", ConfigValueKind.List),
-  row("SubFolderMedia", "subFolderMedia", ConfigValueKind.Text),
-  row("SubFolderTheme", "subFolderTheme", ConfigValueKind.Text),
-  row("SubFolderQuestions", "subFolderQuestions", ConfigValueKind.Text),
-  row("Questions", "questions", ConfigValueKind.List),
-  row("BannerImage", "bannerImage", ConfigValueKind.Text),
-  row("Icon", "icon", ConfigValueKind.Text),
+  row("autoplay", "mediaAutoPlay", ConfigValueKind.Boolean),
+  row("embed-web-media", "loadExternalMediaAsIframe", ConfigValueKind.Boolean),
+  row("media-address", "url", ConfigValueKind.Text),
+  row("link-prefixes", "linkPrefixes", ConfigValueKind.List),
+  row("media-formats", "mediaFormats", ConfigValueKind.List),
+  row("media-folder", "subFolderMedia", ConfigValueKind.Text),
+  row("theme-folder", "subFolderTheme", ConfigValueKind.Text),
+  row("question-folder", "subFolderQuestions", ConfigValueKind.Text),
+  row("question-files", "questions", ConfigValueKind.List),
+  row("banner-image", "bannerImage", ConfigValueKind.Text),
+  row("icon", "icon", ConfigValueKind.Text),
 
   // Drawing and balancing a round.
-  row("Pool", "pool", ConfigValueKind.Number),
-  row("BalanceDifficulty", "balanceDifficulty", ConfigValueKind.Boolean),
+  row("pool", "pool", ConfigValueKind.Number),
+  row("balance-difficulty", "balanceDifficulty", ConfigValueKind.Boolean),
 
   // Points.
-  row("ScoringPreset", "scoringPreset", ConfigValueKind.Text),
-  row("NegativeMarking", "negativeMarking", ConfigValueKind.Number),
-  row("Streaks", "streaks", ConfigValueKind.Boolean),
+  row("scoring-preset", "scoringPreset", ConfigValueKind.Text),
+  row("negative-marking", "negativeMarking", ConfigValueKind.Number),
+  row("streaks", "streaks", ConfigValueKind.Boolean),
 
   // Play policy.
-  row("Restricted", "restricted", ConfigValueKind.Boolean),
-  row("Lifelines", "lifelines", ConfigValueKind.List),
-  row("Teams", "teams", ConfigValueKind.List),
-  row("QuizLimit", "quizLimit", ConfigValueKind.Duration),
-  row("RoundTimer", "roundTimer", ConfigValueKind.Duration),
-  row("RevealMode", "revealMode", ConfigValueKind.Text),
-  row("AllowReveal", "allowReveal", ConfigValueKind.Boolean),
-  row("Policy", "policy", ConfigValueKind.Text),
-  row("Grading", "grading", ConfigValueKind.Text),
+  row("restricted", "restricted", ConfigValueKind.Boolean),
+  row("lifelines", "lifelines", ConfigValueKind.List),
+  row("teams", "teams", ConfigValueKind.List),
+  row("quiz-time", "quizLimit", ConfigValueKind.Duration),
+  row("round-timer", "roundTimer", ConfigValueKind.Duration),
+  row("reveal-mode", "revealMode", ConfigValueKind.Text),
+  row("allow-reveal", "allowReveal", ConfigValueKind.Boolean),
+  row("policy", "policy", ConfigValueKind.Text),
+  row("grading", "grading", ConfigValueKind.Text),
 ] as const satisfies readonly ConfigHeaderRow[];
 
 /**
@@ -210,10 +172,6 @@ export const CONFIG_CODE_ONLY = [
   {
     key: "builtin",
     why: 'Prepared quiz data, not text. Use `load({ type: "inline", data })`.',
-  },
-  {
-    key: "forbidInlineLists",
-    why: "A parser option. The header is read while parsing, so it would arrive too late for its own file.",
   },
   {
     key: "id",
@@ -234,10 +192,6 @@ export const CONFIG_CODE_ONLY = [
     why: "Host controls are functions. Add them with `settings` in code.",
   },
   {
-    key: "symbols",
-    why: "A parser option. The file must be read before its own symbols are known.",
-  },
-  {
     key: "theme",
     why: "The `Theme` header names a theme folder or stylesheet.",
   },
@@ -248,49 +202,18 @@ export const CONFIG_CODE_ONLY = [
   },
 ] as const satisfies readonly CodeOnlyConfigRow[];
 
-/**
- * Old header names that fold into the setting that replaced them. Still read,
- * never written and never in the docs. An old file opens the same way.
- */
-export const CONFIG_DEPRECATED_NAMES: readonly string[] = [
-  "KeepQuestionOrder",
-  "KeepSectionOrder",
-  "KeepAnswerOrder",
-  "HidePointsOnAnswers",
-  "HideScoreOnAnswers",
-  "HotkeysForbidden",
-  "SyncPropertiesWithTranslations",
-  "ShowPropertiesWithoutDiversity",
-  "Toolbar",
-  "FilenamePattern",
-  "Filenames",
-  "AutoDiscoverQuestions",
-  "FileExtensions",
-];
-
 export const CONFIG_HEADER_NAMES: readonly string[] = CONFIG_HEADER_ROWS.map(
   (row) => row.attribute,
 );
 
-/** `maxscore`, `Max_Score` and `MaxScore` all point at `MaxPoints`. */
+/** `max-points`, `Max_Points` and `MaxPoints` are the same name. */
 export function normaliseConfigName(name: string): string {
   return name.replace(/[\s_-]/g, "").toLowerCase();
 }
 
-/** Old header name to its current one. `MaxScore` still opens the same door. */
-export const CONFIG_HEADER_ALIASES: Readonly<Record<string, string>> =
-  Object.fromEntries(
-    CONFIG_HEADER_ROWS.flatMap((row) =>
-      (row.aliases ?? []).map((alias) => [
-        normaliseConfigName(alias),
-        row.attribute,
-      ]),
-    ),
-  );
-
 function truthy(value: string): boolean {
   const text = value.trim().toLowerCase();
-  return text === "true" || text === "yes" || text === "on" || text === "1";
+  return text === "true" || text === "yes" || text === "on" || text === "ja";
 }
 
 function splitList(values: readonly string[]): string[] {
@@ -350,7 +273,11 @@ export function parseHeaderConfig(
         out[row.key] = truthy(values[0] ?? "");
         break;
       case ConfigValueKind.Number: {
-        const number = Number(values[0]);
+        // `default-timer => 30s` is a duration; the config counts seconds.
+        const number =
+          row.key === "defaultTimer"
+            ? (coerceDuration(values[0] ?? "") ?? NaN) / 1000
+            : Number(values[0]);
         if (Number.isFinite(number)) {
           out[row.key] = number;
         }
@@ -385,55 +312,5 @@ export function parseHeaderConfig(
     }
   }
 
-  // Old names, folded into the setting that replaced them.
-  if (truthy(valuesOf(header, "KeepQuestionOrder")[0] ?? "")) {
-    out["shuffleQuestions"] = false;
-  }
-  if (truthy(valuesOf(header, "KeepSectionOrder")[0] ?? "")) {
-    out["shuffleRounds"] = false;
-  }
-  // `KeepAnswerOrder` is gone: answers already stay put unless a question
-  // asks for `AnswersOrder => shuffle`.
-  if (
-    truthy(valuesOf(header, "HidePointsOnAnswers")[0] ?? "") ||
-    truthy(valuesOf(header, "HideScoreOnAnswers")[0] ?? "")
-  ) {
-    out["hidePoints"] = out["hidePoints"] === true ? true : "answers";
-  }
-  if (
-    out["syncAll"] === undefined &&
-    truthy(valuesOf(header, "SyncPropertiesWithTranslations")[0] ?? "")
-  ) {
-    out["syncAll"] = true;
-  }
-  const forbidden = splitList(valuesOf(header, "HotkeysForbidden"));
-  if (forbidden.length > 0) {
-    const hotkeys = {
-      ...(out["hotkeys"] as Record<string, unknown> | undefined),
-    };
-    for (const action of forbidden) {
-      hotkeys[action.toLowerCase()] = [];
-    }
-    out["hotkeys"] = hotkeys;
-  }
-  if (out["buttons"] === undefined) {
-    const oldToolbar = splitList(valuesOf(header, "Toolbar"));
-    if (oldToolbar.length > 0) {
-      out["buttons"] = oldToolbar;
-    }
-  }
-  if (out["questions"] === undefined) {
-    const names = splitList(valuesOf(header, "Filenames"));
-    if (names.length > 0) {
-      out["questions"] = names;
-    } else if (truthy(valuesOf(header, "AutoDiscoverQuestions")[0] ?? "")) {
-      const pattern =
-        (valuesOf(header, "FilenamePattern")[0] ?? "").trim() || "questions";
-      const extension =
-        splitList(valuesOf(header, "FileExtensions"))[0]?.replace(/^\./, "") ||
-        "trivia";
-      out["questions"] = [`${pattern}-*.${extension}`];
-    }
-  }
   return out;
 }

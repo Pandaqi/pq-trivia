@@ -10,14 +10,14 @@ import { Quiz } from "../../src/core/quiz/class";
 import { mountQuiz, type MountedQuiz } from "../../src/renderers/preact/mount";
 import { installDom, type TestDom } from "./dom";
 
-const TEXT = `Title => Escape test
-Seed => escape-test
-AllowHotkeyMapping => true
+const TEXT = `# Escape test
+seed => escape-test
+change-hotkeys => true
 
 ## Round one
 
-Question => Type your answer.
-Answers => Something
+### Type your answer.
+answers => Something
 `;
 
 /**
@@ -157,11 +157,23 @@ test("both language dropdowns work, and the interface choice survives a reload",
   const files = [
     {
       name: "quiz.en.trivia",
-      text: "Title => Two\n\n## Round\n\nQuestion => One\nAnswers => 1\n",
+      text: `# Two
+
+## Round
+
+### One
+answers => 1
+`,
     },
     {
       name: "quiz.nl.trivia",
-      text: "Title => Twee\n\n## Round\n\nQuestion => Een\nAnswers => 1\n",
+      text: `# Twee
+
+## Round
+
+### Een
+answers => 1
+`,
     },
   ];
   const selectors = (): HTMLSelectElement[] => [
@@ -248,7 +260,9 @@ test("a saved interface language beats the host default", async () => {
   const quiz = new Quiz({
     load: {
       type: "text",
-      text: "Question => Een\nAnswers => 1\n",
+      text: `### Een
+answers => 1
+`,
       file: "quiz.nl.trivia",
     },
     languageDefault: "NL",
@@ -272,7 +286,9 @@ test("a saved interface language beats the host default", async () => {
   const follow = new Quiz({
     load: {
       type: "text",
-      text: "Question => Een\nAnswers => 1\n",
+      text: `### Een
+answers => 1
+`,
       file: "quiz.nl.trivia",
     },
     languageDefault: "NL",

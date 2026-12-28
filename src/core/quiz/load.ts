@@ -113,8 +113,6 @@ export function createLoader(deps: LoaderDeps): Loader {
         ? { defaultPoints: config.defaultPoints }
         : {}),
       ...(language !== null ? { defaultLanguage: language } : {}),
-      ...(config.forbidInlineLists === true ? { forbidInlineLists: true } : {}),
-      ...(config.symbols !== undefined ? { symbols: config.symbols } : {}),
       ...(deps.pluginTypes().length === 0
         ? {}
         : { pluginTypes: deps.pluginTypes() }),

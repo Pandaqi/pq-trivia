@@ -2,6 +2,7 @@
  * Model checks. Cheap, pure, and pointed at the author's line numbers.
  */
 
+import { SYMBOLS } from "../syntax/symbols";
 import { countBlanks, parseInline } from "../format/inline";
 import {
   DiagnosticCodes,
@@ -14,7 +15,7 @@ import { insidePercent, parsePoint } from "../values/point";
 import { QuestionType, type QuestionModel } from "./question";
 import type { QuizModel } from "./quiz";
 
-const PAIR_SYMBOL = "~";
+const PAIR_SYMBOL = SYMBOLS.match;
 
 /** Numbers the way people write them, or NaN. Estimate only needs this much. */
 function numberOf(text: string): number {
@@ -335,7 +336,7 @@ export function validateQuestion(question: QuestionModel): Diagnostic[] {
         );
       }
       for (const text of mapped) {
-        const bucket = text.split("@")[1]?.trim();
+        const bucket = text.split(SYMBOLS.match)[1]?.trim();
         if (bucket === undefined || !question.buckets.includes(bucket)) {
           diagnostics.push(
             syntaxWarning(

@@ -18,55 +18,54 @@ import type { QuizPlan } from "../../src/core/plan/plan";
 import { createQuiz } from "../../src/core/quiz";
 import { ScreenKind } from "../../src/core/session/viewModel";
 
-const TEXT = `Title => Seed test
-Seed => night-one
-ShuffleQuestions => true
-ShuffleRounds => true
+const TEXT = `# Seed test
+seed => night-one
+shuffle-questions => true
+shuffle-rounds => true
 
 ## Alpha
 
-Question => Pick one.
-Type => Choice
-Answers => Alpha | Bravo | Charlie | Delta
-Correct => Bravo
-AnswersOrder => shuffle
+### Pick one.
+type => choice
+answers => Alpha | Bravo | Charlie | Delta
+correct => Bravo
+answers-order => shuffle
 
-Question => Put these in order.
-Type => Sort
-Answers => First | Second | Third | Fourth
+### Put these in order.
+type => sort
+answers => First | Second | Third | Fourth
 
-Question => Rank these.
-Type => Rank
-Answers => One | Two | Three | Four
+### Rank these.
+type => rank
+answers => One | Two | Three | Four
 
-Question => Which year?
-Type => Range
-Answers => 1989
-Range => 1
-Media => one.png
-Media => two.png
-MediaOrder => shuffle
+### Which year?
+type => range
+answers => 1989
+range => 1
+media-order => shuffle
+media => one.png | two.png
 
 ## Beta
 
-Question => Pick another.
-Type => Choice
-Answers => Echo | Foxtrot | Golf | Hotel
-Correct => Golf
-AnswersOrder => shuffle
+### Pick another.
+type => choice
+answers => Echo | Foxtrot | Golf | Hotel
+correct => Golf
+answers-order => shuffle
 
-Question => Type the city.
-Answers => Berlin
+### Type the city.
+answers => Berlin
 
-Question => A hint question.
-Answers => 42
-Type => Range
-Hint => It is a number.
+### A hint question.
+type => range
+answers => 42
+hint => It is a number.
 
-Question => Last one.
-Answers => Yes | No
-Type => Choice
-Correct => No
+### Last one.
+type => choice
+answers => Yes | No
+correct => No
 `;
 
 type LoadedQuiz = ReturnType<typeof createQuiz>;
@@ -162,7 +161,8 @@ describe("one seed, one quiz", () => {
   });
 
   test("no seed still means the same quiz every time", async () => {
-    const bare = TEXT.replace("Seed => night-one", "");
+    const bare = TEXT.replace(`seed => night-one
+`, "");
     const build = async () => {
       const quiz = createQuiz();
       await quiz.load({ type: "text", text: bare });

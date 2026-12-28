@@ -7,19 +7,17 @@ import {
 import { isManifest, parseManifest } from "../../src/core/quiz/manifest";
 import { createQuiz } from "../../src/core/quiz";
 
-const ONE = `
-Title => One
-Seed => a
+const ONE = `# One
+seed => a
 
-Question => First?
-Answers => Yes
+### First?
+answers => Yes
 `;
 
-const TWO = `
-## Second round
+const TWO = `## Second round
 
-Question => Second?
-Answers => Also yes
+### Second?
+answers => Also yes
 `;
 
 describe("pre-parsed input", () => {

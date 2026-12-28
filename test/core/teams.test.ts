@@ -12,14 +12,13 @@ import { planQuiz } from "../../src/core/plan/plan";
 import { defaultResponse, setOpenText } from "../../src/core/session/responses";
 
 const plan = planQuiz(
-  buildQuiz(`Quiz => Teams
-Syntax => 3
+  buildQuiz(`# Teams
 
-Question => Capital of France?
-Answers => Paris
+### Capital of France?
+answers => Paris
 
-Question => Capital of Spain?
-Answers => Madrid
+### Capital of Spain?
+answers => Madrid
 `),
 );
 

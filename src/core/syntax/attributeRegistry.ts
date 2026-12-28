@@ -11,12 +11,7 @@ import {
   AttributeType,
   type AttributeSpec,
 } from "./attributes";
-import {
-  CONFIG_DEPRECATED_NAMES,
-  CONFIG_HEADER_ALIASES,
-  CONFIG_HEADER_NAMES,
-  normaliseConfigName,
-} from "./configAttributes";
+import { CONFIG_HEADER_NAMES, normaliseConfigName } from "./configAttributes";
 
 type Row = readonly [
   key: string,
@@ -26,7 +21,7 @@ type Row = readonly [
 ];
 
 const ROWS: readonly Row[] = [
-  ["Question", ["Q"], AttributeType.List, AttributeGroup.Core],
+  ["Question", [], AttributeType.List, AttributeGroup.Core],
   ["Type", [], AttributeType.Enum, AttributeGroup.Core],
   ["Answers", ["Answer", "A"], AttributeType.List, AttributeGroup.Core],
   ["Correct", ["CorrectAnswer"], AttributeType.List, AttributeGroup.Core],
@@ -139,16 +134,10 @@ const META_HEADER_KEYS: readonly string[] = [
   "Image",
 ];
 
-/**
- * Header keys, plus every global setting a file may set for itself. The config
- * names are registered here so a `Grading =>` or `Include =>` line at the top
- * stays a setting instead of opening a question block.
- */
+/** Head keys: the facts of the work, plus every global setting. */
 export const HEADER_KEYS: readonly string[] = [
   ...META_HEADER_KEYS,
   ...CONFIG_HEADER_NAMES.filter((name) => !META_HEADER_KEYS.includes(name)),
-  // Old names still parse; `parseHeaderConfig` folds them into their successor.
-  ...CONFIG_DEPRECATED_NAMES,
 ];
 
 const BY_NAME = new Map<string, AttributeSpec>();
@@ -168,18 +157,10 @@ export function findAttribute(rawKey: string): AttributeSpec | undefined {
   return BY_NAME.get(rawKey.trim().toLowerCase());
 }
 
-/** Header attributes live in their own namespace: `Theme` means the theme there. */
+/** Head settings live in their own namespace: `theme` means the theme there. */
 export function findHeaderKey(rawKey: string): string | undefined {
-  const key = rawKey.trim().toLowerCase();
-  const exact = HEADER_KEYS.find(
-    (candidate) => candidate.toLowerCase() === key,
-  );
-  if (exact !== undefined) {
-    return exact;
-  }
-  // `MaxScore` was the old name. Old files keep their meaning, new files get
-  // the new word.
-  return CONFIG_HEADER_ALIASES[normaliseConfigName(rawKey)];
+  const key = normaliseConfigName(rawKey);
+  return HEADER_KEYS.find((name) => normaliseConfigName(name) === key);
 }
 
 export function attributeOrder(key: string): number {
@@ -231,7 +212,6 @@ export function nearestAttributeName(rawKey: string): string | undefined {
   const candidates = [
     ...ATTRIBUTES.flatMap((attribute) => [attribute.key, ...attribute.aliases]),
     ...HEADER_KEYS,
-    ...Object.keys(CONFIG_HEADER_ALIASES),
   ];
   for (const candidate of candidates) {
     const lower = candidate.toLowerCase();

@@ -7,13 +7,13 @@ import { Quiz } from "../../src/core/quiz/class";
 import { mountQuiz, type MountedQuiz } from "../../src/renderers/preact/mount";
 import { installDom, settleDom, type TestDom } from "./dom";
 
-const TEXT = `Title => Steps
-Seed => steps
+const TEXT = `# Steps
+seed => steps
 
-Question => Wait for it
-Media => clip.mp4
-Steps => media | question | answers
-Answers => One | Two | Three
+### Wait for it
+answers => One | Two | Three
+media => clip.mp4
+steps => media | question | answers
 `;
 
 /** Preact draws effects on a frame, so poll instead of guessing a delay. */

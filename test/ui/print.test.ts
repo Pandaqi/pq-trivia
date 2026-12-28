@@ -14,58 +14,59 @@ import { ScreenKind } from "../../src/core/session/viewModel";
 import { Quiz } from "../../src/renderers/preact/quiz";
 import { installDom, settleDom, type TestDom } from "./dom";
 
-const TEXT = `Title => Print options test
-Seed => print-options
-Policy => permissive
+const TEXT = `# Print options test
+seed => print-options
+policy => permissive
 
-Question => Mark the claims.
-Media => map.png { alt="A matrix of claims" }
-Answers => True | False
-Rows => The sky is blue | Water is dry
-Correct => True | False
-Type => Matrix
+### Mark the claims.
+type => matrix
+answers => True | False
+correct => True | False
+rows => The sky is blue | Water is dry
+media => map.png { alt="A matrix of claims" }
 
-Question => Label the door.
-Media => map.png { alt="A diagram of a door" }
-Answers => Handle | Hinge
-Targets => Handle spot @ 30,50 | Hinge spot @ 70,50
-Correct => Handle @ Handle spot | Hinge @ Hinge spot
-Type => Diagram
+### Label the door.
+type => diagram
+answers => Handle | Hinge
+correct => Handle :: Handle spot | Hinge :: Hinge spot
+targets => Handle spot @ 30,50 | Hinge spot @ 70,50
+media => map.png { alt="A diagram of a door" }
 
-Question => Put the fruit and veg away.
-Media => map.png { alt="A fruit and vegetable diagram" }
-Answers => Apple | Carrot
-Buckets => Fruit | Vegetable
-Correct => Apple @ Fruit | Carrot @ Vegetable
-Type => Classification
+### Put the fruit and veg away.
+type => classification
+answers => Apple | Carrot
+correct => Apple :: Fruit | Carrot :: Vegetable
+buckets => Fruit | Vegetable
+media => map.png { alt="A fruit and vegetable diagram" }
 
-Question => Which one is not a planet?
-Media => map.png { alt="A diagram of the planets" }
-Answers => Mars | Venus | Pluto
-Type => OddOneOut
-Correct => Pluto
+### Which one is not a planet?
+type => odd-one-out
+answers => Mars | Venus | Pluto
+correct => Pluto
+media => map.png { alt="A diagram of the planets" }
 
-Question => Rank these.
-Media => map.png { alt="A ranking diagram" }
-Answers => One | Two | Three
-Type => Rank
+### Rank these.
+type => rank
+answers => One | Two | Three
+media => map.png { alt="A ranking diagram" }
 
-Question => Sort these.
-Media => map.png { alt="A sorting diagram" }
-Answers => Ant | Dog | Whale
-Type => Sort
+### Sort these.
+type => sort
+answers => Ant | Dog | Whale
+media => map.png { alt="A sorting diagram" }
 
-Question => Name the band and the singer.
-Media => map.png { alt="A band diagram" }
-Parts => open: Band: 2 | open: Singer: 1
-Answers => The Beatles || Paul McCartney
-Type => Parts
+### Name the band and the singer.
+type => parts
+answers => The Beatles
+answers => Paul McCartney
+parts => open :: Band :: 2 | open :: Singer :: 1
+media => map.png { alt="A band diagram" }
 
-Question => Pick a colour.
-Answers => Red | Green | Blue
-Type => Choice
-Correct => Green
-AnswersOrder => shuffle
+### Pick a colour.
+type => choice
+answers => Red | Green | Blue
+correct => Green
+answers-order => shuffle
 `;
 
 let dom: TestDom;

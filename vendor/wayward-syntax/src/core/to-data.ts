@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { findKey, walk } from "./keys.ts";
 import { split, unescape } from "./text.ts";
 import { infer, read } from "./values.ts";

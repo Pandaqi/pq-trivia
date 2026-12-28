@@ -3,17 +3,16 @@ import { nearDuplicates } from "../../src/core/content/duplicates";
 import { DiagnosticSeverity } from "../../src/core/syntax/diagnostics";
 import { buildQuiz } from "../../src/core/model/quiz";
 
-const questions = buildQuiz(`Quiz => Doubles
-Syntax => 3
+const questions = buildQuiz(`# Doubles
 
-Question => Who wrote the song Hey Jude for the Beatles?
-Answers => Paul McCartney
+### Who wrote the song Hey Jude for the Beatles?
+answers => Paul McCartney
 
-Question => Who wrote the song "Hey Jude" for The Beatles?
-Answers => McCartney
+### Who wrote the song "Hey Jude" for The Beatles?
+answers => McCartney
 
-Question => What is the capital city of Portugal today?
-Answers => Lisbon
+### What is the capital city of Portugal today?
+answers => Lisbon
 `).questions;
 
 describe("near duplicates", () => {
@@ -40,24 +39,23 @@ describe("near duplicates", () => {
   });
 
   test("parsing a file says nothing about it", () => {
-    const parsed = buildQuiz(`Quiz => Doubles
-Syntax => 3
+    const parsed = buildQuiz(`# Doubles
 
-Question => Who wrote the song Hey Jude for the Beatles?
-Answers => Paul McCartney
+### Who wrote the song Hey Jude for the Beatles?
+answers => Paul McCartney
 
-Question => Who wrote the song "Hey Jude" for The Beatles?
-Answers => McCartney
+### Who wrote the song "Hey Jude" for The Beatles?
+answers => McCartney
 `);
     expect(parsed.diagnostics).toEqual([]);
   });
 
   test("a short answer is not a duplicate of anything", () => {
-    const short = buildQuiz(`Question => 1969
-Answers => 1969
+    const short = buildQuiz(`### 1969
+answers => 1969
 
-Question => 1970
-Answers => 1970
+### 1970
+answers => 1970
 `).questions;
     expect(nearDuplicates(short)).toEqual([]);
   });

@@ -39,14 +39,15 @@ describe("theme settings", () => {
 
   test("colour schemes read a named block", () => {
     const settings = parseThemeSettings(
-      [
-        "Label => Schemes",
-        "### ColorScheme night",
-        "Light => #eeeeee",
-        "Dark => #111111",
-        "Background => #000000",
-        "Text => #ffffff",
-      ].join("\n"),
+      `### 
+Label => Schemes
+
+### ColorScheme night
+background => #000000
+Light => #eeeeee
+Dark => #111111
+Text => #ffffff
+`,
     );
     expect(settings.schemes["night"]).toEqual({
       light: "#eeeeee",

@@ -1,11 +1,13 @@
 /**
  * Multi-part questions, and the answer groups they share with cloze.
  *
- * `Parts => open: Band: 2 | number: Year` is one part per `|`. The kind says
+ * `parts => open :: Band :: 2 | number :: Year` is one part per `|`. The kind says
  * how it is graded, the label is what the player sees, and the optional number
  * is that part's share of the points. Without a number the score is split
  * evenly, which is what most authors want.
  */
+
+import { SYMBOLS } from "../syntax/symbols";
 
 export enum PartKind {
   Open = "open",
@@ -21,9 +23,9 @@ export interface QuestionPart {
 
 export const PART_KINDS: readonly PartKind[] = [PartKind.Open, PartKind.Number];
 
-/** `open: Band: 2`. The label may contain colons; the number may not. */
+/** `open :: Band :: 2`. Kind and number may be left out. */
 export function parsePart(text: string): QuestionPart | null {
-  const pieces = text.split(":").map((piece) => piece.trim());
+  const pieces = text.split(SYMBOLS.match).map((piece) => piece.trim());
   const head = pieces[0] ?? "";
   const kind = PART_KINDS.includes(head as PartKind)
     ? (head as PartKind)
@@ -32,7 +34,7 @@ export function parsePart(text: string): QuestionPart | null {
   const tail = rest[rest.length - 1];
   const points = rest.length > 1 && tail !== undefined ? Number(tail) : NaN;
   const withPoints = Number.isFinite(points);
-  const label = (withPoints ? rest.slice(0, -1) : rest).join(":").trim();
+  const label = (withPoints ? rest.slice(0, -1) : rest).join(` ${SYMBOLS.match} `).trim();
   if (label.length === 0) {
     return null;
   }
@@ -57,8 +59,8 @@ export function parseParts(values: readonly string[]): QuestionPart[] {
 }
 
 /**
- * `Answers => 1969|1969 AD || Apollo 11` groups answers per blank or part.
- * The parser leaves an empty entry where `||` sits, and that is the separator.
+ * Each line of `answers` is a blank or a part. The parser puts an empty entry
+ * between lines, and that is the separator.
  */
 export function groupedAnswers(texts: readonly string[]): string[][] {
   const groups: string[][] = [];

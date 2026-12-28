@@ -23,30 +23,29 @@ import { ScreenKind } from "../../src/core/session/viewModel";
 import { MemoryStorage } from "../../src/core/session/storage";
 import { createQuiz } from "../../src/core/quiz";
 
-const TEXT = `
-Title => Export Test
-Description => One of each.
-Seed => export-seed
+const TEXT = `# Export Test
+summary => One of each.
+seed => export-seed
 
 ## Round one
 
-Question => Which <script>alert(1)</script> is safe?
-Answers => A | B | C
-Type => Choice
-Correct => B
-Category => Safety
-Score => 2
+### Which <script>alert(1)</script> is safe?
+type => choice
+answers => A | B | C
+correct => B
+category => Safety
+points => 2
 
-Question => Name two colours.
-Answers => Red | Blue
-Type => List
-Score => 2
-Scoring => partial
+### Name two colours.
+type => list
+answers => Red | Blue
+points => 2
+scoring => partial
 
-Question => Match.
-Answers => Moon ~ Night | Sun ~ Day
-Type => Match
-Score => 2
+### Match.
+type => match
+answers => Moon :: Night | Sun :: Day
+points => 2
 `;
 
 const quiz = buildQuiz(TEXT);
@@ -56,11 +55,21 @@ describe("includes", () => {
   const files = new Map([
     [
       "parts/music.trivia",
-      `## Music\n\nQuestion => First band?\nAnswers => The Beatles`,
+      `## Music
+
+### First band?
+answers => The Beatles
+`,
     ],
     [
       "parts/shared.trivia",
-      `Quiz => Should not win\n\n## Bonus\n\nQuestion => Bonus question?\nAnswers => Yes`,
+      `# Should not win
+
+## Bonus
+
+### Bonus question?
+answers => Yes
+`,
     ],
   ]);
 
@@ -70,7 +79,8 @@ describe("includes", () => {
       files,
     );
     expect(result.problems).toEqual([]);
-    expect(result.text).toContain("Question => First band?");
+    expect(result.text).toContain(`### First band?
+`);
     expect(result.files).toContain("parts/music.trivia");
   });
 
@@ -79,7 +89,8 @@ describe("includes", () => {
       { name: "main.trivia", text: "Include => parts/shared.trivia#Bonus" },
       files,
     );
-    expect(result.text).toContain("Question => Bonus question?");
+    expect(result.text).toContain(`### Bonus question?
+`);
     expect(result.text).not.toContain("Should not win");
     expect(result.text).not.toContain("## Music");
   });
