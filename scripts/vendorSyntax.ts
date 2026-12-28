@@ -56,5 +56,9 @@ if (import.meta.main) {
     console.log(good ? "vendor/wayward-syntax is in step." : "Run: bun run scripts/vendorSyntax.ts");
     process.exit(good ? 0 : 1);
   }
-  if (existsSync(SOURCE)) await copy();
+  if (!existsSync(SOURCE)) process.exit(0);
+  await copy();
+  // The installed copy is a copy: keep it in step too.
+  const installed = join(ROOT, "node_modules", "@thewaywardmelody", "wayward-syntax");
+  if (existsSync(installed)) await cp(TARGET, installed, { recursive: true, force: true });
 }
