@@ -40,7 +40,7 @@ export function persistState(
 /** Milliseconds since the first question. Null before the quiz starts. */
 export function elapsedOf(
   state: SessionState,
-  now: number = Date.now(),
+  now: number,
 ): number | null {
   return state.startedAt === null ? null : Math.max(0, now - state.startedAt);
 }
@@ -49,7 +49,7 @@ export function elapsedOf(
 export function quizRemainingOf(
   state: SessionState,
   limit: number | undefined,
-  now: number = Date.now(),
+  now: number,
 ): number | null {
   if (limit === undefined || limit <= 0 || state.startedAt === null) {
     return null;
@@ -61,7 +61,7 @@ export function quizRemainingOf(
 export function roundRemainingOf(
   plan: QuizPlan | null,
   state: SessionState,
-  now: number = Date.now(),
+  now: number,
 ): number | null {
   if (plan === null || state.roundStartedAt === null) {
     return null;

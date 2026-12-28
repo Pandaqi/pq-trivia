@@ -63,3 +63,6 @@ export * from "../core/session/viewModel";
 export * from "../core/export/embedded";
 export * from "../core/export/json";
 export * from "../core/quiz/manifest";
+
+// the facts every tool gives
+export * from "../core/describe";

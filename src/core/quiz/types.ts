@@ -1,5 +1,6 @@
 /** Public quiz types. The API is a promise; these are its words. */
 
+import type { Clock } from "../clock";
 import {
   CONFIG_CODE_ONLY,
   CONFIG_HEADER_ROWS,
@@ -463,6 +464,8 @@ export interface CreateQuizOptions {
   readonly version?: string;
   /** Swap the parser, for example for `createWorkerParser()`. */
   readonly parseText?: ParseHook;
+  /** What time it is. Defaults to the system clock. */
+  readonly clock?: Clock;
 }
 
 export interface QuizInternals {

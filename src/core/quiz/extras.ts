@@ -3,6 +3,7 @@
  * results and saved attempts. Split out so the player factory stays readable.
  */
 
+import type { Clock } from "../clock";
 import type { GradeReport, ReportOptions } from "../grading/report";
 import type {
   CustomQuestionType,
@@ -48,6 +49,7 @@ import type {
 } from "./types";
 
 export interface ExtrasContext {
+  readonly now: Clock;
   readonly state: () => SessionState;
   readonly plan: () => QuizPlan | null;
   readonly apply: (state: SessionState) => void;
@@ -123,7 +125,7 @@ export function createExtras(ctx: ExtrasContext): Extras {
       sessionReducer(
         ctx.state(),
         { type: "reveal", questionId: current.id },
-        Date.now(),
+        ctx.now(),
       ),
     );
     return true;
@@ -152,7 +154,7 @@ export function createExtras(ctx: ExtrasContext): Extras {
     if (total === 0 || ctx.state().step >= total - 1) {
       return false;
     }
-    ctx.apply(sessionReducer(ctx.state(), { type: "step/next" }, Date.now()));
+    ctx.apply(sessionReducer(ctx.state(), { type: "step/next" }, ctx.now()));
     return true;
   };
 
@@ -171,7 +173,7 @@ export function createExtras(ctx: ExtrasContext): Extras {
         sessionReducer(
           ctx.state(),
           { type: "hide", questionId: current.id },
-          Date.now(),
+          ctx.now(),
         ),
       );
       return true;
@@ -192,7 +194,7 @@ export function createExtras(ctx: ExtrasContext): Extras {
       sessionReducer(
         ctx.state(),
         { type: "hint/reveal", questionId: current.id },
-        Date.now(),
+        ctx.now(),
       ),
     );
     ctx.emitter.emit("hint:reveal", {
@@ -211,13 +213,13 @@ export function createExtras(ctx: ExtrasContext): Extras {
       sessionReducer(
         ctx.state(),
         { type: "timer/expire", questionId: current.id },
-        Date.now(),
+        ctx.now(),
       ),
     );
     ctx.emitter.emit("timer:expire", { id: current.id });
   };
 
-  const timerRemaining = (now: number = Date.now()): number | null => {
+  const timerRemaining = (now: number = ctx.now()): number | null => {
     const timer = ctx.state().timer;
     return timer === null ? null : remainingOf(timer, now);
   };
@@ -228,7 +230,7 @@ export function createExtras(ctx: ExtrasContext): Extras {
       return false;
     }
     ctx.apply(
-      sessionReducer(ctx.state(), { type: "results/show", report }, Date.now()),
+      sessionReducer(ctx.state(), { type: "results/show", report }, ctx.now()),
     );
     ctx.emitter.emit("grade:ready", { report });
     return true;
@@ -265,7 +267,7 @@ export function createExtras(ctx: ExtrasContext): Extras {
           startedAt: ctx.state().startedAt,
           endedAt: null,
         },
-        Date.now(),
+        ctx.now(),
       ),
     );
     return ids.size;
@@ -295,7 +297,7 @@ export function createExtras(ctx: ExtrasContext): Extras {
             ? {}
             : { mediaPlays: record.mediaPlays }),
         },
-        Date.now(),
+        ctx.now(),
       ),
     );
     return true;
@@ -349,7 +351,7 @@ export function createExtras(ctx: ExtrasContext): Extras {
       sessionReducer(
         state,
         { type: "lifeline/use", questionId: question.id, lifeline },
-        Date.now(),
+        ctx.now(),
       ),
     );
     if (lifeline === Lifeline.ExtraTime) {
@@ -361,7 +363,7 @@ export function createExtras(ctx: ExtrasContext): Extras {
             questionId: question.id,
             ms: EXTRA_TIME_MS,
           },
-          Date.now(),
+          ctx.now(),
         ),
       );
     }
@@ -372,7 +374,7 @@ export function createExtras(ctx: ExtrasContext): Extras {
     if (ctx.state().undo === null) {
       return false;
     }
-    ctx.apply(sessionReducer(ctx.state(), { type: "undo" }, Date.now()));
+    ctx.apply(sessionReducer(ctx.state(), { type: "undo" }, ctx.now()));
     return true;
   };
 
@@ -462,10 +464,10 @@ export function createExtras(ctx: ExtrasContext): Extras {
     canUndo: () => ctx.state().undo !== null,
     presenterNotes: (questionId) =>
       presenterNotesOf(ctx.plan(), ctx.state(), questionId),
-    elapsed: (now) => elapsedOf(ctx.state(), now),
-    quizRemaining: (now) =>
+    elapsed: (now = ctx.now()) => elapsedOf(ctx.state(), now),
+    quizRemaining: (now = ctx.now()) =>
       quizRemainingOf(ctx.state(), ctx.config().quizLimit, now),
-    roundRemaining: (now) => roundRemainingOf(ctx.plan(), ctx.state(), now),
+    roundRemaining: (now = ctx.now()) => roundRemainingOf(ctx.plan(), ctx.state(), now),
     standings: () => standingsOf(ctx.plan(), ctx.state(), ctx.reportOptions()),
     configure,
     registerQuestionType,

@@ -5,6 +5,7 @@
  * factory stays about wiring, and so one file owns "where am I".
  */
 
+import type { Clock } from "../clock";
 import { questionMaxScore } from "../model/question";
 import type { Emitter } from "../session/events";
 import {
@@ -22,6 +23,7 @@ import { InteractivePolicy, nextCheck } from "../session/policies";
 import type { NavResult, QuizApi, QuizConfig, QuizEventMap } from "./types";
 
 export interface NavigationDeps {
+  readonly now: Clock;
   readonly state: () => SessionState;
   readonly config: () => QuizConfig;
   readonly apply: (state: SessionState) => void;
@@ -64,7 +66,7 @@ export function createNavigation(deps: NavigationDeps): Navigation {
     if (deps.config().restricted === true && index < state.index) {
       return { ok: false, reason: "blocked" };
     }
-    deps.apply(sessionReducer(state, { type: "nav/goTo", index }, Date.now()));
+    deps.apply(sessionReducer(state, { type: "nav/goTo", index }, deps.now()));
     deps.autoReveal();
     return { ok: true };
   };
@@ -85,7 +87,7 @@ export function createNavigation(deps: NavigationDeps): Navigation {
       if (check.blocked) {
         return { ok: false, reason: "blocked" };
       }
-      deps.apply(sessionReducer(state, { type: "nav/next" }, Date.now()));
+      deps.apply(sessionReducer(state, { type: "nav/next" }, deps.now()));
       deps.autoReveal();
       return { ok: true };
     },
@@ -98,7 +100,7 @@ export function createNavigation(deps: NavigationDeps): Navigation {
       if (deps.config().restricted === true) {
         return { ok: false, reason: "blocked" };
       }
-      deps.apply(sessionReducer(state, { type: "nav/prev" }, Date.now()));
+      deps.apply(sessionReducer(state, { type: "nav/prev" }, deps.now()));
       deps.autoReveal();
       return { ok: true };
     },
@@ -172,7 +174,7 @@ export function createNavigation(deps: NavigationDeps): Navigation {
               ? { keepResponses: true }
               : {}),
           },
-          Date.now(),
+          deps.now(),
         ),
       );
     },
@@ -182,7 +184,7 @@ export function createNavigation(deps: NavigationDeps): Navigation {
         return false;
       }
       deps.apply(
-        sessionReducer(deps.state(), { type: "mode/set", mode }, Date.now()),
+        sessionReducer(deps.state(), { type: "mode/set", mode }, deps.now()),
       );
       deps.emitter.emit("mode:change", { mode });
       return true;
@@ -193,7 +195,7 @@ export function createNavigation(deps: NavigationDeps): Navigation {
         sessionReducer(
           deps.state(),
           { type: "interactive/set", interactive },
-          Date.now(),
+          deps.now(),
         ),
       );
     },
@@ -203,7 +205,7 @@ export function createNavigation(deps: NavigationDeps): Navigation {
         sessionReducer(
           deps.state(),
           { type: "response/set", questionId, response },
-          Date.now(),
+          deps.now(),
         ),
       );
       deps.emitter.emit("response:change", { id: questionId, response });
@@ -216,7 +218,7 @@ export function createNavigation(deps: NavigationDeps): Navigation {
         sessionReducer(
           deps.state(),
           { type: "confidence/set", questionId, level },
-          Date.now(),
+          deps.now(),
         ),
       );
     },
@@ -235,7 +237,7 @@ export function createNavigation(deps: NavigationDeps): Navigation {
               questionId,
               response: defaultResponse(question),
             },
-            Date.now(),
+            deps.now(),
           ),
         );
       }
@@ -243,7 +245,7 @@ export function createNavigation(deps: NavigationDeps): Navigation {
         sessionReducer(
           deps.state(),
           { type: "noidea/set", questionId, value },
-          Date.now(),
+          deps.now(),
         ),
       );
     },
@@ -262,7 +264,7 @@ export function createNavigation(deps: NavigationDeps): Navigation {
         sessionReducer(
           deps.state(),
           { type: "wager/set", questionId, value: Math.min(value, max) },
-          Date.now(),
+          deps.now(),
         ),
       );
     },

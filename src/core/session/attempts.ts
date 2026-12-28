@@ -5,6 +5,7 @@
  * Both read the same record, and the record has a schema version.
  */
 
+import { systemClock, type Clock } from "../clock";
 import type { GradeReport } from "../grading/report";
 import type { Confidence, ResponseMap } from "./responses";
 import type { UndoStep } from "../grading/aids";
@@ -23,6 +24,7 @@ export interface TimerApi {
 }
 
 export interface JournalOptions {
+  readonly clock?: Clock;
   /** Coalesce writes. Zero writes immediately. */
   readonly debounceMs?: number;
   /** Injected, because core has no timers of its own. */
@@ -167,7 +169,7 @@ export function saveAttempt(
       startedAt: state.startedAt,
       endedAt: state.endedAt,
       report: state.report,
-      savedAt: Date.now(),
+      savedAt: journal.now(),
       confidence: state.confidence,
       wagers: state.wagers,
       noIdea: state.noIdea,
@@ -195,6 +197,10 @@ export class AttemptJournal {
     this.#options = options;
   }
 
+  now(): number {
+    return (this.#options.clock ?? systemClock)();
+  }
+
   get quizKey(): string {
     return this.#quizKey;
   }
@@ -202,7 +208,7 @@ export class AttemptJournal {
   /** Newest attempt that is neither finished nor a day old. */
   async resumable(): Promise<AttemptRecord | null> {
     const all = await this.history();
-    const cutoff = Date.now() - ATTEMPT_MAX_AGE_MS;
+    const cutoff = this.now() - ATTEMPT_MAX_AGE_MS;
     for (const entry of all) {
       if (entry.status === SessionStatus.Finished) {
         continue;

@@ -4,6 +4,7 @@
  * Same reducer, same events, no DOM. A headless frontend, a CLI or a test all
  * use this. The Preact player is one consumer of it.
  */
+import { systemClock } from "../clock";
 import { parseQuiz, type QuizModel } from "../model/quiz";
 import { planQuiz, type PlanOptions } from "../plan/plan";
 import { createExports } from "../export/api";
@@ -61,6 +62,7 @@ import type {
 export function createQuiz(options: CreateQuizOptions = {}): QuizApi {
   // Three layers: the file's header, the host's options, then live changes.
   // Later layers win, so code always overrules a `.trivia` file.
+  const clock = options.clock ?? systemClock;
   const baseConfig: QuizConfig = { ...options.config };
   let fileConfig: QuizConfig = {};
   let liveConfig: QuizConfig = {};
@@ -168,7 +170,7 @@ export function createQuiz(options: CreateQuizOptions = {}): QuizApi {
         sessionReducer(
           state,
           { type: "reveal", questionId: question.id },
-          Date.now(),
+          clock(),
         ),
       );
     }
@@ -201,7 +203,7 @@ export function createQuiz(options: CreateQuizOptions = {}): QuizApi {
       sessionReducer(
         state,
         { type: "plan/replace", plan: next.plan },
-        Date.now(),
+        clock(),
       ),
     );
   }
@@ -229,7 +231,7 @@ export function createQuiz(options: CreateQuizOptions = {}): QuizApi {
       sessionReducer(
         state,
         { type: "plan/replace", plan: flow.plan },
-        Date.now(),
+        clock(),
       ),
     );
   }
@@ -343,11 +345,12 @@ export function createQuiz(options: CreateQuizOptions = {}): QuizApi {
       sessionReducer(
         state,
         { type: "plan/replace", plan: flow.plan },
-        Date.now(),
+        clock(),
       ),
     );
   }
   const navigation = createNavigation({
+    now: clock,
     state: () => state,
     config: () => config,
     apply: (next) => apply(next),
@@ -356,6 +359,7 @@ export function createQuiz(options: CreateQuizOptions = {}): QuizApi {
     replan,
   });
   const extras = createExtras({
+    now: clock,
     state: () => state,
     plan: () => state.plan,
     apply: (next) => apply(next),
@@ -449,7 +453,7 @@ export function createQuiz(options: CreateQuizOptions = {}): QuizApi {
         sessionReducer(
           state,
           { type: "load/failure", diagnostics },
-          Date.now(),
+          clock(),
         ),
       );
     },
