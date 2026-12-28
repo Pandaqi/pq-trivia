@@ -1,0 +1,19 @@
+{
+  "name": "@thewaywardmelody/wayward-syntax",
+  "version": "0.1.0",
+  "type": "module",
+  "sideEffects": false,
+  "description": "One plain-text grammar for every tool.",
+  "license": "MIT",
+  "exports": {
+    ".": "./src/entries/core.ts",
+    "./engine": "./src/entries/engine.ts",
+    "./schemas": "./src/entries/schemas.ts",
+    "./quiz": "./src/modules/schemas/play/quiz.ts"
+  },
+  "files": ["src"],
+  "scripts": {
+    "test": "bun test",
+    "check": "bun check -p tsconfig.json"
+  }
+}
