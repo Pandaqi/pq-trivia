@@ -391,7 +391,7 @@ export function QuizApp({
     if (quiz.locked()) {
       return (
         <div
-          class="pq-trivia"
+          class="pq-quiz"
           ref={root}
           data-pq-screen="locked"
           data-pq-layout={layoutMode}
@@ -406,7 +406,7 @@ export function QuizApp({
         : quiz.t("noQuiz");
     return (
       <UiContext.Provider value={t}>
-        <div class="pq-trivia" ref={root} data-pq-layout={layoutMode}>
+        <div class="pq-quiz" ref={root} data-pq-layout={layoutMode}>
           <MessageScreen title={title} messages={quiz.diagnostics()} />
         </div>
       </UiContext.Provider>
@@ -443,7 +443,7 @@ export function QuizApp({
 
   return (
     <div
-      class="pq-trivia"
+      class="pq-quiz"
       ref={root}
       data-pq-screen={screen.kind}
       data-pq-layout={layoutMode}

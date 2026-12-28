@@ -32,7 +32,7 @@ const STEADY = 0.004;
  * Three passes land on a size that no longer moves.
  */
 function fitStage(stage: HTMLElement, host: HTMLElement): void {
-  const quiz = host.querySelector<HTMLElement>(".pq-trivia");
+  const quiz = host.querySelector<HTMLElement>(".pq-quiz");
   if (quiz === null) {
     return;
   }

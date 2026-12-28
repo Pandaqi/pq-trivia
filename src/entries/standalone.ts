@@ -127,7 +127,7 @@ function liveTarget(): HTMLElement | null {
   }
   if (liveHost === null) {
     liveHost = document.createElement("div");
-    liveHost.className = "pq-trivia";
+    liveHost.className = "pq-quiz";
     quizHost.after(liveHost);
   }
   quizHost.hidden = true;

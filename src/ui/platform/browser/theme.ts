@@ -338,7 +338,7 @@ export async function themeAudit(
       ? options.root
       : typeof document === "undefined"
         ? null
-        : document.querySelector<HTMLElement>(".pq-trivia");
+        : document.querySelector<HTMLElement>(".pq-quiz");
   const issues: ThemeIssue[] = (options.warnings ?? themeWarnings(host)).map(
     (pair) => ({ kind: "contrast", ...pair }),
   );
@@ -383,7 +383,7 @@ export function themeWarnings(
   if (typeof document === "undefined") {
     return [];
   }
-  const host = root ?? document.querySelector<HTMLElement>(".pq-trivia");
+  const host = root ?? document.querySelector<HTMLElement>(".pq-quiz");
   if (host === null) {
     return [];
   }

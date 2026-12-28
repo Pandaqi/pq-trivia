@@ -8,7 +8,7 @@
   --pq-answer-size: clamp(1.4rem, 2.6vw, 2.2rem);
 }
 
-.pq-trivia {
+.pq-quiz {
   font-size: 1.15rem;
 }
 
@@ -47,7 +47,7 @@
     --pq-answer-size: 18pt;
   }
 
-  .pq-trivia {
+  .pq-quiz {
     font-size: 15pt;
   }
 }

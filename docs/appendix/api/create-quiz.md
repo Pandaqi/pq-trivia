@@ -348,7 +348,7 @@ setTheme(await themeFromFiles(Array.from(input.files ?? []))); // stays local
 ```
 
 `getTheme()` and `subscribeTheme(fn)` read the active theme. A theme applies
-tokens, fonts and one background per question to `.pq-trivia`.
+tokens, fonts and one background per question to `.pq-quiz`.
 
 ## Destroy
 

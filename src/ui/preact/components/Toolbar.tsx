@@ -81,7 +81,7 @@ export function Toolbar({ quiz, screen, onNext }: ToolbarProps): JSX.Element {
   const hasRounds = (plan?.rounds.length ?? 0) > 0;
 
   const run = (action: ToolbarAction, element: HTMLElement): void => {
-    const root = element.closest<HTMLElement>(".pq-trivia");
+    const root = element.closest<HTMLElement>(".pq-quiz");
     switch (action.id) {
       case "next":
         if (onNext !== undefined) {
