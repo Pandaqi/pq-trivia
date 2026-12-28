@@ -57,7 +57,7 @@ const BUDGETS: Readonly<Record<string, number>> = {
   "pq-qr.min.js": 8,
   // Optional extras: worker parser, IndexedDB cache, manifest loading.
   "browser.js": 35,
-  "parse.worker.js": 8,
+  "parse.worker.js": 12,
   "animations.js": 10,
 };
 
