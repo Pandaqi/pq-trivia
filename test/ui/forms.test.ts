@@ -8,7 +8,7 @@ import {
   connectPair,
   moveItem,
   placeItem,
-} from "../../src/renderers/forms/drag";
+} from "../../src/ui/forms/drag";
 
 describe("moveItem", () => {
   test("moves an item and keeps the rest in order", () => {

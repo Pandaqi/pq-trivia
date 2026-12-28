@@ -2,7 +2,7 @@
  * One sentence per attribute, for docs and the wizard.
  *
  * Not imported by the parser or the player. The core bundle stays small, and
- * `bun run cli/index.ts docs` prints the reference from this plus the registry.
+ * `bun run src/cli/index.ts docs` prints the reference from this plus the registry.
  */
 
 export const ATTRIBUTE_DESCRIPTIONS: Readonly<Record<string, string>> = {

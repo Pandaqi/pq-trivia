@@ -5,7 +5,7 @@ import { useEffect, useState } from "preact/hooks";
 import { QuestionType } from "../../core/model/question";
 import { pluralKey } from "../../core/values/marks";
 import type { Translate } from "../../i18n/types";
-import { useT } from "../../renderers/preact/i18n";
+import { useT } from "../../ui/preact/i18n";
 import type { Response } from "../../core/session/responses";
 import type { PlayerRoom } from "../player";
 import {

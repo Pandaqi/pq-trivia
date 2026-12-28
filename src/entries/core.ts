@@ -65,4 +65,4 @@ export * from "../core/export/json";
 export * from "../core/quiz/manifest";
 
 // the facts every tool gives
-export * from "../core/describe";
+export * from "../core/model/describe";

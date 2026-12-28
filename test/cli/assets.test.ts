@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { checkAssets } from "../../cli/assets";
+import { checkAssets } from "../../src/cli/assets";
 import { buildQuiz } from "../../src/core/model/quiz";
 
 let folder = "";
@@ -108,7 +108,7 @@ async function runValidate(file: string): Promise<{
   readonly output: string;
 }> {
   const child = Bun.spawn({
-    cmd: [process.execPath, "cli/index.ts", "validate", file, "--assets"],
+    cmd: [process.execPath, "src/cli/index.ts", "validate", file, "--assets"],
     cwd: join(import.meta.dir, "..", ".."),
     stdout: "pipe",
     stderr: "pipe",

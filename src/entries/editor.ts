@@ -19,7 +19,7 @@ import {
   type PreviewInstance,
   type PreviewPlace,
 } from "../editor";
-import { downloadText, fileSlug } from "../platform/browser/download";
+import { downloadText, fileSlug } from "../ui/platform/browser/download";
 
 export type {
   EditorFile,
@@ -283,7 +283,7 @@ function previewQuiz(text: string, host: HTMLElement): PreviewInstance {
   let place: PreviewPlace | null = null;
   let cancelled = false;
   let live: PreviewInstance | null = null;
-  void import("../renderers/preview").then(({ mountPreview }) => {
+  void import("../ui/preview").then(({ mountPreview }) => {
     if (cancelled) {
       return;
     }

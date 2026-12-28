@@ -5,7 +5,7 @@ import type { JSX } from "preact";
 import { useEffect, useState } from "preact/hooks";
 import { QuestionType } from "../../core/model/question";
 import { ResponseKind, type Response } from "../../core/session/responses";
-import { useT } from "../../renderers/preact/i18n";
+import { useT } from "../../ui/preact/i18n";
 import type { LiveQuestion } from "../types";
 
 interface InputProps {

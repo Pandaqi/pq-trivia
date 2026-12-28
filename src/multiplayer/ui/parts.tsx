@@ -3,7 +3,7 @@
 import type { JSX } from "preact";
 import { useEffect, useState } from "preact/hooks";
 import { pluralKey } from "../../core/values/marks";
-import { useT } from "../../renderers/preact/i18n";
+import { useT } from "../../ui/preact/i18n";
 import {
   assignTeamColours,
   colourFor,

@@ -38,11 +38,11 @@ const LAYER_OF: Readonly<Record<string, number>> = {
   shared: 2,
   multiplayer: 7,
   editor: 4,
-  platform: 5,
+  ui: 7,
   themes: 6,
-  renderers: 7,
   entries: 8,
   animations: 6,
+  cli: 9,
 };
 
 const IMPORT_PATTERN =
@@ -164,7 +164,8 @@ for await (const entry of glob.scan({ cwd: ROOT, onlyFiles: true })) {
         message: "Suppressing the type checker is not a fix.",
       });
     }
-    if (/console\.(log|debug)\(/.test(line)) {
+    // A command line tool talks through the console.
+    if (!file.startsWith("src/cli/") && /console\.(log|debug)\(/.test(line)) {
       problems.push({
         file,
         line: number,

@@ -65,7 +65,7 @@ need internet, even in an offline pack.
 Run the validator on the file. It prints the line and column of every problem:
 
 ```bash
-bun run cli/index.ts validate my-quiz.trivia
+bun run src/cli/index.ts validate my-quiz.trivia
 ```
 
 The [attribute reference](../syntax/reference) lists every key, and the

@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { quizToEmbedded } from "../../src/core/export/embedded";
 import { createQuiz } from "../../src/core/quiz";
 import { SessionStatus } from "../../src/core/session/session";
-import { browserAnswerKey, encryptQuiz } from "../../src/platform/answerKey";
+import { browserAnswerKey, encryptQuiz } from "../../src/ui/platform/answerKey";
 
 const TEXT = `### What is 2 + 2?
 answers => 4

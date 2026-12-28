@@ -9,7 +9,7 @@ import { h, render, type JSX } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { resolveLanguage, translator } from "../../i18n/dictionary";
 import { LIVE_LOCALES } from "../../i18n/liveLocales";
-import { UiContext, useT } from "../../renderers/preact/i18n";
+import { UiContext, useT } from "../../ui/preact/i18n";
 import type { Translate } from "../../i18n/types";
 import { isRoomCode, normalizeRoomCode } from "../code";
 

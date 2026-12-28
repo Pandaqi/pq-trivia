@@ -4,5 +4,5 @@
     "lib": ["ES2022"],
     "types": ["bun"]
   },
-  "include": ["scripts/**/*", "cli/**/*", "test/**/*"]
+  "include": ["scripts/**/*", "src/cli/**/*", "test/**/*"]
 }

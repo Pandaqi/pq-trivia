@@ -3,7 +3,7 @@
  * results and saved attempts. Split out so the player factory stays readable.
  */
 
-import type { Clock } from "../clock";
+import type { Clock } from "../values/clock";
 import type { GradeReport, ReportOptions } from "../grading/report";
 import type {
   CustomQuestionType,

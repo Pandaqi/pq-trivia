@@ -5,7 +5,7 @@
  * Both read the same record, and the record has a schema version.
  */
 
-import { systemClock, type Clock } from "../clock";
+import { systemClock, type Clock } from "../values/clock";
 import type { GradeReport } from "../grading/report";
 import type { Confidence, ResponseMap } from "./responses";
 import type { UndoStep } from "../grading/aids";

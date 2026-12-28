@@ -1,6 +1,6 @@
 /** Public quiz types. The API is a promise; these are its words. */
 
-import type { Clock } from "../clock";
+import type { Clock } from "../values/clock";
 import {
   CONFIG_CODE_ONLY,
   CONFIG_HEADER_ROWS,

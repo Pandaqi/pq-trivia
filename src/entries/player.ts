@@ -13,16 +13,16 @@ export {
 } from "../core/quiz";
 // The player's `Quiz` is the core one plus a mount: `new Quiz({ text })` is a
 // whole page. Core keeps the class without a document.
-export { Quiz, type QuizOptions } from "../renderers/preact/quiz";
+export { Quiz, type QuizOptions } from "../ui/preact/quiz";
 export {
   mountQuiz,
   mountPrintSheet,
   type MountedQuiz,
   type MountOptions,
-} from "../renderers/preact/mount";
-export { PrintSheet } from "../renderers/preact/print/PrintSheet";
+} from "../ui/preact/mount";
+export { PrintSheet } from "../ui/preact/print/PrintSheet";
 export { PlayMode, SessionStatus } from "../core/session/session";
-export { browserAnswerKey, encryptQuiz } from "../platform/answerKey";
+export { browserAnswerKey, encryptQuiz } from "../ui/platform/answerKey";
 export {
   loadTheme,
   themeFromFiles,
@@ -31,14 +31,14 @@ export {
   subscribeTheme,
   resolveThemeFolder,
   type ThemeRuntime,
-} from "../platform/browser/theme";
+} from "../ui/platform/browser/theme";
 export {
   parseThemeSettings,
   backgroundFor,
   type ThemeSettings,
   type ThemeFont,
 } from "../core/quiz/theme";
-export { downloadText, fileSlug } from "../platform/browser/download";
+export { downloadText, fileSlug } from "../ui/platform/browser/download";
 export {
   applyShareOrder,
   copyQuizJson,
@@ -54,19 +54,19 @@ export {
   downloadQuizTrivia,
   printQuiz,
   shareQuizUrl,
-} from "../platform/browser/exports";
-export { QuizApp } from "../renderers/preact/QuizApp";
-export { defineQuizElement, QuizElement } from "../renderers/dom/quizElement";
+} from "../ui/platform/browser/exports";
+export { QuizApp } from "../ui/preact/QuizApp";
+export { defineQuizElement, QuizElement } from "../ui/dom/quizElement";
 export {
   mount,
   type MountMode,
   type PlaceOptions,
   type Placed,
   type QuizEvents,
-} from "../renderers/dom/mount";
+} from "../ui/dom/mount";
 export { VERSION } from "../core/version";
 
-import { defineQuizElement } from "../renderers/dom/quizElement";
+import { defineQuizElement } from "../ui/dom/quizElement";
 
 // A page that loads the bundle can write `<pq-trivia src="…">` straight away.
 if (typeof customElements !== "undefined") {

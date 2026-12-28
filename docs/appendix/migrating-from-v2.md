@@ -40,7 +40,7 @@ heading at all. The formatter writes the title as `#` and sections as `##`.
 Convert a folder without touching anything else:
 
 ```bash
-bun run cli/index.ts migrate questions/ --headings --write
+bun run src/cli/index.ts migrate questions/ --headings --write
 ```
 
 The command reads the headings around them and shifts `#`, `##` and `###` one
@@ -171,7 +171,7 @@ like V2, with the V3 names. The CLI `migrate` renames the old ones for you.
 ## If something breaks
 
 ```bash
-bun run cli/index.ts validate questions/ --strict
+bun run src/cli/index.ts validate questions/ --strict
 ```
 
 Every diagnostic has a code, a location and a suggestion. If a real V2 file does

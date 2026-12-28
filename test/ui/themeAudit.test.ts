@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { themeAudit } from "../../src/platform/browser/theme";
+import { themeAudit } from "../../src/ui/platform/browser/theme";
 
 const LOW_CONTRAST = {
   foreground: "--pq-ink",

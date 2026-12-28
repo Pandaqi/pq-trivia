@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { tokenize } from "../../src/renderers/preact/components/CodeBlock";
+import { tokenize } from "../../src/ui/preact/components/CodeBlock";
 
 function kinds(code: string, language: string): readonly string[] {
   return tokenize(code, language)

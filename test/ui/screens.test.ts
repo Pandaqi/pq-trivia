@@ -8,7 +8,7 @@
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import axe from "axe-core";
 import { Quiz } from "../../src/core/quiz/class";
-import { mountQuiz, type MountedQuiz } from "../../src/renderers/preact/mount";
+import { mountQuiz, type MountedQuiz } from "../../src/ui/preact/mount";
 import { installDom, settleDom, type TestDom } from "./dom";
 
 const TEXT = `# Screen test

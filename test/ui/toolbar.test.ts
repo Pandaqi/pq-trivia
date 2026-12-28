@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { showsButton } from "../../src/renderers/preact/toolbar";
+import { showsButton } from "../../src/ui/preact/toolbar";
 
 describe("Buttons gate", () => {
   test("an empty list shows the default buttons", () => {

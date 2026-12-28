@@ -9,9 +9,9 @@ import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import {
   mountPrintSheet,
   type MountedPrintSheet,
-} from "../../src/renderers/preact/print/mountPrint";
+} from "../../src/ui/preact/print/mountPrint";
 import { ScreenKind } from "../../src/core/session/viewModel";
-import { Quiz } from "../../src/renderers/preact/quiz";
+import { Quiz } from "../../src/ui/preact/quiz";
 import { installDom, settleDom, type TestDom } from "./dom";
 
 const TEXT = `# Print options test

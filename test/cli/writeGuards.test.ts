@@ -4,7 +4,7 @@ import { existsSync, rmSync } from "node:fs";
 import { join } from "node:path";
 
 const ROOT = join(import.meta.dir, "..", "..");
-const CLI = join(ROOT, "cli", "index.ts");
+const CLI = join(ROOT, "src", "cli", "index.ts");
 const BROKEN = "examples/broken.quiz";
 
 function run(args: readonly string[]): ReturnType<typeof spawnSync> {

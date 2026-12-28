@@ -15,19 +15,19 @@ import {
   loadQuizSource,
   loadQuizText,
   type LoadSourceOptions,
-} from "../platform/browser/source";
-import { sharedTextCache } from "../platform/browser/cache";
+} from "../ui/platform/browser/source";
+import { sharedTextCache } from "../ui/platform/browser/cache";
 import {
   createWorkerParser,
   type WorkerParserOptions,
-} from "../platform/worker/parseClient";
+} from "../ui/platform/worker/parseClient";
 import type { QuizManifest } from "../core/quiz/manifest";
 
 export {
   createWorkerParser,
   DEFAULT_WORKER_THRESHOLD,
   type WorkerParserOptions,
-} from "../platform/worker/parseClient";
+} from "../ui/platform/worker/parseClient";
 export {
   sharedTextCache,
   browserTextCache,
@@ -36,7 +36,7 @@ export {
   DEFAULT_CACHE_BYTES,
   type TextCache,
   type TextEntry,
-} from "../platform/browser/cache";
+} from "../ui/platform/browser/cache";
 export {
   loadQuizSource,
   loadQuizText,
@@ -44,7 +44,7 @@ export {
   isFileProtocol,
   FILE_PROTOCOL_HINT,
   type LoadSourceOptions,
-} from "../platform/browser/source";
+} from "../ui/platform/browser/source";
 export {
   parseManifest,
   isManifest,

@@ -10,9 +10,8 @@
   "include": [
     "src/core/**/*",
     "src/entries/**/*",
-    "src/renderers/**/*",
+    "src/ui/**/*",
     "src/editor/**/*",
-    "src/platform/**/*",
     "src/multiplayer/**/*",
     "src/shared/**/*",
     "src/i18n/**/*",

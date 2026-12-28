@@ -11,7 +11,7 @@ The pack command comes with the project. If `bun` is not set up yet,
 [Install](../appendix/install) has the one-time steps.
 
 ```bash
-bun run cli/index.ts pack questions/my-quiz.trivia --out dist/pack/night
+bun run src/cli/index.ts pack questions/my-quiz.trivia --out dist/pack/night
 ```
 
 The folder holds:
@@ -97,9 +97,9 @@ offline pack cannot promise them.
 A hash catches a corrupted file. A signature says who shipped the pack.
 
 ```bash
-bun run cli/index.ts keygen --out keys
-bun run cli/index.ts pack quiz.trivia --out dist/pack/night --key keys/pq-pack-private.pem
-bun run cli/index.ts verify dist/pack/night
+bun run src/cli/index.ts keygen --out keys
+bun run src/cli/index.ts pack quiz.trivia --out dist/pack/night --key keys/pq-pack-private.pem
+bun run src/cli/index.ts verify dist/pack/night
 ```
 
 `pack --key` writes `signature.json`: a SHA-256 per file, the Ed25519 public key
@@ -112,7 +112,7 @@ No key? The pack still works. It just cannot prove where it came from.
 ## Encrypted quizzes
 
 ```bash
-bun run cli/index.ts encrypt quiz.trivia --passphrase "the usual one"
+bun run src/cli/index.ts encrypt quiz.trivia --passphrase "the usual one"
 ```
 
 The file is AES-GCM. Loading it needs `answersKey`:

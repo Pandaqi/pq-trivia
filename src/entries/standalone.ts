@@ -51,16 +51,16 @@ import {
   type MountedJoinDialog,
 } from "../multiplayer/ui/JoinDialog";
 import { mountLive, type MountedLive } from "../multiplayer/ui/mountLive";
-import { browserAnswerKey } from "../platform/answerKey";
+import { browserAnswerKey } from "../ui/platform/answerKey";
 import {
   loadTheme,
   resolveThemeFolder,
   setTheme,
   themeFromFiles,
-} from "../platform/browser/theme";
-import { applyShareOrder } from "../platform/browser/exports";
-import { mountQuiz } from "../renderers/preact/mount";
-import { defineQuizElement } from "../renderers/dom/quizElement";
+} from "../ui/platform/browser/theme";
+import { applyShareOrder } from "../ui/platform/browser/exports";
+import { mountQuiz } from "../ui/preact/mount";
+import { defineQuizElement } from "../ui/dom/quizElement";
 
 const PAPER = [
   fonts,

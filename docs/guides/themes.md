@@ -46,7 +46,7 @@ settings file. Serve the folder, or let the author pick it.
 Before a quiz night, ask the CLI whether the folder is complete:
 
 ```bash
-bun run cli/index.ts validate my-quiz.trivia --assets
+bun run src/cli/index.ts validate my-quiz.trivia --assets
 ```
 
 It reads the settings file and checks the stylesheet, every font and every

@@ -5,7 +5,7 @@
  * factory stays about wiring, and so one file owns "where am I".
  */
 
-import type { Clock } from "../clock";
+import type { Clock } from "../values/clock";
 import { questionMaxScore } from "../model/question";
 import type { Emitter } from "../session/events";
 import {

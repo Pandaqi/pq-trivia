@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { generatePackKeys, signPack, verifyPack } from "../../cli/sign";
+import { generatePackKeys, signPack, verifyPack } from "../../src/cli/sign";
 
 const encoder = new TextEncoder();
 

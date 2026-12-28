@@ -9,7 +9,7 @@ import { RevealMode, RoomPhase, type LivePlayer } from "../types";
 import { teamStyle } from "../../shared/teamColours";
 import { Celebration } from "../../shared/celebration";
 import { winnersOf } from "../board";
-import { useT } from "../../renderers/preact/i18n";
+import { useT } from "../../ui/preact/i18n";
 import type { Translate } from "../../i18n/types";
 import {
   CodeCard,

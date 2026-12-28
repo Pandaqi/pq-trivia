@@ -7,8 +7,8 @@ import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import {
   mountPrintSheet,
   type MountedPrintSheet,
-} from "../../src/renderers/preact/print/mountPrint";
-import { Quiz } from "../../src/renderers/preact/quiz";
+} from "../../src/ui/preact/print/mountPrint";
+import { Quiz } from "../../src/ui/preact/quiz";
 import { installDom, settleDom, type TestDom } from "./dom";
 
 const TEXT = `# One liner

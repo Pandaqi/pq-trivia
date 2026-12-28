@@ -30,7 +30,7 @@
   "include": [
     "src/core/**/*",
     "src/entries/**/*",
-    "src/renderers/**/*",
+    "src/ui/**/*",
     "src/editor/**/*"
   ]
 }

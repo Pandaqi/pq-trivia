@@ -10,14 +10,14 @@ import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import { Quiz } from "../../src/core/quiz/class";
 import type { QuizConfig } from "../../src/core/quiz/types";
 import { ResponseKind } from "../../src/core/session/responses";
-import { keyMap } from "../../src/renderers/preact/keys";
+import { keyMap } from "../../src/ui/preact/keys";
 import {
   changeFontScale,
   FONT_MAX,
   FONT_MIN,
-} from "../../src/renderers/preact/toolbar";
-import { mountQuiz, type MountedQuiz } from "../../src/renderers/preact/mount";
-import { isTyping } from "../../src/renderers/preact/keys";
+} from "../../src/ui/preact/toolbar";
+import { mountQuiz, type MountedQuiz } from "../../src/ui/preact/mount";
+import { isTyping } from "../../src/ui/preact/keys";
 import { installDom, settleDom, type TestDom } from "./dom";
 
 const TEXT = `# Key test

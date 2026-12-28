@@ -4,7 +4,7 @@
  * Same reducer, same events, no DOM. A headless frontend, a CLI or a test all
  * use this. The Preact player is one consumer of it.
  */
-import { systemClock } from "../clock";
+import { systemClock } from "../values/clock";
 import { parseQuiz, type QuizModel } from "../model/quiz";
 import { planQuiz, type PlanOptions } from "../plan/plan";
 import { createExports } from "../export/api";
@@ -61,9 +61,9 @@ import type {
 
 export function createQuiz(options: CreateQuizOptions = {}): QuizApi {
   // Three layers: the file's header, the host's options, then live changes.
-  // Later layers win, so code always overrules a `.trivia` file.
-  const clock = options.clock ?? systemClock;
+  // Later layers win, so code always overrules the file.
   const baseConfig: QuizConfig = { ...options.config };
+  const clock = options.clock ?? systemClock;
   let fileConfig: QuizConfig = {};
   let liveConfig: QuizConfig = {};
   let config: QuizConfig = { ...baseConfig };
@@ -200,11 +200,7 @@ export function createQuiz(options: CreateQuizOptions = {}): QuizApi {
       language: next.language.length > 0 ? next.language : null,
     };
     apply(
-      sessionReducer(
-        state,
-        { type: "plan/replace", plan: next.plan },
-        clock(),
-      ),
+      sessionReducer(state, { type: "plan/replace", plan: next.plan }, clock()),
     );
   }
   /** `When` conditions can unlock or hide a question. Replan, keep the index. */
@@ -228,11 +224,7 @@ export function createQuiz(options: CreateQuizOptions = {}): QuizApi {
       emitter.emit("diagnostic", { diagnostic });
     }
     apply(
-      sessionReducer(
-        state,
-        { type: "plan/replace", plan: flow.plan },
-        clock(),
-      ),
+      sessionReducer(state, { type: "plan/replace", plan: flow.plan }, clock()),
     );
   }
   async function refreshSaved(): Promise<void> {
@@ -342,18 +334,14 @@ export function createQuiz(options: CreateQuizOptions = {}): QuizApi {
     }
     const flow = applyFlow(planQuiz(quiz, planOptions()), state.responses);
     apply(
-      sessionReducer(
-        state,
-        { type: "plan/replace", plan: flow.plan },
-        clock(),
-      ),
+      sessionReducer(state, { type: "plan/replace", plan: flow.plan }, clock()),
     );
   }
   const navigation = createNavigation({
     now: clock,
     state: () => state,
     config: () => config,
-    apply: (next) => apply(next),
+    apply,
     emitter,
     autoReveal,
     replan,
@@ -362,7 +350,7 @@ export function createQuiz(options: CreateQuizOptions = {}): QuizApi {
     now: clock,
     state: () => state,
     plan: () => state.plan,
-    apply: (next) => apply(next),
+    apply,
     notify: () => notify(state.status),
     report: buildReport,
     reportOptions: () => reportOptionsFrom(state, config, questionTypes),
