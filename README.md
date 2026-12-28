@@ -26,7 +26,7 @@ Download two files from the [latest release](https://github.com/Pandaqi/pq-trivi
 - [`index.html`](https://github.com/Pandaqi/pq-trivia/releases/latest/download/index.html) — an empty starter page.
 
 Put them in one folder and open `index.html`. The page loads, says the quiz is
-empty, and offers **Insert a quiz file**. Pick a `.trivia` file, or write the
+empty, and offers **Insert a quiz file**. Pick a `.quiz` file, or write the
 quiz into the page. That is a quiz.
 
 The same `index.html` sits in `dist/v3/` after `bun run build`, ready to copy.
@@ -38,7 +38,7 @@ Prefer a package? `bun add @pandaqi/pq-trivia`.
 <link rel="stylesheet" href="themes/paper.css" />
 <script type="module" src="player.js"></script>
 
-<pq-trivia src="my-quiz.trivia" seed="quiz-night"></pq-trivia>
+<pq-trivia src="my-quiz.quiz" seed="quiz-night"></pq-trivia>
 ```
 
 Those two files are `dist/v3/player.js` and `dist/v3/themes/paper.css` after a
@@ -80,8 +80,8 @@ The wizard edits the same plain text with slides, forms and a live preview:
 | **Offline**   | One folder on a USB stick. `file://` with no network.                                                              |
 | **Live**      | Host and players use the same page. Phones join by code or QR.                                                     |
 | **Exports**   | Embedded JSON, standalone HTML, GIFT, QTI, CSV.                                                                    |
-| **Tools**     | Validate, format, migrate, pack, encrypt, grade. Bun only.                                                         |
-| **Author**    | The wizard: slides, forms, Trivia Syntax and a preview in one page.                                                |
+| **Tools**     | New, check, preview, format, pack, encrypt, grade. Bun only.                                                      |
+| **Author**    | The wizard: slides, forms, Wayward Syntax and a preview in one page.                                                |
 
 Print and every export read the same plan as the player. Give the quiz the same
 seed and the paper stays in step with the screen: same rounds, same questions,
@@ -119,7 +119,7 @@ tag, an ES module, or a package.
 ## Documentation
 
 - [Five-minute quiz](docs/getting-started/quick-start.md)
-- [Trivia Syntax](docs/syntax/overview.md) and the [attribute reference](docs/syntax/reference.md)
+- [Wayward Syntax](docs/agent-guide.md), the [longer guide](docs/syntax/overview.md) and the [attribute reference](docs/syntax/reference.md)
 - [API](docs/appendix/api/create-quiz.md)
 - [Multiplayer](docs/guides/multiplayer.md)
 - [Offline](docs/guides/offline.md)
