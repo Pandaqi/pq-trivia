@@ -48,7 +48,6 @@ the [install](install) page and the flags are in [builds](builds).
 
 ## A little history
 
-V2 sold quizzes at [The Wayward Melody](https://thewaywardmelody.com). V3 keeps
-the same text and rebuilds the engine: parse, plan, play and grade without a DOM.
-Old files still work, and `dist/v2/` still ships. The differences are in
-[migrating from V2](migrating-from-v2).
+V2 sold quizzes at [The Wayward Melody](https://thewaywardmelody.com). V3 rebuilt
+the engine: parse, plan, play and grade without a DOM. Version 4 writes quizzes in
+Wayward Syntax. Old files are converted once, with `bun run tools/convert/cli.ts`.

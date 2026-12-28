@@ -32,4 +32,4 @@ Please do not open a public issue for a live problem.
 
 ## Supported versions
 
-3.x gets fixes. 2.5.0 is frozen in `dist/v2/` and works as it did.
+4.x gets fixes. Older versions don't.

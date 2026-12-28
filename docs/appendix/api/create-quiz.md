@@ -19,7 +19,7 @@ const quiz = new Quiz({ text, id: "quiz", seed: "quiz-night" });
 ```
 
 Text goes in the constructor and loads itself. `id` names the element to mount
-into, like V2. Leave it out and the quiz appends a block to the body, so a page
+into. Leave it out and the quiz appends a block to the body, so a page
 with nothing but a script tag still works.
 
 `await quiz.loading` waits for that load. It is always a promise, already
@@ -180,14 +180,14 @@ duration: `QuizLimit => 45m`.
 | ---------------------------- | ----------- | --------------------------------------------- |
 | `mediaAutoPlay`              | `false`     | Autoplay media where the browser allows it    |
 | `loadExternalMediaAsIframe`  | `false`     | Load external pages in an iframe              |
-| `linkPrefixes`               | V2 defaults | Which paths count as links                    |
-| `mediaFormats`               | V2 defaults | Which extensions count as media               |
+| `linkPrefixes`               | built in    | Which paths count as links                    |
+| `mediaFormats`               | built in    | Which extensions count as media               |
 | `url`                        | none        | Root for relative media                       |
 | `subFolderMedia`             | none        | Folder for relative media                     |
 | `subFolderTheme`             | `themes/`   | Folder for a bare `theme` name                |
 | `subFolderQuestions`         | none        | Folder for question files                     |
 | `questions`                  | none        | Exact names, or `questions-*.trivia` to probe |
-| `theme`                      | none        | Theme folder or `.css`, like V2               |
+| `theme`                      | none        | Theme folder or `.css`               |
 
 ### Parsing and data
 

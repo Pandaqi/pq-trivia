@@ -3,9 +3,9 @@
 How the agent writes code here. `AGENTS.md` links this file, so it applies to
 every change.
 
-## Start from V2
+## Start from the code around you
 
-Read `src/v2/` before writing new code. That is the house style: small modules,
+Read `src/core/` before writing new code. That is the house style: small modules,
 plain functions, names that say what they do, comments that explain why.
 
 Match it, except where there is a clear better way. "Better" means fewer lines,

@@ -58,14 +58,7 @@ function importProblem(
   const target = relativeTarget(file, specifier);
   const targetLayer = layerOf(target);
   if (sourceLayer === null || targetLayer === null) {
-    if (!target.startsWith("src/v2")) {
-      return null;
-    }
-    return {
-      file,
-      line: lineOf(text, specifier),
-      message: "V3 code imports archived V2 source.",
-    };
+    return null;
   }
   if (targetLayer <= sourceLayer) {
     return null;
@@ -102,9 +95,6 @@ const glob = new Bun.Glob("src/**/*.{ts,tsx}");
 
 for await (const entry of glob.scan({ cwd: ROOT, onlyFiles: true })) {
   const file = entry.replaceAll("\\", "/");
-  if (file.includes("/v2/")) {
-    continue;
-  }
   const text = await readFile(join(ROOT, file), "utf8");
   const lines = text.split(/\r?\n/);
   const sourceLayer = layerOf(file);
@@ -210,9 +200,6 @@ async function deadCss(): Promise<void> {
     "{src,examples,test,cli}/**/*.{ts,tsx,html,js}",
   ).scan({ cwd: ROOT, onlyFiles: true })) {
     const clean = path.replaceAll("\\", "/");
-    if (clean.startsWith("src/v2/")) {
-      continue;
-    }
     corpus.push(await readFile(join(ROOT, clean), "utf8"));
   }
   const text = corpus.join("\n");
@@ -232,9 +219,6 @@ if (!layersOnly) {
     onlyFiles: false,
   })) {
     const normalized = path.replaceAll("\\", "/");
-    if (normalized.startsWith("src/v2")) {
-      continue;
-    }
     folders.add(normalized);
   }
   for (const folder of folders) {

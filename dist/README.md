@@ -3,7 +3,6 @@
 | Folder      | What it is                                                       |
 | ----------- | ---------------------------------------------------------------- |
 | `v3/`       | Current. Built from `src/` with `bun run build`.                 |
-| `v2/`       | Frozen V2 release. `pq-trivia.min.js`, 108 KB. Works, unchanged. |
 | `v1-final/` | Older still. Kept for old pages. Do not start here.              |
 
 ## V3 artifacts
@@ -62,5 +61,3 @@ Live mode is a separate import:
 Offline pack, manifests, worker parsing and caching are described in
 `docs/guides/offline.md`. Printing, exports and the API are in `docs/`.
 
-Nothing in `v2/` is regenerated. If a V3 release updates the past, that is a
-bug, not a feature.

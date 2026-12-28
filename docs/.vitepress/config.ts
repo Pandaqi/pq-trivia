@@ -55,7 +55,6 @@ export default defineConfig({
           { text: "Builds", link: "/appendix/builds" },
           { text: "createQuiz", link: "/appendix/api/create-quiz" },
           { text: "Plugins", link: "/appendix/api/plugins" },
-          { text: "Migrating from V2", link: "/appendix/migrating-from-v2" },
           { text: "How it works", link: "/appendix/how-it-works" },
           { text: "How we write docs", link: "/STYLE" },
         ],

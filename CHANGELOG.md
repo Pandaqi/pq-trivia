@@ -13,3 +13,4 @@ Breaking. Quizzes are written in Wayward Syntax now, the format all these tools 
 - Settings have plain kebab names, such as `default-points` and `shuffle-questions`.
 - A cloze question counts every accepted answer (`also-accept`) as right.
 - `createQuiz` takes a `clock`.
+- The old version 2 code is gone: `src/v2/` and the frozen `dist/v2/`. Git history keeps it. Old files still convert with `tools/convert/cli.ts --v2`.

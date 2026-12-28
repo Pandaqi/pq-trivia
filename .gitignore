@@ -5,7 +5,7 @@ docs/.vitepress/dist/
 docs/.vitepress/cache/
 .pq-build/
 
-# Build output. `bun run build` makes it. The frozen v1-final and v2 files
+# Build output. `bun run build` makes it. The frozen v1-final files
 # and dist/README.md stay tracked: nothing regenerates those.
 dist/v3/*
 # The starter page ships with the release and is tracked, so a download is

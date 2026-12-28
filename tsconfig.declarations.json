@@ -16,6 +16,5 @@
     "src/shared/**/*",
     "src/i18n/**/*",
     "src/animations/**/*"
-  ],
-  "exclude": ["src/v2/**/*"]
+  ]
 }

@@ -10,7 +10,6 @@ thing works.
 | [Builds](builds)                              | One language, the wizard bundle, the starter page     |
 | [createQuiz](api/create-quiz)                 | The JavaScript API, every config key                  |
 | [Plugins](api/plugins)                        | Add a question type of your own                       |
-| [Migrating from V2](migrating-from-v2)        | Old files, old options, what changed                  |
 | [How it works](how-it-works)                  | The plan, the seed, the stack, and the history        |
 | [How we write docs](../STYLE)                 | The rule these pages follow                           |
 

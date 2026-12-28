@@ -125,7 +125,6 @@ tag, an ES module, or a package.
 - [Offline](docs/guides/offline.md)
 - [When something goes wrong](docs/guides/troubleshooting.md)
 - [Builds and languages](docs/appendix/builds.md)
-- [Migrating from V2](docs/appendix/migrating-from-v2.md)
 
 The docs are a VitePress site: `bun run docs:dev`. They follow
 [STYLE.md](docs/STYLE.md): practical first, technical detail in the appendix.
@@ -138,10 +137,9 @@ Runnable demos live in `examples/feature-demos/`: `index.html` links them all.
 | Folder                            | What                                                     |
 | --------------------------------- | -------------------------------------------------------- |
 | `dist/v3/`                        | Current. Built by `bun run build`, not in git.           |
-| [`dist/v2/`](dist/v2/)            | Frozen V2. `pq-trivia.min.js`, 108 KB. Works, unchanged. |
 | [`dist/v1-final/`](dist/v1-final/) | Older still.                                            |
 
-V2 files parse unchanged. See [migrating from V2](docs/appendix/migrating-from-v2.md).
+Old `.trivia` files are converted once: `bun run tools/convert/cli.ts --v2 my-quiz.trivia`.
 
 ## Working on it
 

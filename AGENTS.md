@@ -46,7 +46,6 @@ Adds replay protection to the multiplayer lobby
 | Need                      | Look at                                                             |
 | ------------------------- | ------------------------------------------------------------------- |
 | Syntax, API and guides    | `docs/`                                                             |
-| V2 documentation          | `src/v2/docs.md`                                                    |
 | Requirements list         | `todo.md`                                                           |
 | V3 code                   | `src/core/`, `src/entries/`, `cli/`                                 |
 | Renderers and platform    | `src/renderers/`, `src/platform/`                                   |
@@ -54,7 +53,6 @@ Adds replay protection to the multiplayer lobby
 | Live mode                 | `src/multiplayer/`                                                  |
 | Docs site                 | `docs/` (VitePress)                                                 |
 | Runnable examples         | `examples/` (`player`, `element`, `print`, `custom`, `multiplayer`) |
-| V2 code, frozen           | `src/v2/`, `dist/v2/`                                               |
 | User-facing intro         | `README.md`                                                         |
 
 ## Commands
