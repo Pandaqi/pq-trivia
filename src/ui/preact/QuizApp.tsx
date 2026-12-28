@@ -496,5 +496,4 @@ export function QuizApp({
     </div>
   );
 }
-
 export type { QuestionViewModel };
