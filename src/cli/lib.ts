@@ -1,7 +1,7 @@
 /** Shared CLI helpers. Files in, models out. No DOM. */
 
 import { readFile, writeFile, copyFile, mkdir, stat } from "node:fs/promises";
-import { dirname, isAbsolute, join, relative } from "node:path";
+import { dirname, join, relative, resolve } from "node:path";
 import {
   countBySeverity,
   DiagnosticCodes,
@@ -53,7 +53,7 @@ export function parseArgs(arguments_: readonly string[]): ParsedArgs {
 }
 
 export function relativeName(path: string): string {
-  return relative(ROOT, path).replaceAll("\\", "/");
+  return relative(process.cwd(), path).replaceAll("\\", "/");
 }
 
 export interface ResolvedTargets {
@@ -68,8 +68,7 @@ export async function resolveTargets(
   const files: string[] = [];
   const problems: string[] = [];
   for (const target of targets) {
-    // An absolute path is used as given. `join` would staple it to the repo.
-    const path = isAbsolute(target) ? target : join(ROOT, target);
+    const path = resolve(target);
     const info = await stat(path).catch(() => null);
     if (info === null) {
       problems.push(`${target}: no such file or folder.`);

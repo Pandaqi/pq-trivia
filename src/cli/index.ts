@@ -9,7 +9,8 @@
 import { mkdir, readFile } from "node:fs/promises";
 import { generatePackKeys, verifyPack, type PackSignature } from "./sign";
 import { packCommand } from "./pack";
-import { isAbsolute, join } from "node:path";
+import { familyCommand } from "./family";
+import { join, resolve } from "node:path";
 import { buildQuiz } from "../core/model/quiz";
 import { questionMaxScore } from "../core/model/question";
 import { planQuiz } from "../core/plan/plan";
@@ -51,11 +52,14 @@ import {
 
 const USAGE = `PQ-Trivia CLI
 
+  new <id>                             an example to start from
+  check <file> [--json]                find mistakes, say how to fix them
+  preview <file> [--json]              a page that plays, on this computer
   validate <path...> [--strict]        parse and report
               [--assets]               also check media and theme files
   format <path...> [--write]           rewrite to canonical form
   build <file> [--format json|html|gift|qti|csv] [--out file] [--answers]
-  import <file.csv|file.md> [--out file]  a spreadsheet or notes into Trivia Syntax
+  import <file.csv|file.md> [--out file]  a spreadsheet or notes into Wayward Syntax
   pack <file> [--out dir] [--seed text] [--key private.pem]
                                        an offline folder that plays
   keygen [--out dir]                   a signing key pair for packs
@@ -88,6 +92,11 @@ if (command === undefined || command === "help" || command === "--help") {
   process.exit(command === undefined ? 2 : 0);
 }
 
+const family = await familyCommand(command, targets, flags);
+if (family !== null) {
+  process.exit(family);
+}
+
 if (command === "docs") {
   const lines = [
     "| Attribute | Aliases | Type | Group | Notes |",
@@ -106,7 +115,7 @@ if (command === "docs") {
 // file search: a `.csv` is not a quiz file until this command makes it one.
 /** A path from the command line, absolute or relative to the repo. */
 function fromHere(path: string): string {
-  return isAbsolute(path) ? path : join(ROOT, path);
+  return resolve(path);
 }
 
 if (command === "keygen") {
