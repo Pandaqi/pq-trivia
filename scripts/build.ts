@@ -7,6 +7,8 @@
 import { mkdir, readdir, readFile, rm, watch } from "node:fs/promises";
 import { join } from "node:path";
 import type { TranslationTable } from "../src/i18n/types";
+import { jsonSchema } from "@thewaywardmelody/wayward-syntax";
+import { quiz as SCHEMA } from "@thewaywardmelody/wayward-syntax/quiz";
 import { minifyCss } from "./css";
 type BuildPlugin = NonNullable<
   NonNullable<Parameters<typeof Bun.build>[0]>["plugins"]
@@ -417,6 +419,25 @@ async function copyThemes(): Promise<void> {
   );
 }
 
+/** The command (it runs on Bun) and the JSON schema of a quiz. */
+async function buildExtras(): Promise<void> {
+  const command = await Bun.build({
+    entrypoints: [join(ROOT, "src", "cli", "index.ts")],
+    outdir: OUT_DIR,
+    target: "bun",
+    naming: "cli.js",
+    banner: "#!/usr/bin/env bun",
+    minify: true,
+  });
+  if (!command.success) {
+    throw new AggregateError(command.logs, "The command did not build.");
+  }
+  await Bun.write(
+    join(OUT_DIR, "schema.json"),
+    `${JSON.stringify(jsonSchema(SCHEMA), null, 2)}\n`,
+  );
+}
+
 async function build(languages: readonly string[]): Promise<boolean> {
   await mkdir(OUT_DIR, { recursive: true });
   // A rename leaves the old chunk behind, and dist is what ships. Chunks are
@@ -441,6 +462,8 @@ async function build(languages: readonly string[]): Promise<boolean> {
       `  ${name}.js skipped. Build the wizard with \`bun run build ${flag}\`.`,
     );
   }
+
+  await buildExtras();
 
   // One file in src/entries/ is one artifact. No config edit to add an entry.
   const entryFiles = (await readdir(ENTRIES_DIR))

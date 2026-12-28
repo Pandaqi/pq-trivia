@@ -1,6 +1,6 @@
 {
   "name": "@pandaqi/pq-trivia",
-  "version": "3.0.5",
+  "version": "4.0.0",
   "type": "module",
   "sideEffects": [
     "**/*.css"
@@ -55,9 +55,9 @@
   "exports": {
     ".": {
       "types": "./dist/types/entries/player.d.ts",
-  "workspaces": [
-    "vendor/*"
-  ],
+      "workspaces": [
+        "vendor/*"
+      ],
       "import": "./dist/v3/player.js"
     },
     "./core": {
@@ -85,7 +85,9 @@
       "import": "./dist/v3/animations.js"
     },
     "./themes/*": "./dist/v3/themes/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./global": "./dist/v3/pq-trivia.min.js",
+    "./schema": "./dist/v3/schema.json"
   },
   "files": [
     "dist/v3/*.js",
@@ -93,7 +95,10 @@
     "dist/v3/themes/*.txt",
     "dist/types/**/*.d.ts",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "dist/v3/schema.json",
+    "CHANGELOG.md",
+    "docs/agent-guide.md"
   ],
   "publishConfig": {
     "access": "public"
@@ -113,5 +118,20 @@
   },
   "engines": {
     "bun": ">=1.4.4"
+  },
+  "bin": {
+    "pq-trivia": "dist/v3/cli.js"
+  },
+  "framework": {
+    "source": [
+      ".quiz",
+      ".trivia"
+    ],
+    "example": "examples/quick-start-template/template/quiz.quiz",
+    "broken": "examples/broken.quiz",
+    "walk": [
+      "[data-pq-action=\"start\"]",
+      "[data-pq-action=\"next\"]"
+    ]
   }
 }

@@ -30,7 +30,7 @@
   --pq-strip: light-dark(#24211f, #121110);
   --pq-strip-ink: light-dark(#fbf8f2, #f5f1ea);
 
-  --pq-accent: light-dark(#a8431f, #f2a982);
+  --pq-accent: var(--accent, light-dark(#a8431f, #f2a982));
   --pq-accent-ink: light-dark(#fffaf5, #241a15);
   --pq-honey: #f4b942;
   --pq-honey-soft: light-dark(#fbe6bd, #46381d);
