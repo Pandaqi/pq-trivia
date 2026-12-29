@@ -120,6 +120,7 @@
     "pq-trivia": "dist/v3/cli.js"
   },
   "framework": {
+    "look": "src/core/quiz/theme/look.ts",
     "source": [
       ".quiz",
       ".trivia"
