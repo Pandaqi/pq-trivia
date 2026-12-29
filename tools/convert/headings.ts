@@ -47,7 +47,7 @@ const BLOCK_KEYS: ReadonlySet<string> = new Set([
   "credits",
   "class",
   "background",
-  "colorscheme",
+  "mood",
   "font",
   "label",
   "stylesheet",

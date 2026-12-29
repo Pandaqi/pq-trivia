@@ -7,6 +7,7 @@
   "license": "MIT",
   "exports": {
     ".": "./src/entries/core.ts",
+    "./editor": "./src/entries/editor.ts",
     "./engine": "./src/entries/engine.ts",
     "./schemas": "./src/entries/schemas.ts",
     "./theme": "./src/entries/theme.ts",
@@ -15,6 +16,9 @@
   "files": ["src"],
   "scripts": {
     "test": "bun test",
-    "check": "bun check -p tsconfig.json"
+    "check": "bun check -p tsconfig.json && bun check -p src/modules/editor/tsconfig.json"
+  },
+  "devDependencies": {
+    "happy-dom": "^21.0.4"
   }
 }

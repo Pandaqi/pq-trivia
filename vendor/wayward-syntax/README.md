@@ -31,6 +31,16 @@ toCss(theme, (path) => `/themes/forest/${path}`);
 
 `theme` is plain data with every shared colour, font and shape filled in, plus `problems`. The design: [themes](../plan/specs/syntax/themes.md). Two opposite themes on one small map: `bun examples/themes/map/build.ts` writes `examples/themes/map/preview.html`.
 
+## The editor
+
+```ts
+import { mountEditor } from "@thewaywardmelody/wayward-syntax/editor";
+
+const editor = mountEditor(element, { schema, text, preview, storageKey, check });
+```
+
+Text with colours and problems, a form made from the schema, undo, open and save. A tool adds only its `preview(tree, place, { text, problems })`, called on every change on the same place; a cleanup it returns runs at `destroy`. Also: `editor.text()`, `update`, `on("change" | "save")`, `destroy`. It dresses itself with `--theme-*`. Two examples: `bun examples/editor/build.ts` writes `theme.html` and `puzzle.html` there.
+
 The rules: [grammar](../plan/specs/syntax/grammar.md), [questions](../plan/specs/syntax/questions.md), [tools](../plan/specs/syntax/tools.md). One example per tool is in `examples/`.
 
 `bun test` and `bun run check`.

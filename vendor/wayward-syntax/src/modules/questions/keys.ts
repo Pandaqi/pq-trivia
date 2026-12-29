@@ -34,6 +34,6 @@ export const QUESTION_KEYS: Keys = {
   ...keys("duration", "round-timer", "One clock for the whole round"),
   ...keys("text", "id unit slider difficulty when unlock continue scoring grading lock intro", "The * of the question"),
   ...keys("text", "answers-order media-order step-transition transition reveal layout background", "The * of the question"),
-  ...keys("text", "color-scheme variant direction height script print-fallback secret translation section", "The * of the question"),
+  ...keys("text", "mood variant direction height script print-fallback secret translation section", "The * of the question"),
   ...keys("text", "description alt language", "The * of the question"),
 };
