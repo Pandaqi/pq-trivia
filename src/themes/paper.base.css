@@ -167,7 +167,7 @@
   color: #fffdf8;
   box-shadow: 0 14px 34px rgb(0 0 0 / 0.45);
   font-family: system-ui, sans-serif;
-  font-size: 0.95rem;
+  font-size: calc(0.95rem * var(--pq-text-scale, 1));
   line-height: 1.45;
   cursor: pointer;
   animation: pq-audit-fade 12s ease forwards;
@@ -189,7 +189,7 @@
   background: transparent;
   color: #ffd166;
   font: inherit;
-  font-size: 1.4rem;
+  font-size: calc(1.4rem * var(--pq-text-scale, 1));
   line-height: 1;
   cursor: pointer;
 }
@@ -234,7 +234,7 @@
 .pq-live-kicker,
 .pq-meta-strip .pq-settings-toggle {
   font-family: var(--pq-font-label);
-  font-size: var(--pq-text-xs);
+  font-size: calc(var(--pq-text-xs) * var(--pq-text-scale, 1));
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -391,7 +391,7 @@
 .pq-media-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: var(--pq-text-sm);
+  font-size: calc(var(--pq-text-sm) * var(--pq-text-scale, 1));
   text-align: left;
 }
 
@@ -443,7 +443,7 @@
   background-color: var(--pq-paper);
   color: var(--pq-ink);
   font-family: var(--pq-font-body);
-  font-size: var(--pq-text-md);
+  font-size: calc(var(--pq-text-md) * var(--pq-text-scale, 1));
   line-height: 1.5;
   -webkit-text-size-adjust: 100%;
 }
@@ -532,7 +532,7 @@
 .pq-section-secret {
   margin: 0;
   font-family: var(--pq-font-label);
-  font-size: var(--pq-text-sm);
+  font-size: calc(var(--pq-text-sm) * var(--pq-text-scale, 1));
   letter-spacing: 0.04em;
 }
 
@@ -544,7 +544,31 @@
   color: var(--pq-ink);
   font-family: var(--pq-font-heading);
   font-style: italic;
-  font-size: var(--pq-text-md);
+  font-size: calc(var(--pq-text-md) * var(--pq-text-scale, 1));
+}
+
+.pq-quiz {
+  overflow-wrap: break-word;
+}
+
+.pq-quiz[data-pq-seamless],
+.pq-quiz[data-pq-seamless] .pq-screen {
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.pq-quiz[data-pq-seamless] {
+  padding-inline: 0;
+
+  .pq-screen {
+    border-radius: 0;
+  }
+
+  .pq-meta-strip {
+    background: none;
+    color: var(--pq-ink);
+  }
 }
 
 .pq-quiz[data-fit="window"] {
@@ -678,7 +702,7 @@
 .pq-title {
   margin: 0;
   font-family: var(--pq-font-heading);
-  font-size: var(--pq-title-size);
+  font-size: calc(var(--pq-title-size) * var(--pq-text-scale, 1));
   font-weight: var(--pq-heading-weight, var(--neutral-heading-weight));
   line-height: 1.12;
   text-wrap: balance;
@@ -692,7 +716,7 @@
 
 .pq-screen-start .pq-title,
 .pq-screen-section .pq-title {
-  font-size: clamp(2.2rem, 6.5vw, 4.2rem);
+  font-size: calc(clamp(2.2rem, 6.5vw, 4.2rem) * var(--pq-text-scale, 1));
 }
 
 /* One reading column for every quiet paragraph under a heading. */
@@ -708,14 +732,14 @@
 
 .pq-description {
   font-family: var(--pq-font-heading);
-  font-size: var(--pq-text-md);
+  font-size: calc(var(--pq-text-md) * var(--pq-text-scale, 1));
   font-style: italic;
 }
 
 .pq-byline,
 .pq-type-hint {
   margin-top: var(--pq-gap-lg);
-  font-size: var(--pq-text-sm);
+  font-size: calc(var(--pq-text-sm) * var(--pq-text-scale, 1));
 }
 
 /* V2's "This is an open question." line: there when you look for it, never in

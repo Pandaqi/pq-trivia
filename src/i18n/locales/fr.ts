@@ -254,6 +254,8 @@ const base: TranslationTable = {
   poolLabel: "Questions par manche",
   balanceDifficulty: "Répartir la manche par difficulté",
   settingsFile: "Fichier du quiz",
+  settingsSeamless: "Sans couture : ni cadre ni fond",
+  settingsProgressBar: "Barre de progression",
   settingsLayout: "Mise en page",
   fitWindow: "Remplir la fenêtre",
   fitGrow: "Tenir dans la page",

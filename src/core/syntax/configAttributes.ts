@@ -92,6 +92,8 @@ export const CONFIG_HEADER_ROWS: readonly ConfigHeaderRow[] = [
   row("settings-button", "settingsDisplay", ConfigValueKind.Text),
   row("color-mode", "themeMode", ConfigValueKind.Text),
   row("fit", "fit", ConfigValueKind.Text),
+  row("seamless", "seamless", ConfigValueKind.Boolean),
+  row("progress-bar", "progressBar", ConfigValueKind.Boolean),
   row("no-themes", "themeDisabled", ConfigValueKind.Boolean),
   row("theme-upload", "themeUpload", ConfigValueKind.Boolean),
   row("check-contrast", "themeAudit", ConfigValueKind.Boolean),
@@ -177,6 +179,10 @@ export const CONFIG_CODE_ONLY = [
   {
     key: "id",
     why: "The player mounts into this element. A shared quiz file should not pick its own place on the page.",
+  },
+  {
+    key: "hasProgressBar",
+    why: "Only the page knows whether it draws a progress bar.",
   },
   { key: "language", why: "The `Language` header sets the current language." },
   {

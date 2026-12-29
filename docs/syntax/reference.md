@@ -125,6 +125,8 @@ Put these under the top header, under the `#` title. The same keys work in `crea
 | `settings-button` | `settingsDisplay` | text |
 | `color-mode` | `themeMode` | text |
 | `fit` | `fit` | text |
+| `seamless` | `seamless` | boolean |
+| `progress-bar` | `progressBar` | boolean |
 | `no-themes` | `themeDisabled` | boolean |
 | `theme-upload` | `themeUpload` | boolean |
 | `check-contrast` | `themeAudit` | boolean |
@@ -196,6 +198,7 @@ These have no honest text form. Set them in `createQuiz({ config })` or `new Qui
 | `answersKey` | Opens encrypted files. A secret belongs in the host, never in a shared quiz file. |
 | `builtin` | Prepared quiz data, not text. Use `load({ type: "inline", data })`. |
 | `id` | The player mounts into this element. A shared quiz file should not pick its own place on the page. |
+| `hasProgressBar` | Only the page knows whether it draws a progress bar. |
 | `language` | The `Language` header sets the current language. |
 | `uiLanguage` | The reader's interface language, not the quiz's. Two languages can meet on one screen, so the file does not pick this. |
 | `languages` | The `Languages` header lists what the files carry. |

@@ -255,6 +255,8 @@ const base: TranslationTable = {
   poolLabel: "Domande per round",
   balanceDifficulty: "Distribuisci il round per difficoltà",
   settingsFile: "File del quiz",
+  settingsSeamless: "Integrato: senza cornice né sfondo",
+  settingsProgressBar: "Barra di avanzamento",
   settingsLayout: "Impaginazione",
   fitWindow: "Riempi la finestra",
   fitGrow: "Adatta alla pagina",

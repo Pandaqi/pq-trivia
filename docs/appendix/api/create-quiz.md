@@ -386,6 +386,8 @@ Light DOM. One quiz per element. `element.quiz` gives you the controller;
 | `motion`             | `full` or `still`                             |
 | `sound`              | `on` or `off`                                 |
 | `fit`                | `grow`, `window` or `box`. See below          |
+| `seamless`           | `yes` or `no`: no frame, no background        |
+| `progress-bar`       | The page draws a progress bar. `yes`, `no`, or `auto` to let the quiz file say |
 | `place`              | Go on where `element.place()` left off        |
 | `settings-display`   | `text` or `icon` for the settings control      |
 | `filenames`          | Explicit file list, comma separated           |
@@ -405,6 +407,9 @@ make that true. `subfolder-media` names a folder inside that root; a path that
 already includes it is not prefixed twice.
 
 ## How it fits the page
+
+`seamless` and `progress-bar` are defaults. A choice made in Settings wins and is remembered.
+The player draws no bar itself: it marks `.pq-quiz` with `data-pq-progress-bar="off"`, and the page hides its own.
 
 `fit` says who scrolls.
 

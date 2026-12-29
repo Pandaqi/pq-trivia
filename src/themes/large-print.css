@@ -9,11 +9,11 @@
 }
 
 .pq-quiz {
-  font-size: 1.15rem;
+  font-size: calc(1.15rem * var(--pq-text-scale, 1));
 }
 
 .pq-meta-strip {
-  font-size: clamp(0.85rem, 1.2vw, 1rem);
+  font-size: calc(clamp(0.85rem, 1.2vw, 1rem) * var(--pq-text-scale, 1));
 }
 
 .pq-answer {
@@ -29,16 +29,16 @@
 .pq-toolbar button,
 .pq-settings button {
   min-height: 3.25rem;
-  font-size: 1.05rem;
+  font-size: calc(1.05rem * var(--pq-text-scale, 1));
 }
 
 .pq-input {
-  font-size: 1.5rem;
+  font-size: calc(1.5rem * var(--pq-text-scale, 1));
 }
 
 .pq-hints,
 .pq-explanation {
-  font-size: 1.15rem;
+  font-size: calc(1.15rem * var(--pq-text-scale, 1));
 }
 
 @media print {

@@ -31,7 +31,7 @@
 .pq-timer-value {
   margin: 0;
   color: var(--pq-ink);
-  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-size: calc(clamp(2rem, 5vw, 3.5rem) * var(--pq-text-scale, 1));
   font-weight: 800;
   line-height: 1;
   letter-spacing: 0.04em;
@@ -55,7 +55,7 @@
 
 .pq-timer-note {
   margin: var(--pq-gap-sm) auto 0;
-  font-size: var(--pq-text-sm);
+  font-size: calc(var(--pq-text-sm) * var(--pq-text-scale, 1));
 }
 
 /* --- Inline errors ----------------------------------------------------- */
@@ -70,7 +70,7 @@
 
 .pq-field-error {
   color: var(--pq-wrong);
-  font-size: var(--pq-text-sm);
+  font-size: calc(var(--pq-text-sm) * var(--pq-text-scale, 1));
 }
 
 .pq-answers[aria-invalid="true"] {
@@ -166,7 +166,7 @@
 
 .pq-match-pair {
   display: block;
-  font-size: var(--pq-text-xs);
+  font-size: calc(var(--pq-text-xs) * var(--pq-text-scale, 1));
 }
 
 /* --- Results ---------------------------------------------------------- */
@@ -186,12 +186,12 @@
 }
 
 .pq-score-points {
-  font-size: clamp(2rem, 6vw, 3.5rem);
+  font-size: calc(clamp(2rem, 6vw, 3.5rem) * var(--pq-text-scale, 1));
   line-height: 1;
 }
 
 .pq-score-max {
-  font-size: var(--pq-text-md);
+  font-size: calc(var(--pq-text-md) * var(--pq-text-scale, 1));
 }
 
 .pq-score-percent {
@@ -233,7 +233,7 @@
   padding: 0.25rem 0.7rem;
   border-radius: var(--pq-r-pill);
   background: var(--pq-paper-deep);
-  font-size: var(--pq-text-xs);
+  font-size: calc(var(--pq-text-xs) * var(--pq-text-scale, 1));
 }
 
 .pq-filters {
@@ -328,7 +328,7 @@
 
 .pq-review-sources {
   margin: 0.3rem 0 0;
-  font-size: var(--pq-text-xs);
+  font-size: calc(var(--pq-text-xs) * var(--pq-text-scale, 1));
 }
 
 .pq-link {
@@ -360,7 +360,7 @@
 .pq-intro,
 .pq-credits {
   margin: var(--pq-gap-sm) auto 0;
-  font-size: var(--pq-text-sm);
+  font-size: calc(var(--pq-text-sm) * var(--pq-text-scale, 1));
 }
 
 .pq-intro {
@@ -382,7 +382,7 @@
 .pq-widget-note {
   margin: 0.3rem 0 0;
   color: var(--pq-warn);
-  font-size: var(--pq-text-sm);
+  font-size: calc(var(--pq-text-sm) * var(--pq-text-scale, 1));
 }
 
 /* --- Layouts ----------------------------------------------------------- */
@@ -390,11 +390,11 @@
 .pq-screen-question {
   &[data-pq-layout="center"] {
     .pq-title {
-      font-size: clamp(2.4rem, 7vw, 4.4rem);
+      font-size: calc(clamp(2.4rem, 7vw, 4.4rem) * var(--pq-text-scale, 1));
     }
 
     .pq-body {
-      font-size: 1.3rem;
+      font-size: calc(1.3rem * var(--pq-text-scale, 1));
     }
   }
 
@@ -404,7 +404,7 @@
 
   &[data-pq-layout="quote"] .pq-title {
     font-style: italic;
-    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-size: calc(clamp(1.8rem, 5vw, 3rem) * var(--pq-text-scale, 1));
   }
 
   &[data-pq-layout="full-bleed"] .pq-media-list {
@@ -442,7 +442,7 @@
     background: var(--pq-code-bg);
     color: var(--pq-code-ink);
     font-family: var(--pq-font-mono);
-    font-size: 0.92rem;
+    font-size: calc(0.92rem * var(--pq-text-scale, 1));
     line-height: 1.5;
     overflow-x: auto;
   }
@@ -480,7 +480,7 @@
 .pq-step-count {
   margin: 0;
   font-family: var(--pq-font-label);
-  font-size: var(--pq-text-sm);
+  font-size: calc(var(--pq-text-sm) * var(--pq-text-scale, 1));
 }
 
 /* The first step is often just the clip. Give it the room it was given, but
@@ -720,7 +720,7 @@
   padding: 0.35rem 0.6rem;
   white-space: nowrap;
   /* A file picker is a footnote on the start screen, not a call to action. */
-  font-size: 0.68rem;
+  font-size: calc(0.68rem * var(--pq-text-scale, 1));
   letter-spacing: 0.06em;
   border: 1px dashed var(--pq-line-strong);
   border-radius: var(--pq-r-pill);
@@ -741,7 +741,7 @@
 
 .pq-theme-note {
   margin: 0;
-  font-size: var(--pq-text-sm);
+  font-size: calc(var(--pq-text-sm) * var(--pq-text-scale, 1));
   font-style: italic;
 }
 
@@ -918,7 +918,7 @@
 
 .pq-parts .pq-field-label {
   color: var(--pq-ink);
-  font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+  font-size: calc(clamp(1.25rem, 2.4vw, 1.6rem) * var(--pq-text-scale, 1));
   font-weight: 700;
   letter-spacing: 0.02em;
 }
@@ -1110,7 +1110,7 @@
   background: var(--pq-honey-soft);
   color: var(--pq-ink);
   box-shadow: var(--pq-shadow-1);
-  font: 700 var(--pq-text-md) / 1.2 var(--pq-font-label);
+  font: 700 calc(var(--pq-text-md) * var(--pq-text-scale, 1)) / 1.2 var(--pq-font-label);
   text-align: center;
   cursor: grab;
 }
@@ -1176,7 +1176,7 @@
   border-radius: var(--pq-r-pill);
   background: var(--pq-paper-deep);
   color: var(--pq-ink);
-  font: 700 var(--pq-text-sm) / 1.2 var(--pq-font-label);
+  font: 700 calc(var(--pq-text-sm) * var(--pq-text-scale, 1)) / 1.2 var(--pq-font-label);
   letter-spacing: 0.04em;
 }
 
@@ -1231,7 +1231,7 @@
   background: var(--pq-team, transparent);
   color: var(--pq-team-ink, inherit);
   font-family: var(--pq-font-label, inherit);
-  font-size: var(--pq-text-xs, 0.75rem);
+  font-size: calc(var(--pq-text-xs, 0.75rem) * var(--pq-text-scale, 1));
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1352,7 +1352,7 @@
 }
 
 .pq-scoreboard-title {
-  font-size: 0.8rem;
+  font-size: calc(0.8rem * var(--pq-text-scale, 1));
   letter-spacing: 0.08em;
   text-transform: uppercase;
   opacity: 0.6;
@@ -1457,7 +1457,7 @@
   color: var(--pq-code-bg);
   box-shadow: var(--pq-shadow-2);
   font-family: var(--pq-font-heading);
-  font-size: var(--pq-text-md);
+  font-size: calc(var(--pq-text-md) * var(--pq-text-scale, 1));
   font-weight: 700;
   text-align: center;
   animation: pq-banner-pop 420ms cubic-bezier(0.2, 1.4, 0.4, 1) both;

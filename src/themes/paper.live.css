@@ -39,7 +39,7 @@
   margin: 0;
   color: var(--pq-ink);
   font-family: var(--pq-font-heading);
-  font-size: clamp(1.7rem, 4.4vw, 2.6rem);
+  font-size: calc(clamp(1.7rem, 4.4vw, 2.6rem) * var(--pq-text-scale, 1));
   line-height: 1.15;
 
   &:focus-visible {
@@ -65,14 +65,14 @@
   margin: 0;
   color: var(--pq-accent);
   font-family: var(--pq-font-mono);
-  font-size: clamp(3rem, 14vw, 7rem);
+  font-size: calc(clamp(3rem, 14vw, 7rem) * var(--pq-text-scale, 1));
   letter-spacing: 0.22em;
   line-height: 1;
 }
 
 .pq-live-link {
   margin: 0;
-  font-size: var(--pq-text-sm);
+  font-size: calc(var(--pq-text-sm) * var(--pq-text-scale, 1));
   word-break: break-all;
 }
 
@@ -146,7 +146,7 @@
   background: var(--pq-code-bg);
   color: var(--pq-honey);
   font-family: var(--pq-font-label);
-  font-size: var(--pq-text-xs);
+  font-size: calc(var(--pq-text-xs) * var(--pq-text-scale, 1));
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -169,13 +169,13 @@
 
 .pq-live-offline {
   color: var(--pq-berry);
-  font-size: var(--pq-text-xs);
+  font-size: calc(var(--pq-text-xs) * var(--pq-text-scale, 1));
 }
 
 /* A thumb needs a target, not a link. */
 .pq-live-answers .pq-answer {
   min-height: 3.2rem;
-  font-size: var(--pq-text-md);
+  font-size: calc(var(--pq-text-md) * var(--pq-text-scale, 1));
 }
 
 /* Locked in, the card you sent stays readable. The others fade, on purpose. */
@@ -185,7 +185,7 @@
 
 .pq-live-submit {
   min-height: 3.4rem;
-  font-size: var(--pq-text-md);
+  font-size: calc(var(--pq-text-md) * var(--pq-text-scale, 1));
 }
 
 /* Sent, or the host closed the question: there is nothing left to press. The
@@ -200,7 +200,7 @@
   padding: var(--pq-gap) 1rem;
   border-radius: var(--pq-r-md);
   background: var(--pq-fern-soft);
-  font-size: var(--pq-text-md);
+  font-size: calc(var(--pq-text-md) * var(--pq-text-scale, 1));
   font-weight: 600;
 }
 
@@ -221,7 +221,7 @@
   background: var(--pq-right);
   color: var(--pq-slide);
   font-family: var(--pq-font-label);
-  font-size: var(--pq-text-xs);
+  font-size: calc(var(--pq-text-xs) * var(--pq-text-scale, 1));
   font-weight: 700;
   letter-spacing: 0.04em;
   animation: pq-banner-pop 380ms ease-out both;
@@ -241,14 +241,14 @@
   margin: 0;
   color: var(--pq-muted);
   font-family: var(--pq-font-label);
-  font-size: var(--pq-text-sm);
+  font-size: calc(var(--pq-text-sm) * var(--pq-text-scale, 1));
 }
 
 .pq-live-secret {
   margin: 0;
   color: var(--pq-accent);
   font-family: var(--pq-font-label);
-  font-size: var(--pq-text-sm);
+  font-size: calc(var(--pq-text-sm) * var(--pq-text-scale, 1));
   font-weight: 600;
 }
 
@@ -260,7 +260,7 @@
 }
 
 .pq-live-end .pq-live-heading {
-  font-size: clamp(1.9rem, 5vw, 3rem);
+  font-size: calc(clamp(1.9rem, 5vw, 3rem) * var(--pq-text-scale, 1));
 }
 
 /* A phone that is done keeps its own answers, and a way out. */
@@ -286,7 +286,7 @@
   padding: var(--pq-gap-sm) var(--pq-gap);
   border-radius: var(--pq-r-md);
   background: var(--pq-paper-deep);
-  font-size: var(--pq-text-sm);
+  font-size: calc(var(--pq-text-sm) * var(--pq-text-scale, 1));
 }
 
 .pq-live-history-mark {
@@ -315,7 +315,7 @@
   justify-self: center;
   min-height: 3.2rem;
   padding-inline: 1.6rem;
-  font-size: var(--pq-text-md);
+  font-size: calc(var(--pq-text-md) * var(--pq-text-scale, 1));
 }
 
 /* The host's lobby settings: two fields, no extra chrome. */
@@ -338,7 +338,7 @@
   background: var(--pq-team, transparent);
   color: var(--pq-team-ink, inherit);
   font-family: var(--pq-font-label);
-  font-size: var(--pq-text-xs);
+  font-size: calc(var(--pq-text-xs) * var(--pq-text-scale, 1));
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -408,12 +408,12 @@
 
 .pq-join-note {
   margin: 0;
-  font-size: 0.9rem;
+  font-size: calc(0.9rem * var(--pq-text-scale, 1));
   color: var(--pq-muted);
 }
 
 .pq-join-code {
-  font-size: 1.4rem;
+  font-size: calc(1.4rem * var(--pq-text-scale, 1));
   letter-spacing: 0.4em;
   text-align: center;
   text-transform: uppercase;

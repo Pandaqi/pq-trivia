@@ -257,6 +257,8 @@ const base: TranslationTable = {
   poolLabel: "Vragen per ronde",
   balanceDifficulty: "Ronde over moeilijkheden spreiden",
   settingsFile: "Quizbestand",
+  settingsSeamless: "Naadloos: geen rand of achtergrond",
+  settingsProgressBar: "Voortgangsbalk",
   settingsLayout: "Indeling",
   fitWindow: "Vul het venster",
   fitGrow: "Inline in de pagina",

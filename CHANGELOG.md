@@ -1,8 +1,12 @@
 # Changelog
 
-## Unreleased
+## 5.2.0
 
 Quizzes wear the shared theme.
+
+- `seamless => yes` (or `<pq-trivia seamless>`) drops frame and background. The player can switch it in Settings.
+- `progress-bar => no` turns off the progress bar of a page that draws one. Also a switch in Settings.
+- The text size buttons now reach every text, headings and round strip included.
 
 - A theme is a `.theme` file, the same one other tools read. `theme.trivia-theme` is gone.
 - Three colours make a complete theme. `extends`, moods, backgrounds, icons and sounds too.

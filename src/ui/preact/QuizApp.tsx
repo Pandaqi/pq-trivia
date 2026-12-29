@@ -24,6 +24,7 @@ import { uiLanguageOf } from "../../core/quiz/languageOptions";
 import type { Translate } from "../../i18n/types";
 import { preloadNextQuestion } from "../platform/browser/preload";
 import { fitOf } from "../platform/browser/storage/fit";
+import { surfaceMarks } from "../platform/browser/storage/surface";
 import type { Fit } from "../../core/quiz/types";
 import { EndScreen } from "./screens/EndScreen";
 import { LockedScreen } from "./screens/LockedScreen";
@@ -313,6 +314,7 @@ export function QuizApp({
           ref={root}
           data-pq-screen="locked"
           data-fit={fit}
+          {...surfaceMarks(quiz.config)}
         >
           <LockedScreen quiz={quiz} />
         </div>
@@ -324,7 +326,8 @@ export function QuizApp({
         : quiz.t("noQuiz");
     return (
       <UiContext.Provider value={t}>
-        <div class="pq-quiz" ref={root} data-fit={fit}>
+        <div class="pq-quiz" ref={root} data-fit={fit}
+          {...surfaceMarks(quiz.config)}>
           <MessageScreen title={title} messages={quiz.diagnostics()} />
         </div>
       </UiContext.Provider>
@@ -365,6 +368,7 @@ export function QuizApp({
       ref={root}
       data-pq-screen={screen.kind}
       data-fit={fit}
+          {...surfaceMarks(quiz.config)}
     >
       <p class="pq-live" aria-live="polite">
         {label}

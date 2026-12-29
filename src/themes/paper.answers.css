@@ -37,7 +37,7 @@
   box-shadow: var(--pq-shadow-1);
   color: var(--pq-ink);
   font: inherit;
-  font-size: var(--pq-answer-size);
+  font-size: calc(var(--pq-answer-size) * var(--pq-text-scale, 1));
   text-align: left;
   cursor: pointer;
   transition:
@@ -134,7 +134,7 @@
   min-width: 2rem;
   height: 2rem;
   font-family: var(--pq-font-label);
-  font-size: var(--pq-text-sm);
+  font-size: calc(var(--pq-text-sm) * var(--pq-text-scale, 1));
   font-variant-numeric: tabular-nums;
   line-height: 1;
 }
@@ -279,7 +279,7 @@
 
 /* The answer box is read from across a room; a settings field is not. */
 .pq-screen-question .pq-field .pq-input {
-  font-size: 1.25rem;
+  font-size: calc(1.25rem * var(--pq-text-scale, 1));
 }
 
 .pq-cloze {
@@ -296,7 +296,7 @@
 .pq-answers-plain {
   margin: var(--pq-gap-lg) 0 0;
   padding-left: var(--pq-gap-lg);
-  font-size: var(--pq-text-md);
+  font-size: calc(var(--pq-text-md) * var(--pq-text-scale, 1));
 }
 
 .pq-media-list {
@@ -327,7 +327,7 @@
 }
 
 .pq-media-credit {
-  font-size: var(--pq-text-xs);
+  font-size: calc(var(--pq-text-xs) * var(--pq-text-scale, 1));
   font-style: italic;
   text-align: center;
 }
@@ -358,7 +358,7 @@
 
 .pq-media-missing-hint {
   margin: var(--pq-gap-sm) 0 0;
-  font-size: var(--pq-text-sm);
+  font-size: calc(var(--pq-text-sm) * var(--pq-text-scale, 1));
 }
 
 /* A transcript is a quiet fold under the player. Closed until someone asks. */
@@ -421,7 +421,7 @@
   margin: var(--pq-gap-lg) auto 0;
   font-family: var(--pq-font-heading);
   font-style: italic;
-  font-size: var(--pq-text-md);
+  font-size: calc(var(--pq-text-md) * var(--pq-text-scale, 1));
   text-align: center;
 
   &::before {
@@ -437,5 +437,5 @@
 .pq-sources {
   max-width: var(--pq-max-text);
   margin: 0.55rem auto 0;
-  font-size: var(--pq-text-xs);
+  font-size: calc(var(--pq-text-xs) * var(--pq-text-scale, 1));
 }

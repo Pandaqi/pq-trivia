@@ -253,6 +253,8 @@ const base: TranslationTable = {
   poolLabel: "Fragen pro Runde",
   balanceDifficulty: "Runde über Schwierigkeiten streuen",
   settingsFile: "Quizdatei",
+  settingsSeamless: "Nahtlos: kein Rahmen, kein Hintergrund",
+  settingsProgressBar: "Fortschrittsbalken",
   settingsLayout: "Layout",
   fitWindow: "Fenster füllen",
   fitGrow: "Inline einpassen",

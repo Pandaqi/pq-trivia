@@ -25,6 +25,13 @@ function truthy(value: string | null): boolean {
   return value === "" || value === "true" || value === "1" || value === "yes";
 }
 
+/** `undefined` for a word that is neither yes nor no, such as `auto`. */
+function choice(value: string | null): boolean | undefined {
+  if (value === null) return undefined;
+  if (truthy(value)) return true;
+  return ["false", "0", "no", "off"].includes(value) ? false : undefined;
+}
+
 function listOf(value: string): string[] {
   return value
     .split(",")
@@ -46,6 +53,8 @@ export class QuizElement extends HTMLElement {
       "motion",
       "sound",
       "fit",
+      "seamless",
+      "progress-bar",
       "place",
       "filenames",
       "filename",
@@ -123,6 +132,8 @@ export class QuizElement extends HTMLElement {
       return value === null ? {} : ({ [key]: value } as QuizConfig);
     };
     const formats = text("media-formats");
+    const seamless = choice(text("seamless"));
+    const progressBar = choice(text("progress-bar"));
     return {
       seed: text("seed") ?? "",
       shuffleQuestions: truthy(text("shuffle-questions")),
@@ -131,6 +142,9 @@ export class QuizElement extends HTMLElement {
         ? { themeUpload: truthy(text("theme-upload")) }
         : {}),
       ...(formats === null ? {} : { mediaFormats: listOf(formats) }),
+      ...(seamless === undefined ? {} : { seamless }),
+      ...(progressBar === undefined ? {} : { progressBar }),
+      ...(this.hasAttribute("progress-bar") ? { hasProgressBar: true } : {}),
       ...pick("base-url", "url"),
       ...pick("subfolder-media", "subFolderMedia"),
       ...pick("subfolder-theme", "subFolderTheme"),

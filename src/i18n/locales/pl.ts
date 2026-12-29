@@ -252,6 +252,8 @@ const base: TranslationTable = {
   poolLabel: "Pytania na rundę",
   balanceDifficulty: "Rozłóż rundę po trudnościach",
   settingsFile: "Plik quizu",
+  settingsSeamless: "Bez szwów: bez ramki i tła",
+  settingsProgressBar: "Pasek postępu",
   settingsLayout: "Układ",
   fitWindow: "Wypełnij okno",
   fitGrow: "Dopasuj do strony",

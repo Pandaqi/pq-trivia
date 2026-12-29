@@ -33,6 +33,7 @@ import { useT } from "../i18n";
 import { includedRounds } from "../../settings/includedRounds";
 import { pinnedActions, TOOLBAR_ACTIONS } from "../toolbar";
 import { KeyMapPanel } from "../../forms/KeyMapPanel";
+import { SurfaceSettings } from "../../settings/SurfaceSettings";
 import { PlaySettings } from "../../settings/PlaySettings";
 import {
   setStoredUiLanguage,
@@ -275,6 +276,7 @@ export function SettingsPanel({
             </select>
           </label>
         )}
+        <SurfaceSettings quiz={quiz} />
         <ThemeAuditToggle quiz={quiz} />
       </SettingsSection>
 

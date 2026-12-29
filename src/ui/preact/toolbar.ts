@@ -91,4 +91,5 @@ export function changeFontScale(root: HTMLElement | null, delta: number): void {
   );
   root.dataset["pqFontScale"] = String(next);
   root.style.fontSize = `${Math.round(next * 100)}%`;
+  root.style.setProperty("--pq-text-scale", String(next));
 }
