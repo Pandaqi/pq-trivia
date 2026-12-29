@@ -96,7 +96,7 @@ export const spoken = (key: string, keys: Keys, language: string): string => {
   return [word(first!, keys[first!], language), ...rest].join(".");
 };
 
-export function closest(raw: string, known: string[]): string | undefined {
+export function closest(raw: string, known: string[], most = Math.max(2, raw.length / 3)): string | undefined {
   const distance = (a: string, b: string) => {
     let row = Array.from({ length: b.length + 1 }, (_, i) => i);
     for (let i = 1; i <= a.length; i++) {
@@ -111,7 +111,7 @@ export function closest(raw: string, known: string[]): string | undefined {
     .filter((k) => k !== "*")
     .map((k) => [distance(norm(raw), norm(k)), k] as const)
     .sort((a, b) => a[0] - b[0]);
-  return scored[0] && scored[0][0] <= Math.max(2, raw.length / 3) ? scored[0][1] : undefined;
+  return scored[0] && scored[0][0] <= most ? scored[0][1] : undefined;
 }
 
 export const keys = (is: Key["is"], names: string, help: string, extra: Partial<Key> = {}): Keys =>

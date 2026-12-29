@@ -43,14 +43,21 @@ function darken(base: Entries): Entries {
   };
 }
 
+function printed(given: Entries): Entries {
+  const dark = [given.ink, given.paper].find((entry) => entry && contrast(entry.value, "#ffffff")! >= 7);
+  const out = without(given, ["paper", "ink", ...BACKDROP.slice(0, 2)]);
+  return dark ? { ...out, ink: { ...dark, own: false } } : out;
+}
+
 export function layer(colors: Entries, dark: Entries, mood: Entries, display: Display): Entries {
   let out = claim(colors, true);
   if (display === "dark") out = { ...darken(out), ...claim(dark, true) };
   if (mood.paper || mood.surface) out = without(out, BACKDROP);
-  return { ...out, ...claim(mood, true) };
+  out = { ...out, ...claim(mood, true) };
+  return display === "print" ? printed(out) : out;
 }
 
-function push(color: string, backs: string[], least: number): string {
+export function push(color: string, backs: string[], least: number): string {
   const worst = (value: string) => Math.min(...backs.map((back) => contrast(value, back)!));
   const end = worst("#000000") > worst("#ffffff") ? "#000000" : "#ffffff";
   for (let part = 0; part < 1; part += 0.05) {
@@ -64,7 +71,7 @@ export function palette(given: Entries, display: Display, problems: Found[]): Re
   const high = display === "high-contrast";
   const night = display === "dark";
   const out: Record<string, string> = {};
-  const stand: Record<string, string> = { paper: night ? "#161412" : PAPER, ink: night ? PAPER : INK };
+  const stand: Record<string, string> = { paper: display === "print" ? "#ffffff" : night ? "#161412" : PAPER, ink: night ? PAPER : INK };
   const known = (name: string) => solid(out[name], stand[name] ?? ACCENT);
   const warn = (entry: Entry, found: ReturnType<typeof problem>) => problems.push({ ...found, source: entry.source });
 
@@ -84,7 +91,7 @@ export function palette(given: Entries, display: Display, problems: Found[]): Re
     if (high || !entry?.own) out[name] = push(value, backs.map(known), least);
   };
 
-  const paper = given.paper?.value ?? stand.paper!;
+  const paper = given.paper?.value ?? (display === "print" ? "#ffffff" : stand.paper!);
   const extreme = lum(solid(paper, stand.paper!)) > 0.18 ? "#ffffff" : "#000000";
   if (high && given.paper?.own && paper !== extreme)
     warn(given.paper, problem(given.paper.line, `High contrast replaces paper with ${extreme}`, "Nothing to change", "warning"));
@@ -105,6 +112,7 @@ export function palette(given: Entries, display: Display, problems: Found[]): Re
   settle("accent-ink", () => (lum(known("accent")) > 0.18 ? "#000000" : "#ffffff"));
   settle("second", () => mix(known("accent"), known("ink"), 0.5));
   settle("good", () => "#2e7d46");
+  settle("warn", () => "#9a6700");
   settle("bad", () => "#b3362c");
   settle("focus", () => known("accent"));
   MARKS.forEach((name, i) => settle(name, () => mix(HUES[i]!, known("accent"), 0.2)));

@@ -1,6 +1,7 @@
 // @ts-nocheck
 import { quote, safeColor, safeFile, safeLength, safeWord } from "./safe.ts";
-import type { Font, Theme } from "./types.ts";
+import type { Box, Cast, Font, Theme } from "./types.ts";
+import { THINGS } from "./words.ts";
 
 const GENERIC = /^(serif|sans-serif|monospace|cursive|fantasy|system-ui|math|ui-[a-z-]+)$/;
 
@@ -30,8 +31,26 @@ function faces(font: Font, url: (path: string) => string): string[] {
 
 function shape(name: string, value: string): string {
   if (name === "shadow") return SHADOWS[value] ?? "";
-  const fine = name === "edge" ? safeWord(value) : safeLength(value);
+  const fine = name === "edge" || name === "align" ? safeWord(value) : safeLength(value);
   return fine ? value : "";
+}
+
+const HEADINGS = { regular: [400, "none"], bold: [700, "none"], capitals: [700, "uppercase"] };
+
+const colour = (value: string) => (safeColor(value) ? value : "");
+
+const cast = ({ x, y, blur, color }: Cast) => `${x}px ${y}px ${blur}px ${colour(color)}`;
+
+function box(made: Box, coloured: boolean): [string, string][] {
+  const colours: [string, string][] = (["fill", "ink", "line"] as const).map((key) => [key, coloured ? colour(made[key]) : ""]);
+  return [
+    ...colours,
+    ["line-width", `${made.width}px`],
+    ["line-style", made.style === "hand" ? "solid" : made.style],
+    ...(["corner", "stripe", "under", "inset"] as const).map((key): [string, string] => [key, `${made[key]}px`]),
+    ["shadow", cast(made.shadow)],
+    ["glow", cast(made.glow)],
+  ];
 }
 
 export function toCss(theme: Theme, url: (path: string) => string): string {
@@ -41,7 +60,18 @@ export function toCss(theme: Theme, url: (path: string) => string): string {
   const has = (id: string) => theme.written.includes(id);
 
   if (has("colors"))
-    for (const [name, value] of Object.entries(theme.colors)) set(name, safeColor(value) ? value : "");
+    for (const [name, value] of Object.entries(theme.colors)) set(name, colour(value));
+
+  for (const thing of THINGS)
+    if (has(`look.${thing}`))
+      for (const [name, value] of box(theme.look[thing], has("colors") || has(`color.${thing}`)))
+        out.push(...(value ? [`--theme-${thing}-${name}:${value};`] : []));
+
+  if (has("headings")) {
+    const [weight, transform] = HEADINGS[theme.headingStyle] ?? HEADINGS.bold;
+    set("heading-weight", String(weight));
+    set("heading-case", String(transform));
+  }
 
   for (const [role, font] of Object.entries(theme.fonts)) {
     if (!has(`fonts.${role}`)) continue;

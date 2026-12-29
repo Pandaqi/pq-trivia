@@ -11,7 +11,7 @@ export const BEHIND: Record<string, string[]> = {
   ink: ["paper", "surface", "raised"],
   muted: ["paper", "surface"],
   "accent-ink": ["accent"],
-  ...Object.fromEntries(["line", "accent", "second", "good", "bad", "focus", ...MARKS].map((name) => [name, ["paper"]])),
+  ...Object.fromEntries(["line", "accent", "second", "good", "warn", "bad", "focus", ...MARKS].map((name) => [name, ["paper"]])),
 };
 
 export const isText = (name: string) => name === "ink" || name === "muted" || name === "accent-ink";

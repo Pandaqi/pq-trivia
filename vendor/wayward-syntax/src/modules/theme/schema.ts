@@ -4,11 +4,13 @@ import { problem } from "../../core/text.ts";
 import type { Keys, Node, Part, Problem, Schema } from "../../core/types.ts";
 import { OPEN, part, schema } from "../schemas/common.ts";
 import { checkContrast, MARKS } from "./contrast.ts";
-import type { Look, ThingLook } from "./types.ts";
+import { LOOKS } from "./look.ts";
+import type { Look, ThingLook, ThingName } from "./types.ts";
+import { ICONS, SOUNDS, THINGS } from "./words.ts";
 
 const choice = (choices: string[], help: string) => ({ is: "choice" as const, help, choices });
 
-const colors = keys("color", `paper surface raised ink muted line accent accent-ink second good bad focus ${MARKS.join(" ")}`, "The * colour");
+const colors = keys("color", `paper surface raised ink muted line accent accent-ink second good warn bad focus ${MARKS.join(" ")}`, "The * colour");
 
 const art: Keys = {
   ...keys("list", "background pattern frame divider emblem cover", "The * pictures"),
@@ -20,19 +22,23 @@ const colorPart = part("settings", colors, { check: checkContrast });
 const SHARED: Schema["parts"] = {
   colors: colorPart,
   dark: colorPart,
-  mood: part("settings", { ...colors, ...art }, { many: true, check: checkContrast }),
-  fonts: part("settings", keys("pairs", "heading body label code hand", "The * font and its files")),
+  fonts: part("settings", {
+    ...keys("pairs", "heading body label code hand", "The * font and its files"),
+    "heading-style": choice(["regular", "bold", "capitals"], "How headings are written"),
+  }),
   shape: part("settings", {
     ...keys("text", "corner line space scale", "The * size"),
     edge: choice(["smooth", "torn", "stars", "cut"], "How edges are drawn"),
     shadow: choice(["none", "soft", "hard"], "How things cast shadows"),
+    align: choice(["left", "center"], "Where text starts"),
   }),
   art: part("settings", art),
-  icons: part("settings", { ...keys("text", "right wrong hint time next lock", "The * icon"), ...OPEN }),
-  sound: part("settings", { ...keys("text", "right wrong finish click music music-volume", "The * sound"), ...OPEN }),
+  icons: part("settings", { ...keys("text", ICONS.join(" "), "The * icon"), ...OPEN }),
+  sound: part("settings", { ...keys("text", SOUNDS.join(" "), "The * sound"), ...OPEN }),
   feel: part("settings", {
     motion: choice(["none", "calm", "lively"], "How much moves"),
-    ...keys("text", "speed reveal celebrate", "The *"),
+    reveal: choice(["none", "fade", "slide", "flip"], "How answers appear"),
+    ...keys("text", "speed celebrate", "The *"),
   }),
 };
 
@@ -46,7 +52,7 @@ const sized = ([least, most]: [number, number]) => (node: Node) =>
     .filter((s) => s.key === "size" && !(Number(s.value) >= least && Number(s.value) <= most))
     .map((s) => problem(s.line, `The size ${s.value} is outside ${least} to ${most}`, `Write a number from ${least} to ${most}`));
 
-function thing(name: string, own: ThingLook): Part {
+function thing(name: string, own: ThingLook, more: Keys = {}): Part {
   return part(
     "settings",
     {
@@ -54,33 +60,64 @@ function thing(name: string, own: ThingLook): Part {
       ...(own.icon && keys("text", "icon", "The *")),
       ...(own.color && keys("color", "color", "The *")),
       ...(own.size && keys("number", "size", "The *")),
+      ...more,
     },
     own.size && { check: sized(own.size) },
   );
 }
 
-function tool(look: Look): Part {
-  const things = Object.entries(look.things ?? {}).map(([name, own]) => [name, thing(name, own)] as const);
+function kinds(things: [string, Part][], moved: (node: Node) => Problem | undefined = () => undefined): Part {
   const names = things.map(([name]) => name);
+  return part("settings", {}, {
+    kinds: Object.fromEntries(things),
+    check: (node) => (node.kind ? [] : [moved(node) ?? meant(node.line, "thing", node.name, names)]),
+  });
+}
+
+const exception = (name: ThingName) =>
+  thing(name, { look: LOOKS[name], icon: true, color: true, size: [0.5, 3] }, keys("text", "corner", "The *"));
+
+function looks(wears: Look["wears"] = {}): Part {
   return part(
     "settings",
-    Object.fromEntries(Object.entries(look.settings ?? {}).map(([name, list]) => [name, choice(list, `The ${name}`)])),
+    Object.fromEntries(THINGS.map((name) => [name, choice(LOOKS[name], `How ${wears[name] ?? `a ${name}`} looks`)])),
+    { inside: kinds(THINGS.map((name) => [name, exception(name)])) },
+  );
+}
+
+function shared(wears: Look["wears"]): Schema["parts"] {
+  const look = looks(wears);
+  return {
+    ...SHARED,
+    look,
+    mood: part("settings", { ...colors, ...art }, { many: true, check: checkContrast, inside: kinds([["look", look]]) }),
+  };
+}
+
+const elsewhere = (node: Node) =>
+  (THINGS as string[]).includes(node.name)
+    ? problem(node.line, `"${node.name}" is shared by all tools`, `Write it under ## look, as "${node.name} => ..." or ### ${node.name}`)
+    : undefined;
+
+function tool(look: Look): Part {
+  const things = Object.entries(look.things ?? {}).map(([name, own]) => [name, thing(name, own)] as [string, Part]);
+  return part(
+    "settings",
     {
-      inside: part("settings", {}, {
-        kinds: Object.fromEntries(things),
-        check: (node) => (node.kind ? [] : [meant(node.line, "thing", node.name, names)]),
-      }),
+      ...Object.fromEntries(Object.entries(look.settings ?? {}).map(([name, list]) => [name, choice(list, `The ${name}`)])),
+      ...keys("text", "css code", "The * file of this tool"),
     },
+    { inside: kinds(things, elsewhere) },
   );
 }
 
 export function themeSchema(look?: Look): Schema {
-  const known: Schema["parts"] = { ...SHARED, ...(look && { [look.tool]: tool(look) }) };
+  const known: Schema["parts"] = { ...shared(look?.wears), ...(look && { [look.tool]: tool(look) }) };
   const names = Object.keys(known);
   const other = part("settings", OPEN, {
     many: true,
     inside: part("settings", OPEN),
-    check: (node) => (node.level === 2 && closest(node.name, names) ? [meant(node.line, "part", node.name, names)] : []),
+    check: (node) => (node.level === 2 && closest(node.name, names, 1) ? [meant(node.line, "part", node.name, names)] : []),
   });
   const head: Keys = keys("text", "extends css code", "The * file");
   return schema("theme", ".theme", head, { ...known, "*": other });

@@ -3,10 +3,12 @@ import { closest, findKey } from "../../core/keys.ts";
 import { parse } from "../../core/parse.ts";
 import { problem, split, unescape } from "../../core/text.ts";
 import type { Key, Node, Schema } from "../../core/types.ts";
+import { make, usual } from "./look.ts";
 import { layer, palette, type Entries, type Entry } from "./palette.ts";
 import { safeColor, safeFile, safeLength, safeWord } from "./safe.ts";
 import { themeSchema } from "./schema.ts";
-import type { Display, Font, Found, Look, Theme, Thing } from "./types.ts";
+import type { Box, Display, Font, Found, Look, Theme, Thing, ThingName } from "./types.ts";
+import { THINGS } from "./words.ts";
 
 export interface Options {
   look?: Look;
@@ -17,7 +19,7 @@ export interface Options {
 
 type Sections = Record<string, Entries>;
 
-const SHAPE = { corner: "8px", line: "1px", edge: "smooth", shadow: "soft", space: "1rem", scale: "1.2" };
+const SHAPE = { corner: "8px", line: "1px", edge: "smooth", shadow: "soft", space: "1rem", scale: "1.2", align: "left" };
 const FEEL = { motion: "calm", speed: "1", reveal: "fade", celebrate: "none" };
 const FAMILY = "system-ui, sans-serif";
 
@@ -25,7 +27,7 @@ function gather(into: Sections, id: string, node: Node, source: number) {
   const out = (into[id] ??= {});
   const seen = new Set<string>();
   for (const { key, value, line } of node.settings) {
-    const joined = seen.has(key) && /^(art|fonts|mood)/.test(id) ? `${out[key]!.value} | ${value}` : value;
+    const joined = seen.has(key) && /^(art$|fonts$|mood:[^/]*$)/.test(id) ? `${out[key]!.value} | ${value}` : value;
     out[key] = { value: joined, line, source };
     seen.add(key);
   }
@@ -39,7 +41,7 @@ function read(texts: string[], schema: Schema, problems: Found[]) {
     problems.push(...found.map((p) => ({ ...p, source })));
     name = tree.name || name;
     gather(sections, "", tree, source);
-    for (const node of tree.nodes) {
+    for (const node of tree.nodes.filter((n) => n.kind)) {
       const id = node.kind === "mood" ? `mood:${node.name}` : node.kind;
       gather(sections, id, node, source);
       for (const child of node.nodes) gather(sections, `${id}/${child.kind}`, child, source);
@@ -58,8 +60,8 @@ function fits(key: Key, value: string, id: string, setting: string): boolean {
   if (key.is === "choice") return key.choices!.includes(value.toLowerCase());
   if (key.is === "color") return safeColor(value);
   if (key.is === "number") return !isNaN(Number(value));
-  if (id === "shape") return safeLength(value);
-  return id === "feel" || setting === "music-volume" ? safeWord(value) : safeFile(value);
+  if (id === "shape" || setting === "corner") return safeLength(value);
+  return (id === "feel" && setting !== "celebrate") || setting === "music-volume" ? safeWord(value) : safeFile(value);
 }
 
 function meant(p: Found): Found {
@@ -118,20 +120,54 @@ function fontsOf(written: Entries, place: Place): Record<string, Font> {
   };
 }
 
-function thingsOf(look: Look | undefined, schema: Schema, { take, place }: ReturnType<typeof reader>) {
+type Tools = ReturnType<typeof reader>;
+
+function thing(own: Entries, sizes: [number, number] | undefined, place: Place): Thing {
+  const { size, ...made }: Thing & Record<string, unknown> = flat(own);
+  if (own.icon) made.icon = place(own.icon);
+  const [least, most] = sizes ?? [0, 0];
+  const number = Number(own.size?.value);
+  return number >= least && number <= most ? { ...made, size: number } : made;
+}
+
+function thingsOf(look: Look | undefined, schema: Schema, { take, place }: Tools) {
   const things: Record<string, Thing> = {};
   if (!look) return things;
   for (const [kind, def] of Object.entries(schema.parts[look.tool]!.inside!.kinds!)) {
-    const own = take(`${look.tool}/${kind}`, def.keys);
-    const made: Thing = flat(own);
-    if (own.icon) made.icon = place(own.icon);
-    const [least, most] = look.things![kind]!.size ?? [0, 0];
-    const size = Number(own.size?.value);
-    delete made.size;
-    if (size >= least && size <= most) made.size = size;
+    const made = thing(take(`${look.tool}/${kind}`, def.keys), look.things![kind]!.size, place);
     if (Object.keys(made).length) things[kind] = made;
   }
   return things;
+}
+
+function looksOf(schema: Schema, { take, place }: Tools, mood: string, world: Parameters<typeof make>[3]) {
+  const part = schema.parts.look!;
+  const names = { ...take("look", part.keys), ...take(`${mood}/look`, part.keys) };
+  const written: string[] = [];
+  const look = {} as Record<ThingName, Box>;
+  for (const name of THINGS) {
+    const own = thing(take(`look/${name}`, part.inside!.kinds![name]!.keys), [0.5, 3], place);
+    const { look: chosen, ...rest } = own;
+    const word = (chosen ?? names[name]?.value)?.toLowerCase();
+    if (word || Object.keys(rest).length) written.push(`look.${name}`);
+    if (rest.color) written.push(`color.${name}`);
+    look[name] = make(name, word ?? usual(name), rest, world);
+  }
+  return { look, written };
+}
+
+const WORDED: Record<string, string> = { celebrate: "none confetti glow" };
+
+function feelOf(written: Entries, { place }: Tools, problems: Found[]) {
+  const out = { ...FEEL, ...flat(written) };
+  const entry = written.celebrate;
+  const words = WORDED.celebrate!.split(" ");
+  if (!entry || words.includes(entry.value)) return out;
+  if (entry.value.includes(".")) return { ...out, celebrate: place(entry) };
+  const near = closest(entry.value, words);
+  const fix = near ? `Did you mean "${near}"?` : `Write one of: ${words.join(", ")}, or a picture`;
+  problems.push({ ...problem(entry.line, `"${entry.value}" is not one of the choices`, fix), source: entry.source });
+  return { ...out, celebrate: "none" };
 }
 
 export function resolveTheme(texts: string[], options: Options = {}): Theme {
@@ -156,7 +192,8 @@ export function resolveTheme(texts: string[], options: Options = {}): Theme {
   const given = layer(shared("colors"), shared("dark"), moodPart(true), display);
 
   const pictures: Entries = { ...shared("art"), ...moodPart(false) };
-  if (display === "high-contrast") for (const key of ["background", "background-strength", "pattern"]) delete pictures[key];
+  const printing = display === "print";
+  if (printing || display === "high-contrast") for (const key of ["background", "background-strength", "pattern"]) delete pictures[key];
   const art = map(pictures, (entry, key) =>
     split(entry.value, "|")
       .filter(Boolean)
@@ -165,17 +202,23 @@ export function resolveTheme(texts: string[], options: Options = {}): Theme {
       .filter(Boolean),
   );
 
-  const written = shared("fonts");
+  const { "heading-style": style, ...written } = shared("fonts");
   const fonts = fontsOf(written, place);
   const shape = shared("shape");
   const icons = files(shared("icons"));
   const sound = files(shared("sound"));
-  const feel = { ...FEEL, ...flat(shared("feel")) };
-  const settings = look ? flat(take(look.tool, schema.parts[look.tool]!.keys)) : {};
+  const feel = feelOf(shared("feel"), tools, problems);
+  const { css, code, ...settings } = look ? flat(take(look.tool, schema.parts[look.tool]!.keys)) : ({} as Record<string, string>);
   const things = thingsOf(look, schema, tools);
-  const head = take("", schema.head);
-  const extra = { ...(head.css && { css: place(head.css) }), ...(head.code && { code: place(head.code) }) };
+  const filesOf = (from: Entries) => {
+    const picked = Object.entries(from).filter(([key]) => key === "css" || key === "code");
+    return map(Object.fromEntries(picked), (entry) => place(entry));
+  };
+  const extra = filesOf(take("", schema.head));
+  const tool = look ? filesOf(take(look.tool, schema.parts[look.tool]!.keys)) : {};
   const colors = palette(given, display, problems);
+  const made = { ...SHAPE, ...flat(shape), ...(printing && { shadow: "none" }) };
+  const ten = looksOf(schema, tools, moodId, { colors, shape: made, display });
   const unique = new Map(problems.map((p) => [`${p.source}:${p.line}:${p.why}`, meant(p)]));
 
   return {
@@ -183,18 +226,23 @@ export function resolveTheme(texts: string[], options: Options = {}): Theme {
     display,
     colors,
     fonts,
-    shape: { ...SHAPE, ...flat(shape) },
+    shape: made,
     art,
     icons,
     sound,
     feel,
     settings,
     things,
+    look: ten.look,
+    headingStyle: (style?.value.toLowerCase() ?? "bold") as Theme["headingStyle"],
     ...extra,
+    own: tool,
     written: [
+      ...ten.written,
+      ...(style ? ["headings"] : []),
       ...(Object.keys(given).length ? ["colors"] : []),
       ...Object.keys(written).map((key) => `fonts.${key}`),
-      ...Object.keys(shape).map((key) => `shape.${key}`),
+      ...Object.keys(made).filter((key) => key in shape || (printing && key === "shadow")).map((key) => `shape.${key}`),
     ],
     problems: [...unique.values()],
   };
