@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.0.1
+
+- A key pressed in a menu or window of the page around the quiz no longer reaches the quiz. Escape in the site's menu used to end it. Arrows still work after a click in the header.
+
 ## 5.0.0
 
 Breaking. The page and the player are one now.

@@ -1,7 +1,7 @@
 /** The keyboard: which key means what, and what that does to the quiz. */
 
-import type { Quiz } from "../../core/session/quiz";
-import { PlayMode } from "../../core/session/session";
+import type { Quiz } from "../../../core/session/quiz";
+import { PlayMode } from "../../../core/session/session";
 
 const TYPING_TAGS: ReadonlySet<string> = new Set([
   "INPUT",
@@ -19,6 +19,38 @@ export function isTyping(target: EventTarget | null): boolean {
     TYPING_TAGS.has(element.tagName) ||
     element.isContentEditable ||
     field != null
+  );
+}
+
+/** On a button or link these do something of their own, or close its menu. */
+const PAGE_KEYS: ReadonlySet<string> = new Set([
+  "Escape",
+  "Enter",
+  " ",
+  "Home",
+  "End",
+]);
+
+/**
+ * True when a key belongs to the page around the quiz: pressed in one of its
+ * open windows, or a key that means something on its focused button. The other
+ * keys still work after a click in the header, so arrows keep turning pages.
+ */
+export function belongsToPage(
+  key: string,
+  target: EventTarget | null,
+  quiz: HTMLElement | null,
+): boolean {
+  const element = target as HTMLElement | null;
+  if (typeof element?.closest !== "function" || quiz?.contains(element)) {
+    return false;
+  }
+  if (element.closest("dialog, [role=dialog], [role=menu]") !== null) {
+    return true;
+  }
+  return (
+    PAGE_KEYS.has(key) &&
+    element.closest("button, a, summary, [tabindex]") !== null
   );
 }
 

@@ -3,7 +3,7 @@
 import type { JSX } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import type { Quiz } from "../../core/session/quiz";
-import { effectiveKeys, HOTKEY_ACTIONS } from "../preact/keys";
+import { effectiveKeys, HOTKEY_ACTIONS } from "../preact/input/keys";
 import {
   setStoredHotkeys,
   storedHotkeys,

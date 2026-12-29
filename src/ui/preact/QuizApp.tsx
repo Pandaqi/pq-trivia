@@ -29,7 +29,8 @@ import { LockedScreen } from "./screens/LockedScreen";
 import { MessageScreen } from "./screens/MessageScreen";
 import { QuestionScreen } from "./screens/QuestionScreen";
 import { ResultsScreen } from "./screens/ResultsScreen";
-import { actionFor, isTyping, keyMap } from "./keys";
+import { useEdgeClicks } from "./input/edgeClicks";
+import { actionFor, belongsToPage, isTyping, keyMap } from "./input/keys";
 import { storedHotkeys } from "../platform/browser/storage/hotkeys";
 import {
   changeFontScale,
@@ -252,6 +253,9 @@ export function QuizApp({
       if (isTyping(first) || isTyping(document.activeElement)) {
         return;
       }
+      if (belongsToPage(event.key, first, root.current)) {
+        return;
+      }
       if (event.metaKey || event.ctrlKey || event.altKey) {
         return;
       }
@@ -328,36 +332,7 @@ export function QuizApp({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [quiz, root, settingsOpen]);
 
-  // V2's edge clicks. Off unless the host asks for them.
-  useEffect(() => {
-    if (quiz.config.enableMouse !== true) {
-      return;
-    }
-    const onClick = (event: MouseEvent) => {
-      if (settingsOpen) {
-        return;
-      }
-      if (
-        quiz.config.disableTouch === true &&
-        event instanceof PointerEvent &&
-        event.pointerType === "touch"
-      ) {
-        return;
-      }
-      const target = event.target as HTMLElement | null;
-      if (target?.closest("button, a, input, textarea, select, video, audio")) {
-        return;
-      }
-      const width = window.innerWidth;
-      if (event.clientX < width * 0.15) {
-        quiz.prev();
-      } else if (event.clientX > width * 0.85) {
-        quiz.next();
-      }
-    };
-    window.addEventListener("click", onClick);
-    return () => window.removeEventListener("click", onClick);
-  }, [quiz, settingsOpen]);
+  useEdgeClicks(quiz, settingsOpen);
 
   useEffect(() => {
     const previous = lastScreenKey.current;
