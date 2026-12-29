@@ -285,6 +285,10 @@ export function mountEditor(element: HTMLElement, options: EditorOptions): Edito
   }, { signal });
 
   root.addEventListener("keydown", (event) => {
+    if (!inside(event) && !event.ctrlKey && !event.metaKey) event.stopPropagation();
+  }, { signal });
+
+  root.addEventListener("keydown", (event) => {
     const key = event.key.toLowerCase();
     if (!(event.ctrlKey || event.metaKey) || (key !== "z" && key !== "y") || inside(event)) return;
     const target = event.target as HTMLInputElement;

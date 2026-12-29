@@ -39,7 +39,7 @@ import { mountEditor } from "@thewaywardmelody/wayward-syntax/editor";
 const editor = mountEditor(element, { schema, text, preview, storageKey, check });
 ```
 
-Text with colours and problems, a form made from the schema, undo, open and save. A tool adds only its `preview(tree, place, { text, problems })`, called on every change on the same place; a cleanup it returns runs at `destroy`. Also: `editor.text()`, `update`, `on("change" | "save")`, `destroy`. It dresses itself with `--theme-*`. Two examples: `bun examples/editor/build.ts` writes `theme.html` and `puzzle.html` there.
+Text with colours and problems, a form made from the schema, undo, open and save. A tool adds only its `preview(tree, place, { text, problems })`, called on every change on the same place; a cleanup it returns runs at `destroy`. Also: `editor.text()`, `update`, `on("change" | "save")`, `destroy`. It dresses itself with `--theme-*`. Three examples: `bun examples/editor/build.ts` writes `theme.html`, `puzzle.html` and `quiz.html` (with the built pq-trivia player) to `examples/editor/pages/`.
 
 The rules: [grammar](../plan/specs/syntax/grammar.md), [questions](../plan/specs/syntax/questions.md), [tools](../plan/specs/syntax/tools.md). One example per tool is in `examples/`.
 
