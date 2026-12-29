@@ -7,6 +7,7 @@
 - `media => !poster.webp` shows only once the answer is up, `?poster.webp` only before.
 - The same for `comment =>`. Before, both showed while the question was still open.
 - `Show answer` no longer traps you. Next moves on, also when you never answered.
+- A quiz given as `filenames` with full addresses looks for its media next to those files. A translated page no longer loses every picture.
 
 ## 5.3.0
 

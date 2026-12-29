@@ -124,6 +124,18 @@ export class QuizElement extends HTMLElement {
     }
   }
 
+  /**
+   * A list with absolute addresses says where the quiz lives, like `src` does.
+   * Relative names already start at the page, so those are left alone.
+   */
+  #filesBase(): QuizConfig {
+    const first = listOf(this.getAttribute("filenames") ?? "")[0];
+    if (this.hasAttribute("src") || !first || !/^(\/|[a-z]+:)/i.test(first)) {
+      return {};
+    }
+    return { url: new URL(".", new URL(first, this.ownerDocument.baseURI)).href };
+  }
+
   #config(): QuizConfig {
     const text = (name: string): string | null => this.getAttribute(name);
     const pick = (name: string, key: keyof QuizConfig): QuizConfig => {
@@ -177,7 +189,7 @@ export class QuizElement extends HTMLElement {
       ),
       ...(theme === undefined ? {} : { theme }),
       ...(mode === undefined ? {} : { mode }),
-      config: this.#config(),
+      config: { ...this.#filesBase(), ...this.#config() },
       parseText: QuizElement.parser,
       ...(probes ? { load: (quiz: Quiz) => this.#loadProbed(quiz) } : {}),
     });

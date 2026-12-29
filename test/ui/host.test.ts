@@ -53,6 +53,7 @@ const FILES: Record<string, string> = {
   "http://localhost/q/host.quiz": TEXT,
   "http://localhost/q/quiz.en.quiz": EN,
   "http://localhost/q/quiz.nl.quiz": NL,
+  "http://localhost/other/quiz.en.quiz": "### Which sea?\nanswers => 1953\nmedia => media/sea.webp { alt=\"Sea\" }\n",
 };
 
 const wait = (ms = 30) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -452,5 +453,14 @@ describe("the keyboard is shared", () => {
     await halfway(element);
     await press(root(element), "Escape");
     expect(element.quiz!.state.index).toBe(2);
+  });
+});
+
+describe("a list of files is read from its own folder", () => {
+  test("media sit next to the files, not next to the page", async () => {
+    const element = await place({ src: "", filenames: "/other/quiz.en.quiz" });
+    element.quiz!.goTo(0);
+    await wait();
+    expect(element.querySelector("img")?.getAttribute("src")).toBe("http://localhost/other/media/sea.webp");
   });
 });
