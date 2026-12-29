@@ -77,12 +77,22 @@ function question(block: AstQuestion): AstQuestion {
     block.attributes.find((a) => a.key === "Type")?.values[0]?.toLowerCase().replace(/^oddoneout$/, "odd-one-out") ?? "";
   return {
     ...block,
-    attributes: block.attributes.map((attribute) => {
+    attributes: withChoice(block.attributes).map((attribute) => {
       const change = VALUES[attribute.key];
-      if (attribute.key === "Type") return { ...attribute, values: [type] };
+      if (attribute.key === "Type") return { ...attribute, values: [type || attribute.values[0]!] };
       return change ? { ...attribute, values: attribute.values.map((v) => change(v, type)) } : attribute;
     }),
   };
+}
+
+/** Old files showed options under a `[blank]`. That sign alone now means typing into the gap. */
+function withChoice(attributes: AstQuestion["attributes"]): AstQuestion["attributes"] {
+  const of = (key: string) => attributes.find((a) => a.key === key);
+  const answers = of("Answers");
+  const options = answers?.values.join("|").split("|").length ?? 0;
+  const gap = of("Question")?.values.some((v) => v.includes("[blank]"));
+  if (of("Type") || !answers || !gap || options < 2) return attributes;
+  return [...attributes, { ...answers, key: "Type", rawKey: "type", values: ["choice"] }];
 }
 
 const nameOf = (block: AstQuestion): string =>

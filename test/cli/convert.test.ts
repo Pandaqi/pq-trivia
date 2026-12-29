@@ -21,3 +21,16 @@ describe("convert", () => {
     });
   }
 });
+
+describe("convert: a gap that had options to pick from", () => {
+  const typesOf = (old: string) => buildQuiz(convert(old)).questions.map((q) => String(q.type));
+
+  test("stays a choice, so the options stay on screen", () => {
+    expect(typesOf("### Pirates came from [blank].\nAnswers => England | Spain\n")).toEqual(["choice"]);
+  });
+
+  test("with one answer it stays a gap to fill in, and a named type is kept", () => {
+    expect(typesOf("### A [blank].\nAnswers => ship\n")).toEqual(["cloze"]);
+    expect(typesOf("### [blank] [blank]\nType => List\nAnswers => a | b\n")).toEqual(["list"]);
+  });
+});
