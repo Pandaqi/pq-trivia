@@ -631,13 +631,21 @@
   filter: saturate(0.7);
 }
 
-/* Without a theme a round has no hue of its own: the neutral one is enough. */
+/* Without a theme each round takes the next mark, unless `round-colors => false`. */
 .pq-quiz:not([data-themed]) {
   --pq-calm-accent: var(--neutral-accent);
   --pq-calm-ink: var(--neutral-accent-ink);
   --pq-calm-shade: var(--neutral-accent);
   --pq-calm-strip: var(--neutral-raised);
   --pq-calm-strip-ink: var(--neutral-ink);
+}
+
+.pq-quiz:not([data-themed]) [style*="--pq-mark"] {
+  --pq-calm-accent: var(--pq-mark);
+  --pq-calm-ink: var(--neutral-paper);
+  --pq-calm-shade: var(--pq-mark);
+  --pq-calm-strip: var(--pq-mark);
+  --pq-calm-strip-ink: var(--neutral-paper);
 }
 
 /* A question slide wears the round's colour. */

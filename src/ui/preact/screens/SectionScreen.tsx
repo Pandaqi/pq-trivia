@@ -12,18 +12,8 @@ import { Scoreboard, TeamsBadge } from "../components/Teams";
 import { Timer } from "../components/Timer";
 import { Toolbar } from "../components/Toolbar";
 import { backgroundStyle } from "../components/background";
-import { roundColour, type RoundColour } from "../components/roundAccent";
+import { accentStyle, markOf, roundColour } from "../components/roundAccent";
 import { useT, type Translate } from "../i18n";
-
-/** The four variables every round-coloured page sets. */
-export function accentStyle(colour: RoundColour): string {
-  return [
-    `--pq-accent:var(--pq-calm-accent,${colour.shade})`,
-    `--pq-accent-ink:var(--pq-calm-ink,${colour.ink})`,
-    `--pq-round-accent:var(--pq-calm-accent,${colour.base})`,
-    `--pq-round-shade:var(--pq-calm-shade,${colour.shade})`,
-  ].join(";");
-}
 
 function roundSizeLabel(
   t: Translate,
@@ -60,7 +50,7 @@ export function SectionScreen({
   return (
     <main data-thing="panel"
       class="pq-screen pq-screen-section"
-      style={`${accentStyle(colour)};${backgroundStyle(screen.background) ?? ""}`}
+      style={`${accentStyle(colour, markOf(screen.roundNumber, quiz.config.roundColors))};${backgroundStyle(screen.background) ?? ""}`}
     >
       <Timer quiz={quiz} sound={timerSound} />
       <div class="pq-section-body">

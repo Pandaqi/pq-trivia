@@ -112,6 +112,7 @@ Put these under the top header, under the `#` title. The same keys work in `crea
 | `hide-category` | `hideCategory` | boolean |
 | `round-screens` | `addMissingSectionScreens` | boolean |
 | `secret-theme-questions` | `addSecretThemeQuestions` | boolean |
+| `round-colors` | `roundColors` | boolean |
 | `hide-secret-theme-message` | `hideSecretThemeMessage` | boolean |
 | `plain-text` | `disableTextFormatting` | boolean |
 | `same-in-all-languages` | `syncAll` | boolean |

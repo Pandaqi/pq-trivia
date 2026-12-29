@@ -108,6 +108,7 @@ duration: `quiz-time => 45m`.
 | `addMissingSectionScreens` | `true`     | A section screen before each round              |
 | `addSecretThemeQuestions`  | `false`    | Ask each round's secret at its end              |
 | `hideSecretThemeMessage`   | `false`    | Do not announce the secret round                |
+| `roundColors`              | `true`     | Without a theme, each round gets its own colour |
 | `allowInput`               | `true`     | Offer interactive play on the start screen      |
 | `allowScripts`             | `false`    | Sandboxed `Script` widgets                      |
 | `teams`                    | none       | Team names to start with                        |

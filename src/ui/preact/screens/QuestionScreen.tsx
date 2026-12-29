@@ -23,10 +23,10 @@ import { Timer } from "../components/Timer";
 import { formatTimer } from "../../../core/session/timers";
 import { allowedLifelines, Lifeline } from "../../../core/grading/aids";
 import { TeamsBadge } from "../components/Teams";
-import { accentStyle, SectionScreen } from "./SectionScreen";
+import { SectionScreen } from "./SectionScreen";
 import { Toolbar } from "../components/Toolbar";
 import { backgroundStyle } from "../components/background";
-import { roundColour } from "../components/roundAccent";
+import { accentStyle, markOf, roundColour } from "../components/roundAccent";
 import { useT } from "../i18n";
 import { typeHintText } from "../typeHint";
 import { pluralKey } from "../../../core/values/marks";
@@ -281,7 +281,7 @@ export function QuestionScreen({
       data-pq-variant={screen.variant ?? undefined}
       data-pq-split={split ? "true" : "false"}
       data-pq-step={mediaOnly ? "media" : undefined}
-      style={`${backgroundStyle(screen.background) ?? ""};${accentStyle(colour)}`}
+      style={`${backgroundStyle(screen.background) ?? ""};${accentStyle(colour, markOf(screen.roundNumber, quiz.config.roundColors))}`}
     >
       <Timer quiz={quiz} sound={timerSound} />
 

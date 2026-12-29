@@ -1,6 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { buildQuiz } from "../../src/core/model/quiz";
+import { accentStyle, markOf } from "../../src/ui/preact/components/roundAccent";
 
 const read = (file: string) =>
   readFile(join(import.meta.dir, "..", "..", file), "utf8");
@@ -46,5 +48,26 @@ describe("the neutral buttons", () => {
     const css = (await read("src/themes/paper.base.css")) + (await read("src/themes/paper.controls.css"));
     for (const name of ["corner", "line-width", "drop"])
       expect(css).toContain(`var(--neutral-button-${name})`);
+  });
+});
+
+describe("round colours without a theme", () => {
+  const colour = { base: "#111", shade: "#222", ink: "#fff" };
+
+  test("each round takes the next mark of the neutral theme, unless turned off", () => {
+    expect(accentStyle(colour, markOf(1, undefined))).toContain("--pq-mark:var(--neutral-mark-1)");
+    expect(accentStyle(colour, markOf(2, true))).toContain("--pq-mark:var(--neutral-mark-2)");
+    expect(accentStyle(colour, markOf(9, undefined))).toContain("--pq-mark:var(--neutral-mark-1)");
+    expect(accentStyle(colour, markOf(2, false))).not.toContain("--pq-mark");
+  });
+
+  test("the stylesheet paints only an unthemed quiz with it", async () => {
+    const css = await read("src/themes/paper.base.css");
+    expect(css).toContain('.pq-quiz:not([data-themed]) [style*="--pq-mark"]');
+    expect(css).toContain("--pq-calm-accent: var(--pq-mark);");
+  });
+
+  test("the header word is round-colors", () => {
+    expect(buildQuiz("# Quiz\nround-colors => false\n\n## Round\n\n### First?\nanswers => Yes | No\ncorrect => Yes\n").meta.config.roundColors).toBe(false);
   });
 });

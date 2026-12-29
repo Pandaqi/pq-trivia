@@ -168,6 +168,8 @@ export interface QuizConfig {
   readonly dateCreation?: number;
   readonly addMissingSectionScreens?: boolean;
   readonly hideSecretThemeMessage?: boolean;
+  /** Without a theme each round wears its own colour. On unless false. */
+  readonly roundColors?: boolean;
 
   readonly randomizeMedia?: boolean;
   readonly hideErrors?: boolean;

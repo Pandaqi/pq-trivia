@@ -75,6 +75,7 @@ export const CONFIG_HEADER_ROWS: readonly ConfigHeaderRow[] = [
   // Shape of the play.
   row("round-screens", "addMissingSectionScreens", ConfigValueKind.Boolean),
   row("secret-theme-questions", "addSecretThemeQuestions", ConfigValueKind.Boolean),
+  row("round-colors", "roundColors", ConfigValueKind.Boolean),
   row("hide-secret-theme-message", "hideSecretThemeMessage", ConfigValueKind.Boolean),
   row("plain-text", "disableTextFormatting", ConfigValueKind.Boolean),
   row("same-in-all-languages", "syncAll", ConfigValueKind.Boolean),

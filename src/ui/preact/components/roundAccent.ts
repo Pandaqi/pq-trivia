@@ -196,3 +196,23 @@ export function roundColour(
   // Both the strip and the answer bubbles sit on `shade`. One ink, one check.
   return { base, shade, ink: inkOn(shade) };
 }
+
+const MARKS = 8;
+
+export function markOf(
+  roundNumber: number | null,
+  wanted: boolean | undefined,
+): number | null {
+  if (wanted === false) return null;
+  return ((Math.max(roundNumber ?? 1, 1) - 1) % MARKS) + 1;
+}
+
+export function accentStyle(colour: RoundColour, mark: number | null): string {
+  return [
+    ...(mark === null ? [] : [`--pq-mark:var(--neutral-mark-${mark})`]),
+    `--pq-accent:var(--pq-calm-accent,${colour.shade})`,
+    `--pq-accent-ink:var(--pq-calm-ink,${colour.ink})`,
+    `--pq-round-accent:var(--pq-calm-accent,${colour.base})`,
+    `--pq-round-shade:var(--pq-calm-shade,${colour.shade})`,
+  ].join(";");
+}
