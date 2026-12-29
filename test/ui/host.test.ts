@@ -400,6 +400,9 @@ describe("the same place on another page", () => {
 
 describe("the keyboard is shared", () => {
   const press = async (target: globalThis.Element, key: string) => {
+    // A real click moves the focus along; the answer field must not keep it.
+    (document.activeElement as HTMLElement | null)?.blur();
+    if (target instanceof HTMLButtonElement) target.focus();
     target.dispatchEvent(
       new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }),
     );
@@ -444,7 +447,6 @@ describe("the keyboard is shared", () => {
   test("Escape in the quiz itself still goes to the end", async () => {
     const element = await place();
     await halfway(element);
-    (document.activeElement as HTMLElement | null)?.blur();
     await press(root(element), "Escape");
     expect(element.quiz!.state.index).toBe(2);
   });
