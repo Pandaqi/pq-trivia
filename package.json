@@ -45,7 +45,7 @@
     "docs:build": "bun ./node_modules/vitepress/bin/vitepress.js build docs",
     "docs:preview": "bun ./node_modules/vitepress/bin/vitepress.js preview docs",
     "docs:reference": "bun run scripts/docsReference.ts",
-    "pack": "bun run src/cli/index.ts pack",
+    "export": "bun run src/cli/index.ts export",
     "preview": "bun run scripts/serve.ts",
     "release:dry": "bun run scripts/release.ts"
   },

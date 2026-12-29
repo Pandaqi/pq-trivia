@@ -30,29 +30,29 @@ Open Notepad on Windows, or TextEdit on a Mac. Copy this:
 ```txt
 # Friday Night
 
-Question => Which superhero is called the Man of Steel?
-Answers => Superman | Batman | Spider-Man
-Correct => Superman
+### Which superhero is called the Man of Steel?
+answers => Superman | Batman | Spider-Man
+correct => Superman
 
-Question => In which year did the Berlin Wall fall?
-Answers => 1989
+### In which year did the Berlin Wall fall?
+answers => 1989
 
 ## Music
 
-Question => Which band wrote "Bohemian Rhapsody"?
-Answers => Queen
+### Which band wrote "Bohemian Rhapsody"?
+answers => Queen
 ```
 
-Save it in the same folder, as `my-quiz.trivia`.
+Save it in the same folder, as `my-quiz.quiz`.
 
 - **Windows:** choose "All files" in the Save as type box. Otherwise Notepad
-  makes `my-quiz.trivia.txt`, which is a different file.
+  makes `my-quiz.quiz.txt`, which is a different file.
 - **Mac:** choose Format, then Make Plain Text, before saving.
 - **No Word.** It adds hidden formatting. Any plain text editor is fine.
 
 ## 5. Play it
 
-Go back to the browser and press **Insert a quiz file**. Pick `my-quiz.trivia`.
+Go back to the browser and press **Insert a quiz file**. Pick `my-quiz.quiz`.
 The start screen fills in. Press **Play the questions!**.
 
 ![The start screen with a quiz loaded](/screenshots/01-start.png)
@@ -76,11 +76,11 @@ is the whole quiz: copy it to a USB stick and it still works.
 
 ## If it did not work
 
-- **"Quiz is empty" stays on screen.** The file had no `Question =>` line the
-  page could read. Check the arrow: it is `=>`, not `->`.
+- **"Quiz is empty" stays on screen.** The file had no `###` question the page
+  could read. Settings use `=>`, not `->`.
 - **The page is blank.** `pq-trivia.min.js` is not next to `index.html`, or it
   was renamed.
-- **Notepad saved `my-quiz.trivia.txt`.** Rename it, or save again with "All
+- **Notepad saved `my-quiz.quiz.txt`.** Rename it, or save again with "All
   files" selected.
 
 More in [when something goes wrong](../guides/troubleshooting).

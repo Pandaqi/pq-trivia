@@ -80,7 +80,7 @@ The wizard edits the same plain text with slides, forms and a live preview:
 | **Offline**   | One folder on a USB stick. `file://` with no network.                                                              |
 | **Live**      | Host and players use the same page. Phones join by code or QR.                                                     |
 | **Exports**   | Embedded JSON, standalone HTML, GIFT, QTI, CSV.                                                                    |
-| **Tools**     | New, check, preview, format, pack, encrypt, grade. Bun only.                                                      |
+| **Tools**     | New, check, preview, export, format, encrypt, grade. Bun only.                                                      |
 | **Author**    | The wizard: slides, forms, Wayward Syntax and a preview in one page.                                                |
 
 Print and every export read the same plan as the player. Give the quiz the same

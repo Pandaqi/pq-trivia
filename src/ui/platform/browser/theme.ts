@@ -196,6 +196,18 @@ export async function loadTheme(folder: string): Promise<ThemeRuntime> {
   return createRuntime(settings, absolute);
 }
 
+/**
+ * Settings the page already carries. A page opened from disk may not fetch
+ * them, so a bundle writes them into its `index.html`.
+ */
+export function themeFromText(text: string, folder: string): ThemeRuntime {
+  const base = new URL(folderUrl(folder), document.baseURI);
+  return createRuntime(
+    parseThemeSettings(text),
+    (path) => new URL(path, base).href,
+  );
+}
+
 function baseName(path: string): string {
   const cut = path.lastIndexOf("/");
   return cut < 0 ? path : path.slice(cut + 1);

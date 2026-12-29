@@ -7,11 +7,12 @@ the most common.
 
 The page loaded, but it did not find a question it could read.
 
-- Each field is one line, written `Key => Value`. The arrow is `=>`.
-- Leave a blank line between two questions.
-- A question starts with `Question =>`. A file with only headings has no
-  questions in it.
-- A `.txt` file is fine. The page accepts `.trivia`, `.txt` and `.json`.
+- A question starts with `###`. A file with only rounds has no questions in it.
+- Each setting is one line, written `key => value`. The arrow is `=>`.
+- Settings sit directly under their heading.
+- An old file (`Question => ...`) is not read. Convert it once with
+  `bun run tools/convert/cli.ts my-quiz.trivia`.
+- A `.txt` file is fine. The page accepts `.quiz`, `.txt` and `.json`.
 
 ## The page is blank
 
@@ -58,14 +59,14 @@ otherwise the text can turn light while the paper stays light.
 
 Media paths are relative to the page. A file that lives next to `index.html` is
 `photo.jpg`. A file inside a folder is `media/photo.jpg`. Absolute web addresses
-need internet, even in an offline pack.
+need internet, even in an offline bundle.
 
 ## Still stuck
 
-Run the validator on the file. It prints the line and column of every problem:
+Check the file. It prints every problem, the line, and how to fix it:
 
 ```bash
-bun run src/cli/index.ts validate my-quiz.trivia
+bun run src/cli/index.ts check my-quiz.quiz
 ```
 
 The [attribute reference](../syntax/reference) lists every key, and the

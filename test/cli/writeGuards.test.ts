@@ -21,12 +21,12 @@ function guard(relative: string): string {
   return path;
 }
 
-test("pack refuses a broken quiz and writes nothing", () => {
-  const out = `dist/cli-guard-pack-${process.pid}`;
+test("export refuses a broken quiz and writes nothing", () => {
+  const out = `dist/cli-guard-export-${process.pid}`;
   const path = guard(out);
-  const result = run(["pack", BROKEN, "--out", out]);
+  const result = run(["export", BROKEN, "--out", out]);
   expect(result.status).toBe(1);
-  expect(String(result.stderr)).toContain("Fix the errors first");
+  expect(String(result.stdout)).toContain("Not good yet");
   expect(existsSync(path)).toBe(false);
 });
 

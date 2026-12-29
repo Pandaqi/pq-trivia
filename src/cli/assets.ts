@@ -10,7 +10,7 @@
  */
 
 import { readFile, stat } from "node:fs/promises";
-import { dirname, isAbsolute, join } from "node:path";
+import { dirname, isAbsolute, join, relative } from "node:path";
 import { QuestionType, type QuestionModel } from "../core/model/question";
 import type { QuizModel } from "../core/model/quiz";
 import { parseThemeSettings } from "../core/quiz/theme";
@@ -34,6 +34,8 @@ export interface AssetReport {
   /** Unique local files looked for. */
   readonly checked: number;
   readonly problems: readonly AssetProblem[];
+  /** The files found, from the quiz folder. */
+  readonly files: readonly string[];
   /** The theme label, when the quiz names a theme. */
   readonly theme: string | null;
 }
@@ -141,6 +143,7 @@ export async function checkAssets(
   const problems: AssetProblem[] = [];
   const seen = new Set<string>();
   let checked = 0;
+  const files: string[] = [];
 
   const check = async (raw: string, where: string): Promise<void> => {
     const path = withoutQuery(raw).trim();
@@ -155,7 +158,9 @@ export async function checkAssets(
     checked += 1;
     if (!(await isFile(disk))) {
       problems.push({ where, message: `missing file: ${raw}` });
+      return;
     }
+    files.push(relative(base, disk).replaceAll("\\", "/"));
   };
 
   const checkAlt = (
@@ -256,5 +261,5 @@ export async function checkAssets(
     }
   }
 
-  return { checked, problems, theme: themeLabel };
+  return { checked, problems, files, theme: themeLabel };
 }

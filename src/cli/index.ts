@@ -8,7 +8,6 @@
 
 import { mkdir, readFile } from "node:fs/promises";
 import { generatePackKeys, verifyPack, type PackSignature } from "./sign";
-import { packCommand } from "./pack";
 import { familyCommand } from "./family";
 import { join, resolve } from "node:path";
 import { buildQuiz } from "../core/model/quiz";
@@ -55,15 +54,16 @@ const USAGE = `PQ-Trivia CLI
   new <id>                             an example to start from
   check <file> [--json]                find mistakes, say how to fix them
   preview <file> [--json]              a page that plays, on this computer
+  export <file> [--zip] [--site] [--json]
+              [--out dir] [--seed text] [--key private.pem]
+                                       the finished bundle: page, pictures, PDFs
   validate <path...> [--strict]        parse and report
               [--assets]               also check media and theme files
   format <path...> [--write]           rewrite to canonical form
   build <file> [--format json|html|gift|qti|csv] [--out file] [--answers]
   import <file.csv|file.md> [--out file]  a spreadsheet or notes into Wayward Syntax
-  pack <file> [--out dir] [--seed text] [--key private.pem]
-                                       an offline folder that plays
-  keygen [--out dir]                   a signing key pair for packs
-  verify <packdir>                     check a signed pack, file by file
+  keygen [--out dir]                   a signing key pair for bundles
+  verify <folder>                      check a signed bundle, file by file
   encrypt <file> [--passphrase text] [--out file]
   grade <file> --answers <json> [--csv]
   stats <path...>                      counts, types, points
@@ -133,7 +133,7 @@ if (command === "keygen") {
 if (command === "verify") {
   const dir = targets[0];
   if (dir === undefined) {
-    console.error("verify needs a pack folder.");
+    console.error("verify needs a bundle folder.");
     process.exit(2);
   }
   const packDir = fromHere(dir);
@@ -155,11 +155,11 @@ if (command === "verify") {
     for (const problem of check.problems) {
       console.error(problem);
     }
-    console.error("This pack is not the one that was signed. Do not use it.");
+    console.error("This bundle is not the one that was signed. Do not use it.");
     process.exit(1);
   }
   console.log(
-    `Signed pack checks out: ${Object.keys(signature.files).length} file(s).`,
+    `Signed bundle checks out: ${Object.keys(signature.files).length} file(s).`,
   );
   process.exit(0);
 }
@@ -309,10 +309,6 @@ if (command === "build") {
     process.stdout.write(output);
   }
   process.exit(0);
-}
-
-if (command === "pack") {
-  process.exit(await packCommand(files, flags));
 }
 
 if (command === "encrypt") {

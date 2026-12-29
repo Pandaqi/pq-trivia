@@ -16,8 +16,8 @@ The file part comes first; the code blocks are for a page you build yourself.
 Name the files so the language is in the name:
 
 ```txt
-questions.en.trivia
-questions.nl.trivia
+questions.en.quiz
+questions.nl.quiz
 ```
 
 That is the whole contract. The last part before the extension is the language
@@ -29,8 +29,8 @@ their round. Answers survive the switch.
 await quiz.load({
   type: "files",
   files: [
-    { name: "questions.en.trivia", text: english },
-    { name: "questions.nl.trivia", text: dutch },
+    { name: "questions.en.quiz", text: english },
+    { name: "questions.nl.quiz", text: dutch },
   ],
 });
 quiz.languages(); // ["EN", "NL"]
@@ -40,30 +40,30 @@ quiz.setLanguage("NL");
 Without JavaScript:
 
 ```html
-<pq-trivia filenames="questions.en.trivia,questions.nl.trivia"></pq-trivia>
+<pq-trivia filenames="questions.en.quiz,questions.nl.quiz"></pq-trivia>
 ```
 
 The V2 naming pattern works too:
 `<pq-trivia filename="questions" file-extensions="trivia">` loads
-`questions-0.trivia`, `questions-1.trivia`, and so on.
+`questions-0.quiz`, `questions-1.quiz`, and so on.
 
 ## Two languages in one file
 
-Give both questions the same `ID` and a different `Language`:
+Give both questions the same `id` and a different `language`:
 
 ```txt
-Question => When did the North Sea Flood happen?
-ID => north-sea-flood
-Language => EN
-Answers => 1953
+### When did the North Sea Flood happen?
+id => north-sea-flood
+language => en
+answers => 1953
 
-Question => Wanneer was de watersnoodramp?
-ID => north-sea-flood
-Language => NL
-Answers => 1953
+### Wanneer was de watersnoodramp?
+id => north-sea-flood
+language => nl
+answers => 1953
 ```
 
-The `ID` is the link, so the order does not have to match. `Translation =>
+The `id` is the link, so the order does not have to match. `translation =>
 some-id` is an explicit pointer for the rare case where the ID itself is
 translated.
 
@@ -80,7 +80,7 @@ const quiz = createQuiz({
 
 - `languageDefault` is the root: shown first, and the one translations copy
   properties from. It fills untagged questions and files; a file's own
-  `Language` header still names that file's language.
+  `language` header still names that file's language.
 - `languages` is a shortlist. Leave it out and every language found in the
   files is available.
 - `quiz.languages()` lists what actually loaded.
@@ -98,8 +98,8 @@ createQuiz({ config: { syncAll: true } });
 
 A translation keeps its own text, answers and hints. Everything it leaves at the
 default (score, timer, media, layout, background, colour scheme, classes,
-grading, placement, flow) is copied from the root language. `SyncAll => true`
-asks for the same for one question; `SyncAll => false` opts one question out.
+grading, placement, flow) is copied from the root language. `sync-all => true`
+asks for the same for one question; `sync-all => false` opts one question out.
 
 ## The interface
 
@@ -138,7 +138,7 @@ Every tag still resolves:
 - `nl-BE` finds `nl`.
 - `de-AT` finds `de`.
 
-Content works the same way: `Language => PT-BR` and `questions.pt-br.trivia`
+Content works the same way: `language => pt-br` and `questions.pt-br.quiz`
 both load as `PT-BR`.
 
 ### Override any string

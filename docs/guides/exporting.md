@@ -46,22 +46,22 @@ The commands need the project on your computer. [Install](../appendix/install)
 covers that once; the buttons above need none of it.
 
 ```bash
-bun run src/cli/index.ts build quiz.trivia --format html --out quiz.html
-bun run src/cli/index.ts build quiz.trivia --format html --answers --out handout.html
-bun run src/cli/index.ts build quiz.trivia --format json --out quiz.json
-bun run src/cli/index.ts build quiz.trivia --format gift --out quiz.gift
-bun run src/cli/index.ts build quiz.trivia --format qti  --out quiz.xml
-bun run src/cli/index.ts build quiz.trivia --format csv  --out questions.csv
+bun run src/cli/index.ts build quiz.quiz --format html --out quiz.html
+bun run src/cli/index.ts build quiz.quiz --format html --answers --out handout.html
+bun run src/cli/index.ts build quiz.quiz --format json --out quiz.json
+bun run src/cli/index.ts build quiz.quiz --format gift --out quiz.gift
+bun run src/cli/index.ts build quiz.quiz --format qti  --out quiz.xml
+bun run src/cli/index.ts build quiz.quiz --format csv  --out questions.csv
 ```
 
 | Output           | Use                                 |
 | ---------------- | ----------------------------------- |
-| Embedded JSON v3 | Offline packs, other tools          |
+| Embedded JSON v3 | Other tools                         |
 | Standalone HTML  | One file to email or host           |
 | HTML + `--answers` | A handout for printing            |
 | GIFT / QTI       | Moodle, Canvas, Blackboard          |
 | CSV              | Spreadsheets, Kahoot/Quizlet import |
-| Offline pack (`pack`) | USB stick, `file://`           |
+| Bundle (`export`)  | The store, a site, a USB stick     |
 
 ## Paper matches the screen
 
@@ -88,8 +88,8 @@ host config, and both the screen and the paper move together.
 A spreadsheet or a Markdown file into Trivia Syntax:
 
 ```bash
-bun run src/cli/index.ts import questions.csv --out quiz.trivia
-bun run src/cli/index.ts import notes.md --format markdown --out quiz.trivia
+bun run src/cli/index.ts import questions.csv --out quiz.quiz
+bun run src/cli/index.ts import notes.md --format markdown --out quiz.quiz
 ```
 
 CSV expects a header row. Markdown reads headings as questions and bullets as
@@ -138,8 +138,8 @@ directly if you keep your own list of attempts.
 ## Grading a stack of answers
 
 ```bash
-bun run src/cli/index.ts grade quiz.trivia --answers responses.json
-bun run src/cli/index.ts grade quiz.trivia --answers responses.json --csv
+bun run src/cli/index.ts grade quiz.quiz --answers responses.json
+bun run src/cli/index.ts grade quiz.quiz --answers responses.json --csv
 ```
 
 `responses.json` is either a map of question id to response, or

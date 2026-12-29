@@ -27,6 +27,9 @@ export interface ParsedArgs {
   readonly targets: string[];
 }
 
+/** These never take a value, so `--zip quiz.quiz` keeps its file. */
+const SWITCHES = new Set(["answers", "assets", "csv", "json", "site", "strict", "write", "zip"]);
+
 /** Flags, their values and the paths that are neither. */
 export function parseArgs(arguments_: readonly string[]): ParsedArgs {
   const flags: Record<string, string | true> = {};
@@ -42,7 +45,7 @@ export function parseArgs(arguments_: readonly string[]): ParsedArgs {
     }
     const key = argument.slice(2);
     const next = arguments_[index + 1];
-    if (next !== undefined && !next.startsWith("--")) {
+    if (!SWITCHES.has(key) && next !== undefined && !next.startsWith("--")) {
       flags[key] = next;
       index += 1;
     } else {

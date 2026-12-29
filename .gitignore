@@ -16,3 +16,4 @@ dist/types/
 # Screenshots from a review run. Worth looking at, not source.
 test/artifacts/
 .DS_Store
+dist/bundles/

@@ -45,6 +45,9 @@ const ITEM_WORDS: Readonly<Record<string, string>> = {
 const kebab = (name: string): string =>
   name.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
 
+/** How a question setting is spelled in a file: `AlsoAccept` is `also-accept`. */
+export const familyName = (key: string): string => ITEM_WORDS[key] ?? kebab(key);
+
 function groupsOf(attributes: readonly AstAttribute[]): Group[] {
   const groups = new Map<string, Group>();
   for (const attribute of attributes) {

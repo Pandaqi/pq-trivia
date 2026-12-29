@@ -30,9 +30,10 @@ from the latest release, or run `bun run build` in this repo and take it from
 
 ```html
 <script id="quiz-text" type="text/plain">
-  Title => Friday Night
-  Question => Which band wrote "Bohemian Rhapsody"?
-  Answers => Queen
+  # Friday Night
+
+  ### Which band wrote "Bohemian Rhapsody"?
+  answers => Queen
 </script>
 <script src="pq-trivia.min.js"></script>
 ```
@@ -81,7 +82,7 @@ The wizard is not in a normal build. Add it with `bun run build --editor`; see
 <script type="module" src="player.js"></script>
 
 <pq-trivia
-  src="my-quiz.trivia"
+  src="my-quiz.quiz"
   theme="themes/forest/"
   seed="quiz-night"
 ></pq-trivia>

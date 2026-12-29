@@ -159,7 +159,7 @@ screen. A phone that won gets its own small party. The setting lives in the quiz
 header:
 
 ```txt
-Celebration => false
+celebration => false
 ```
 
 Or turn it off for a host page you built yourself:

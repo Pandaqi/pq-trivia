@@ -7,7 +7,7 @@ const quiz = createQuiz({
   config: { seed: "quiz-night", shuffleQuestions: false },
 });
 
-await quiz.load({ type: "text", text, file: "quiz.trivia" });
+await quiz.load({ type: "text", text, file: "quiz.quiz" });
 ```
 
 ## The one-liner
@@ -42,7 +42,7 @@ shell around the factory, so the state getters stay live.
 
 ## Config
 
-Every key below also works in the `.trivia` header. The
+Every key below also works in the `.quiz` header. The
 [reference](../../syntax/reference) lists the header spelling of each one.
 Code wins over the file.
 
@@ -94,7 +94,7 @@ Code wins over the file.
 | `roundTimer`          | none       | Default round limit, in milliseconds          |
 
 `quizLimit` and `roundTimer` are milliseconds in code. The header takes a
-duration: `QuizLimit => 45m`.
+duration: `quiz-time => 45m`.
 
 ### Play
 
@@ -186,7 +186,7 @@ duration: `QuizLimit => 45m`.
 | `subFolderMedia`             | none        | Folder for relative media                     |
 | `subFolderTheme`             | `themes/`   | Folder for a bare `theme` name                |
 | `subFolderQuestions`         | none        | Folder for question files                     |
-| `questions`                  | none        | Exact names, or `questions-*.trivia` to probe |
+| `questions`                  | none        | Exact names, or `questions-*.quiz` to probe |
 | `theme`                      | none        | Theme folder or `.css`               |
 
 ### Parsing and data
@@ -202,8 +202,8 @@ duration: `QuizLimit => 45m`.
 ## Load
 
 ```ts
-await quiz.load({ type: "text", text, file: "quiz.trivia" });
-await quiz.load({ type: "files", files: [{ name: "a.trivia", text }] });
+await quiz.load({ type: "text", text, file: "quiz.quiz" });
+await quiz.load({ type: "files", files: [{ name: "a.quiz", text }] });
 await quiz.load({ type: "inline", data: embeddedJson });
 await quiz.load({ type: "encrypted", data: lockedJson });
 await quiz.load({ type: "model", quiz: preparedModel });
@@ -362,7 +362,7 @@ nothing should grow.
 ## `<pq-trivia>`
 
 ```html
-<pq-trivia src="quiz.trivia" seed="music-night" shuffle-questions></pq-trivia>
+<pq-trivia src="quiz.quiz" seed="music-night" shuffle-questions></pq-trivia>
 ```
 
 Light DOM. One quiz per element. `element.quiz` gives you the controller;
@@ -387,12 +387,12 @@ Light DOM. One quiz per element. `element.quiz` gives you the controller;
 | `filename`           | Base name for probing                         |
 | `file-extensions`    | Extensions to try when probing                |
 | `questions-folder`   | Folder for question files                     |
-| `auto-discover`      | Probe `questions-0.trivia`, …                 |
+| `auto-discover`      | Probe `questions-0.quiz`, …                 |
 
 `auto-discover` is off by default. An explicit `filenames` list works without
 it.
 
-Relative media (`Media => media/a.ogg`), `srcset`, posters, captions and bare
+Relative media (`media => media/a.ogg`), `srcset`, posters, captions and bare
 theme names resolve from the quiz file's own folder, which the element derives
 from `src`. A quiz on `/quizzes/sound/` therefore also works when the page around
 it lives at `/nl/quizzes/sound/`, and a wrapper never has to pass `base-url` to

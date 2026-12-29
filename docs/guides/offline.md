@@ -5,45 +5,48 @@ USB stick, a laptop or a school computer before you leave.
 
 A pub with bad Wi-Fi is the normal case, not the edge case.
 
-## The pack
+## The bundle
 
-The pack command comes with the project. If `bun` is not set up yet,
+`export` comes with the project. If `bun` is not set up yet,
 [Install](../appendix/install) has the one-time steps.
 
 ```bash
-bun run src/cli/index.ts pack questions/my-quiz.trivia --out dist/pack/night
+bun run src/cli/index.ts export my-quiz.quiz --zip
 ```
 
-The folder holds:
+It needs Chrome or Edge on the computer, for the pictures and the PDFs. It uses
+it headless, in a throwaway profile. Elsewhere? Set `PQ_BROWSER` to the program.
 
-| File               | What it is                                                   |
-| ------------------ | ------------------------------------------------------------ |
-| `index.html`       | The page. The quiz text is inside it.                        |
-| `quiz.trivia`      | The same quiz as a file you can edit.                        |
-| `pq-trivia.min.js` | The player.                                                  |
-| `pq-qr.min.js`     | The QR encoder, loaded only when a lobby draws one.          |
-| `style.css`        | Paper, for the screen.                                       |
-| `print.css`        | The print sheet.                                             |
-| `manifest.json`    | The pack's inventory: name, version, seed, count, file list. |
-| `sw.js`            | The service worker.                                          |
-| `media/…`          | Local media, under `subFolderMedia` (default `media/`).      |
+You get a folder named after the quiz's `id`:
 
-Open `index.html` from the folder. No network, no server. An absolute media URL
-still needs the network.
+| File | What it is |
+| --- | --- |
+| `index.html` | The page. Double click, no network. |
+| `pq-trivia.js`, `pq-qr.min.js` | The player, and the QR encoder for live rooms. |
+| `bundle.json` | Id, title, version, languages and every file. |
+| `source/` | The quiz and its media. |
+| `theme/` | The stylesheets, and the quiz's own theme. |
+| `assets/` | Thumbnail, banner and three shots. |
+| `print/<language>/` | The quiz, the answers and the answer form. A4, and US Letter for English. |
 
-## Updating a pack
+| Flag | Does |
+| --- | --- |
+| `--zip` | Also makes `<id>.zip`. |
+| `--site` | Leaves out the player and the PDFs. A site has its own. |
+| `--out <dir>` | Puts the folder there. |
+| `--seed <text>` | Sets the order. Same quiz and seed, same bundle. |
+| `--json` | One JSON answer. |
 
-The service worker caches the pack under a name that includes a content hash.
-Change the quiz, pack again, upload the folder, and the next visit finds the new
-worker. A small bar says "A new version is ready" and waits for a click. It does
-not swap the quiz out from under a player mid-round.
+Same bundle means: on the same computer, with the same browser version.
+
+`preview` makes the same page without pictures or PDFs. No browser needed.
 
 ## `file://`
 
 Browsers block `fetch` on `file://`. The player says so instead of failing
 mysteriously. Your options:
 
-1. Use a pack (`pack` inlines the text).
+1. Use a bundle (its `index.html` holds the text).
 2. Inline the quiz text in the page.
 3. Serve the folder locally: `bun run preview`.
 
@@ -69,50 +72,45 @@ again. Private window? It keeps a small memory cache and moves on.
 {
   "version": 3,
   "files": [
-    { "path": "questions.en.trivia", "language": "en" },
-    { "path": "questions.nl.trivia", "language": "nl" }
+    { "path": "questions.en.quiz", "language": "en" },
+    { "path": "questions.nl.quiz", "language": "nl" }
   ],
   "build": { "hash": "sha256-…" }
 }
 ```
 
 One manifest means no name guessing and no `HEAD` probing. Without one, a single
-`.trivia` file is fetched by its exact URL.
+`.quiz` file is fetched by its exact URL.
 
-This is the loader manifest that `browser.js` reads. A pack writes a different
-`manifest.json`: an inventory of its own files, with the title, seed and question
-count. The player never fetches that one.
+## Media in a bundle
 
-## Media in a pack
+Local media are copied into `source/`, where the quiz expects them. A file that
+is missing, or outside the quiz folder, stops the export.
 
-`pack` copies local media into `media/` (or the quiz's `subFolderMedia` folder)
-and adds every file to the service worker's cache list. A pack that points at a
-folder on your laptop is a pack that breaks in the pub.
+Absolute URLs are left alone: they belong to somebody else's network, and an
+offline bundle cannot promise them.
 
-Absolute URLs are left alone: they belong to somebody else's network, and the
-offline pack cannot promise them.
-
-## Signed packs
+## Signed bundles
 
 A hash catches a corrupted file. A signature says who shipped the pack.
 
 ```bash
 bun run src/cli/index.ts keygen --out keys
-bun run src/cli/index.ts pack quiz.trivia --out dist/pack/night --key keys/pq-pack-private.pem
-bun run src/cli/index.ts verify dist/pack/night
+bun run src/cli/index.ts export quiz.quiz --key keys/pq-pack-private.pem
+bun run src/cli/index.ts verify my-quiz-id
 ```
 
-`pack --key` writes `signature.json`: a SHA-256 per file, the Ed25519 public key
-and the signature. `verify` reads the folder, rehashes every file and checks the
-signature. Keep the private key off the web; the public key travels with the
-pack.
+`export --key` writes `signature.json`: a SHA-256 per file, the Ed25519 public
+key and the signature. `verify` reads the folder, rehashes every file and checks
+the signature. Keep the private key off the web; the public key travels with the
+bundle.
 
-No key? The pack still works. It just cannot prove where it came from.
+No key? The bundle still works. It just cannot prove where it came from.
 
 ## Encrypted quizzes
 
 ```bash
-bun run src/cli/index.ts encrypt quiz.trivia --passphrase "the usual one"
+bun run src/cli/index.ts encrypt quiz.quiz --passphrase "the usual one"
 ```
 
 The file is AES-GCM. Loading it needs `answersKey`:

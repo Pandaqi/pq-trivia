@@ -1,19 +1,21 @@
 /**
- * The words every tool in the family knows: `new`, `check` and `preview`.
+ * The words every tool in the family knows: `new`, `check`, `preview` and
+ * `export`.
  * With `--json` they answer `{ ok, problems, data }`. Exit 0 is good, 1 is a
  * mistake in the work and 2 is wrong use.
  */
 
-import { mkdtemp, stat, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, stat, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import {
   DiagnosticSeverity,
   type Diagnostic,
 } from "../core/syntax/diagnostics";
 import { checkAssets } from "./assets";
+import { exportCommand } from "./export/command";
+import { BundleProblem, collect } from "./export/files";
 import { readExpanded, type Flags } from "./lib";
-import { packCommand } from "./pack";
 
 interface Problem {
   readonly file: string;
@@ -61,6 +63,15 @@ function problemOf(file: string, diagnostic: Diagnostic): Problem {
     fix: diagnostic.suggestion ?? `Change line ${line}.`,
   };
 }
+
+/** Export's own trouble, in the shape of every other problem. */
+const problemFor = (file: string, text: string): Problem => ({
+  file,
+  line: 1,
+  what: text.replace(/^What: /, "").split("\nWhy: ")[0] ?? text,
+  why: /\nWhy: (.*)/.exec(text)?.[1] ?? "Nothing was written.",
+  fix: /\nHow: (.*)/.exec(text)?.[1] ?? "Fix that and run export again.",
+});
 
 const usage = (text: string): Answer => ({
   code: 2,
@@ -125,20 +136,37 @@ async function check(file: string): Promise<Answer> {
   };
 }
 
+/** The page a bundle would hold, in a temporary folder. No browser needed. */
 async function preview(file: string): Promise<Answer> {
   const checked = await check(file);
   if (checked.code !== 0) return checked;
   const folder = await mkdtemp(join(tmpdir(), "pq-trivia-"));
-  const log = console.log;
-  console.log = () => {};
-  const code = await packCommand([resolve(file)], { out: folder }).finally(
-    () => (console.log = log),
-  );
+  try {
+    const { files } = await collect(resolve(file), undefined);
+    for (const [path, content] of Object.entries(files)) {
+      await mkdir(dirname(join(folder, path)), { recursive: true });
+      await writeFile(join(folder, path), content);
+    }
+  } catch (error) {
+    if (!(error instanceof BundleProblem)) throw error;
+    return usage(error.message);
+  }
   const page = join(folder, "index.html");
-  return code === 0
-    ? { ...checked, data: { page }, text: `Open ${page}` }
-    : usage("The preview could not be made.");
+  return { ...checked, data: { page }, text: `Open ${page}` };
 }
+
+async function bundle(file: string, flags: Flags): Promise<Answer> {
+  const checked = await check(file);
+  if (checked.code !== 0) return checked;
+  const made = await exportCommand(file, flags);
+  return { ...made, problems: made.code === 0 ? checked.problems : [problemFor(file, made.text)] };
+}
+
+const WORDS: Readonly<Record<string, (file: string, flags: Flags) => Promise<Answer>>> = {
+  check,
+  preview,
+  export: bundle,
+};
 
 /** Null when the word is not one of these. */
 export async function familyCommand(
@@ -146,7 +174,7 @@ export async function familyCommand(
   targets: readonly string[],
   flags: Flags,
 ): Promise<number | null> {
-  if (word !== "new" && word !== "check" && word !== "preview") return null;
+  if (word !== "new" && !Object.hasOwn(WORDS, word)) return null;
   const target = targets[0];
   let answer: Answer;
   if (target === undefined) {
@@ -156,7 +184,7 @@ export async function familyCommand(
   } else if (!(await isFile(resolve(target)))) {
     answer = usage(`${target}: no such file.`);
   } else {
-    answer = await (word === "check" ? check(target) : preview(target));
+    answer = await WORDS[word]!(target, flags);
   }
   if (flags["json"] === true) {
     const { problems, data } = answer;

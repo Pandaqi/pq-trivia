@@ -14,6 +14,7 @@ import {
   CONFIG_CODE_ONLY,
   CONFIG_HEADER_ROWS,
 } from "../src/core/syntax/configAttributes";
+import { familyName } from "../src/core/syntax/serialize";
 
 const ROOT = join(import.meta.dir, "..");
 const OUT = join(ROOT, "docs", "syntax", "reference.md");
@@ -28,11 +29,16 @@ const lines: string[] = [
   "| --- | --- | --- | --- | --- |",
 ];
 
+const names = new Set(listAttributes().map((one) => familyName(one.key)));
+
 for (const attribute of listAttributes()) {
-  const aliases = attribute.aliases.join(", ");
+  const name = familyName(attribute.key);
+  const aliases = [...new Set(attribute.aliases.map(familyName))]
+    .filter((alias) => alias !== name && !names.has(alias))
+    .join(", ");
   const notes = ATTRIBUTE_DESCRIPTIONS[attribute.key] ?? "";
   lines.push(
-    `| \`${attribute.key}\` | ${aliases} | ${attribute.type} | ${attribute.group} | ${notes} |`,
+    `| \`${name}\` | ${aliases} | ${attribute.type} | ${attribute.group} | ${notes} |`,
   );
 }
 

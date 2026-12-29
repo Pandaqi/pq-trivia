@@ -20,7 +20,7 @@ brings its own fonts, colours and backgrounds.
 ## Point a quiz at it
 
 ```html
-<pq-trivia src="quiz.trivia" theme="themes/forest/"></pq-trivia>
+<pq-trivia src="quiz.quiz" theme="themes/forest/"></pq-trivia>
 ```
 
 Or from a page that builds its own player:
@@ -33,7 +33,7 @@ mountQuiz(quiz, target);
 Or in the quiz header, where `forest` is a name under `themes/`:
 
 ```txt
-Theme => forest
+theme => forest
 ```
 
 A header value with a slash is used as a path. An attribute wins over the header.
@@ -46,7 +46,7 @@ settings file. Serve the folder, or let the author pick it.
 Before a quiz night, ask the CLI whether the folder is complete:
 
 ```bash
-bun run src/cli/index.ts validate my-quiz.trivia --assets
+bun run src/cli/index.ts validate my-quiz.quiz --assets
 ```
 
 It reads the settings file and checks the stylesheet, every font and every
@@ -60,7 +60,7 @@ change the root, for example `theme: "forest", subFolderTheme: "theme/"`.
 
 ## Colour schemes
 
-A question can ask for a named scheme with `ColorScheme => night`. The theme
+A question can ask for a named scheme with `color-scheme => night`. The theme
 defines it in a block:
 
 ```txt
@@ -146,7 +146,7 @@ A page can open a theme folder from disk. Nothing is uploaded; the files stay
 local and become blob URLs.
 
 ```html
-<pq-trivia src="quiz.trivia" theme-upload></pq-trivia>
+<pq-trivia src="quiz.quiz" theme-upload></pq-trivia>
 ```
 
 That puts **Load a theme folder** on the start screen, whether or not a theme is
@@ -188,7 +188,7 @@ result gets the same on the results page. On by default.
 Turn it off in the header:
 
 ```txt
-Celebration => false
+celebration => false
 ```
 
 A theme changes the celebration colours with five tokens.
@@ -208,12 +208,12 @@ shows the winner's celebration on the big screen and on the winning phone;
 ## Per-question styling
 
 ```txt
-Question => ...
-Class => loud wide
-Background => image: themes/forest/bg-waves.svg
+### ...
+class => loud wide
+background => image: themes/forest/bg-waves.svg
 ```
 
-`Class` adds a class to the slide. Names without `pq-` get that prefix.
+`class` adds a class to the slide. Names without `pq-` get that prefix.
 
 ### Built-in classes
 
@@ -229,8 +229,8 @@ Write the short name; the prefix is added for you.
 | `spotlight` | Dims the edges, so the middle is the only thing lit.      |
 
 ```txt
-Question => Name this painting.
-Class => spotlight center
+### Name this painting.
+class => spotlight center
 ```
 
 Order does not matter. Every theme keeps these five, so content written on Paper

@@ -22,12 +22,15 @@ Without `type` it is guessed: `[blank]` is a cloze, `::` a match, otherwise open
 | `pq-trivia new <id>` | Makes `<id>.quiz` to start from |
 | `pq-trivia check <file>` | Finds mistakes: line, what, why, how to fix |
 | `pq-trivia preview <file>` | Makes a page that plays on this computer |
+| `pq-trivia export <file>` | The finished bundle: page, pictures, PDFs. Needs Chrome or Edge. `--zip`, `--site` |
 
 Add `--json` for `{ ok, problems, data }`. Exit 0 is good, 1 a mistake in the quiz, 2 wrong use.
 
 ## In a web page
 
 `<pq-trivia src="my.quiz" lang="en" mode="play"></pq-trivia>`, or `mount(element, { text })` from the package.
+
+`mode` is `play`, `teach` (same as play for now), `test` (answers stay hidden) or `print` (paper).
 
 ## Three examples
 

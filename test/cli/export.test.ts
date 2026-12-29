@@ -143,8 +143,12 @@ describe.skipIf(findBrowser() === null)(`export with a browser${NEEDS}`, () => {
 
   test("prints the quiz, the answers and the form on A4 and Letter, without today's date", () => {
     for (const work of ["questions", "answers", "form"]) {
-      expect(pageSize(join(out, `print/en/small-space-${work}-a4.pdf`))).toEqual([595, 842]);
-      expect(pageSize(join(out, `print/en/small-space-${work}-letter.pdf`))).toEqual([612, 792]);
+      // The browser snaps a page to its own pixels, so a point either way.
+      const a4 = pageSize(join(out, `print/en/small-space-${work}-a4.pdf`));
+      expect(Math.abs(a4[0]! - 595) + Math.abs(a4[1]! - 842)).toBeLessThanOrEqual(2);
+      // The browser snaps a page to its own pixels, so a point either way.
+      const letter = pageSize(join(out, `print/en/small-space-${work}-letter.pdf`));
+      expect(Math.abs(letter[0]! - 612) + Math.abs(letter[1]! - 792)).toBeLessThanOrEqual(2);
       expect(readFileSync(join(out, `print/en/small-space-${work}-a4.pdf`), "latin1")).not.toContain(`D:${new Date().getFullYear()}`);
     }
   });

@@ -28,9 +28,10 @@
 
 ```html
 <script id="quiz-text" type="text/plain">
-  Title => Friday Night
-  Question => Which band wrote "Bohemian Rhapsody"?
-  Answers => Queen
+  # Friday Night
+
+  ### Which band wrote "Bohemian Rhapsody"?
+  answers => Queen
 </script>
 <script src="v3/pq-trivia.min.js"></script>
 ```
@@ -43,7 +44,7 @@ Served pages can use the element and the theme folder:
 <link rel="stylesheet" href="v3/themes/paper.css" />
 <script type="module" src="v3/player.js"></script>
 
-<pq-quiz src="quiz.trivia" theme="themes/forest/" seed="music-night"></pq-quiz>
+<pq-trivia src="quiz.quiz" theme="themes/forest/" seed="music-night"></pq-trivia>
 ```
 
 Live mode is a separate import:
@@ -58,6 +59,6 @@ Live mode is a separate import:
 </script>
 ```
 
-Offline pack, manifests, worker parsing and caching are described in
+Offline bundle, manifests, worker parsing and caching are described in
 `docs/guides/offline.md`. Printing, exports and the API are in `docs/`.
 

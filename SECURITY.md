@@ -28,7 +28,7 @@ Please do not open a public issue for a live problem.
   code is the only secret.
 - **`file://` is limited by the browser,** not by us.
 - **Third-party media.** A quiz can point at any URL. That request leaves the
-  machine. The offline pack and local media do not.
+  machine. The offline bundle and local media do not.
 
 ## Supported versions
 

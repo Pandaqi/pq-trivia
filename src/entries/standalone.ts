@@ -57,9 +57,10 @@ import {
   resolveThemeFolder,
   setTheme,
   themeFromFiles,
+  themeFromText,
 } from "../ui/platform/browser/theme";
 import { applyShareOrder } from "../ui/platform/browser/exports";
-import { mountQuiz } from "../ui/preact/mount";
+import { mountPrintSheet, mountQuiz } from "../ui/preact/mount";
 import { defineQuizElement } from "../ui/dom/quizElement";
 
 const PAPER = [
@@ -299,7 +300,8 @@ function boot(): void {
   // is where the buttons to insert a quiz file and a theme live.
   const text = source?.textContent ?? "";
   const join = codeFromUrl(location.search);
-  if (document.querySelector("pq-trivia") !== null) {
+  const bare = document.documentElement.dataset["pqBoot"] === "off";
+  if (bare || document.querySelector("pq-trivia") !== null) {
     return;
   }
   const host = document.createElement("div");
@@ -316,10 +318,19 @@ function boot(): void {
   }
   const quiz = new Quiz({ config: { answersKey: browserAnswerKey } });
   mountQuiz(quiz, host);
+  // The quiz of this page, for whoever wants to steer it.
+  api.current = quiz;
   attachLiveAction(quiz);
   void quiz.load({ type: "text", text, file: "inline" }).then(() => {
     // `?seed=music-night&shuffle=1` is the same quiz, not the same answers.
     applyShareOrder(quiz);
+    // A bundle writes its theme into the page.
+    const carried = document.getElementById("quiz-theme");
+    if (carried !== null) {
+      const folder = carried.dataset["folder"] ?? "themes/";
+      setTheme(themeFromText(carried.textContent ?? "", folder));
+      return;
+    }
     const name = quiz.meta?.theme;
     if (name === null || name === undefined || name.trim().length === 0) {
       return;
@@ -336,6 +347,8 @@ const api = {
   Quiz,
   createQuiz,
   mountQuiz,
+  mountPrintSheet,
+  current: null as Quiz | null,
   mountLive,
   mountJoinDialog,
   startLive,
@@ -350,6 +363,7 @@ const api = {
   planQuiz,
   loadTheme,
   themeFromFiles,
+  themeFromText,
   setTheme,
   boot,
 };

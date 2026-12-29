@@ -28,7 +28,7 @@ Every `[data-pq-wizard]` element gets one. Or mount it yourself:
 import { mountQuizWizard } from "./editor.js";
 
 const wizard = mountQuizWizard(document.getElementById("wizard"), {
-  text: "### First question\nAnswers => One | Two",
+  text: "### First question\nanswers => One | Two",
 });
 
 wizard.text(); // the current buffer
@@ -70,8 +70,8 @@ edit, so a tweak never throws you back to the start screen.
 
 ## Opening and saving
 
-- **Save** downloads `your-quiz.trivia`. That file plays in any normal build.
-- **Open file** reads `.trivia`, `.txt` and `.md`. Several files merge in name
+- **Save** downloads `your-quiz.quiz`. That file plays in any normal build.
+- **Open file** reads `.quiz`, `.txt` and `.md`. Several files merge in name
   order.
 - **Open folder** asks for directory access where the browser has it. Picked
   media lands in `media/` inside it, and **Save to folder** writes back there.

@@ -72,5 +72,5 @@ purpose. Every language is equal, not a fallback.
 ## Content versus interface
 
 Filtering changes the **interface** language. Quiz content still comes from the
-`.trivia` files. A filtered build still plays a quiz written in any language;
+`.quiz` files. A filtered build still plays a quiz written in any language;
 the buttons use the build's language, the questions are whatever the file says.

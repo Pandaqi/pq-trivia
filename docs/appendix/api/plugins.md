@@ -44,10 +44,10 @@ await quiz.load({ type: "text", text });
 The quiz file asks for it by name:
 
 ```trivia
-Question => Are you sure about this one?
-Answers => yes | no
-Points => 2
-Type => Confidence
+### Are you sure about this one?
+type => confidence
+answers => yes | no
+points => 2
 ```
 
 ## What the plugin gets
@@ -61,11 +61,11 @@ Anything the type needs of its own goes in the question's `extra` record, where
 unknown attributes already land:
 
 ```trivia
-Type => Confidence
-SurePoints => 2
+type => confidence
+sure-points => 2
 ```
 
-`question.extra["SurePoints"]` holds `["2"]`.
+`question.extra["sure-points"]` holds `["2"]`.
 
 ## Rendering
 
@@ -79,7 +79,7 @@ screen or a paper version.
 ## Order matters for parsing
 
 Register the type before `load()`. The parser needs the name to accept
-`Type => Confidence`; without it you get a diagnostic and an open question.
+`type => confidence`; without it you get a diagnostic and an open question.
 Registering after a load still works for grading and rendering, and the loaded
 questions are validated then.
 

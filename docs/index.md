@@ -30,7 +30,7 @@ a laptop, a USB stick or a school computer.
 1. **Download two files.** `pq-trivia.min.js` and `index.html`, from the
    [latest release](https://github.com/Pandaqi/pq-trivia/releases/latest).
 2. **Put them in one folder** and double-click `index.html`.
-3. **Insert a quiz file.** Press the button, pick your `.trivia` file, and play.
+3. **Insert a quiz file.** Press the button, pick your `.quiz` file, and play.
 
 No quiz file yet? [The five-minute quiz](/getting-started/quick-start) has a small
 one you can copy, and walks through the rest.
