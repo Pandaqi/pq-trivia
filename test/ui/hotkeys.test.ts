@@ -172,6 +172,18 @@ describe("hotkeys and typing", () => {
   });
 });
 
+describe("buttons", () => {
+  test("Enter on a button presses that button", async () => {
+    quiz.goTo(0);
+    await settle();
+    const button = document.querySelector<HTMLElement>(".pq-toolbar button")!;
+    const press = new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true });
+    button.focus();
+    button.dispatchEvent(press);
+    expect(press.defaultPrevented).toBe(false);
+  });
+});
+
 describe("dictation", () => {
   test("off by default, a mic bubble when enabled", async () => {
     const scope = window as unknown as Record<string, unknown>;
