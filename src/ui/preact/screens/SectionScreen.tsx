@@ -18,10 +18,10 @@ import { useT, type Translate } from "../i18n";
 /** The four variables every round-coloured page sets. */
 export function accentStyle(colour: RoundColour): string {
   return [
-    `--pq-accent:${colour.shade}`,
-    `--pq-accent-ink:${colour.ink}`,
-    `--pq-round-accent:${colour.base}`,
-    `--pq-round-shade:${colour.shade}`,
+    `--pq-accent:var(--pq-calm-accent,${colour.shade})`,
+    `--pq-accent-ink:var(--pq-calm-ink,${colour.ink})`,
+    `--pq-round-accent:var(--pq-calm-accent,${colour.base})`,
+    `--pq-round-shade:var(--pq-calm-shade,${colour.shade})`,
   ].join(";");
 }
 

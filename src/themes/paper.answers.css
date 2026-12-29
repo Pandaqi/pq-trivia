@@ -207,7 +207,7 @@
 
     .pq-split-right {
       padding-left: var(--pq-space);
-      border-left: 1px dashed var(--pq-line);
+      border-left: 1px solid var(--pq-line);
     }
   }
 

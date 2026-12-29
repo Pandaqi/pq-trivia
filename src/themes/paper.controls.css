@@ -471,7 +471,7 @@
   margin-top: var(--pq-gap);
 }
 
-/* A section heading: bigger, bold, in ink, with a dotted rule under the lot. */
+/* A section heading: bigger, bold, in ink, with a rule under the lot. */
 .pq-settings-group legend,
 .pq-settings-section > summary {
   display: flex;

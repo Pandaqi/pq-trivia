@@ -631,11 +631,20 @@
   filter: saturate(0.7);
 }
 
+/* Without a theme a round has no hue of its own: the neutral one is enough. */
+.pq-quiz:not([data-themed]) {
+  --pq-calm-accent: var(--neutral-accent);
+  --pq-calm-ink: var(--neutral-accent-ink);
+  --pq-calm-shade: var(--neutral-accent);
+  --pq-calm-strip: var(--neutral-raised);
+  --pq-calm-strip-ink: var(--neutral-ink);
+}
+
 /* A question slide wears the round's colour. */
 .pq-screen-question .pq-meta-strip {
   border-bottom: 4px solid var(--pq-round-accent, var(--pq-accent));
-  background: var(--pq-round-shade, var(--pq-strip));
-  color: var(--pq-accent-ink, var(--pq-strip-ink));
+  background: var(--pq-calm-strip, var(--pq-round-shade, var(--pq-strip)));
+  color: var(--pq-calm-strip-ink, var(--pq-accent-ink, var(--pq-strip-ink)));
 
   .pq-points {
     color: inherit;
