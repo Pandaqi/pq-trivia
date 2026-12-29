@@ -51,7 +51,7 @@ export function neutralCss(text: string): string {
 }
 
 const face = (bytes: Uint8Array, range: string) =>
-  `@font-face {\n  font-family: "Figtree";\n  font-style: normal;\n  font-weight: 300 900;\n  font-display: swap;\n  src: url(data:font/woff2;base64,${Buffer.from(bytes).toString("base64")}) format("woff2");\n  unicode-range: ${range};\n}`;
+  `@font-face {\n  font-family: "Figtree";\n  font-style: normal;\n  font-weight: 300 900;\n  font-display: swap;\n  src: url(data:font/woff2;base64,${btoa(String.fromCharCode(...bytes))}) format("woff2");\n  unicode-range: ${range};\n}`;
 
 export function neutralFontCss(latin: Uint8Array, ext: Uint8Array): string {
   return [
