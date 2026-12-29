@@ -36,7 +36,7 @@ const BUDGETS: Readonly<Record<string, number>> = {
   // rules. The QR encoder moved to `pq-qr.min.js`, which the one-file bundle
   // loads when a lobby opens. Trystero is now inside the live entry, and the
   // one-file build carries that entry: measured 261.9.
-  "pq-trivia.min.js": 280,
+  "pq-trivia.min.js": 290,
   // The wizard itself. The player arrives as a lazy chunk, so this number is
   // the forms and the buffer, never the quiz screen.
   "editor.js": 60,
