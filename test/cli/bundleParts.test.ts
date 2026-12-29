@@ -9,7 +9,10 @@ import { FREEZE } from "../../src/cli/export/pictures";
 const bytes = (text: string) => new TextEncoder().encode(text);
 
 describe("the ZIP", () => {
-  const files = { "b/two.txt": bytes("two two two two"), "a.txt": bytes("one") };
+  const files = {
+    "b/two.txt": bytes("two two two two"),
+    "a.txt": bytes("one"),
+  };
 
   test("is the same whatever order the files come in", () => {
     const other = { "a.txt": files["a.txt"], "b/two.txt": files["b/two.txt"] };
@@ -23,7 +26,9 @@ describe("the ZIP", () => {
     const packed = zip.readUInt32LE(18);
     const start = 30 + zip.readUInt16LE(26);
     expect(zip.toString("utf8", 30, start)).toBe("a.txt");
-    expect(inflateRawSync(zip.subarray(start, start + packed)).toString()).toBe("one");
+    expect(inflateRawSync(zip.subarray(start, start + packed)).toString()).toBe(
+      "one",
+    );
   });
 });
 
@@ -35,7 +40,9 @@ describe("print", () => {
 
   test("dates and ids never differ between two runs", () => {
     const pdf = (date: string, id: string) =>
-      bytes(`%PDF-1.4\n<< /CreationDate (D:${date}+00'00') /ModDate (D:${date}+00'00') >>\n/ID [<${id}> <${id}>]\n`);
+      bytes(
+        `%PDF-1.4\n<< /CreationDate (D:${date}+00'00') /ModDate (D:${date}+00'00') >>\n/ID [<${id}> <${id}>]\n`,
+      );
     const first = stablePdf(pdf("20260101120000", "0AF1"));
     expect(first).toEqual(stablePdf(pdf("20270202130000", "9BC2")));
     expect(first.length).toBe(pdf("20260101120000", "0AF1").length);
@@ -44,7 +51,11 @@ describe("print", () => {
 
 describe("product pictures show the quiz, not its controls for hosts", () => {
   test("live rooms and the file picker stay out of the shot", () => {
-    for (const part of [".pq-live-actions", ".pq-insert", ".pq-settings-toggle"]) {
+    for (const part of [
+      ".pq-live-actions",
+      ".pq-insert",
+      ".pq-settings-toggle",
+    ]) {
       expect(FREEZE).toContain(part);
     }
     expect(FREEZE).toContain("display:none");

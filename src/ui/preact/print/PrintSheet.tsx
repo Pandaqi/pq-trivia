@@ -74,7 +74,6 @@ function Cover({
   const seed = quiz.config.seed ?? "";
   return (
     <Page className="pq-print-cover">
-      <p class="pq-cover-kicker">{t("startKicker")}</p>
       <h1 class="pq-cover-title">{title}</h1>
       {meta?.description === null || meta?.description === undefined ? null : (
         <p class="pq-cover-description">{meta.description}</p>

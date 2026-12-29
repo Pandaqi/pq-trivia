@@ -10,7 +10,7 @@
  * `<html>` only sets `color-scheme`.
  */
 
-:root {
+:where(:root) {
   color-scheme: light dark;
 
   /* Figtree is bundled with the player: one variable file, two subsets. */
@@ -425,8 +425,8 @@
 /* The quiz owns the window, so the page must not scroll as well. Without this
    the browser's default 8px body margin pushes the page 16px past the screen
    and you get a scrollbar inside a scrollbar. */
-html,
-body {
+:where(html:has(> body > .pq-quiz, > body > pq-trivia)),
+:where(body:has(> .pq-quiz, > pq-trivia)) {
   margin: 0;
   height: 100%;
 }

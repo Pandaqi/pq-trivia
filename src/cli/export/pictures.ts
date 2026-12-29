@@ -17,13 +17,13 @@ const MAX_ANSWERS = 4;
 const LETTERS = ["A", "B", "C", "D"];
 
 /** A still moment: no clock, no chance, no moving parts. */
-const FREEZE = `
+export const FREEZE = `
   Date.now = () => 0;
   Math.random = () => 0.42;
   localStorage.clear();
   addEventListener("DOMContentLoaded", () => {
     const style = document.createElement("style");
-    style.textContent = "*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}";
+    style.textContent = "*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}.pq-live-actions,.pq-insert,.pq-settings-toggle{display:none!important}";
     document.head.append(style);
   });
 `;
@@ -49,40 +49,56 @@ const settled = (images: readonly string[]) => `(async () => {
 })()`;
 
 /** Markdown marks have no place on a poster. */
-const plain = (text: string) => text.replace(/!\[[^\]]*\]\([^)]*\)|[*_`]/g, "").trim();
+const plain = (text: string) =>
+  text.replace(/!\[[^\]]*\]\([^)]*\)|[*_`]/g, "").trim();
 
 function stats({ quiz, language }: Poster): string {
   const t = translator(language);
   const count = (number: number, word: string) =>
-    number === 0 ? "" : `<li><b>${number}</b> ${escapeHtml(t(pluralKey(number, word)))}</li>`;
+    number === 0
+      ? ""
+      : `<li><b>${number}</b> ${escapeHtml(t(pluralKey(number, word)))}</li>`;
   return `<ul>${count(quiz.questions.length, "question")}${count(quiz.rounds.length > 1 ? quiz.rounds.length : 0, "round")}</ul>`;
 }
 
 /** The first question with short written answers, for the banner. */
 function sample(quiz: QuizModel): string {
-  const written = (answer: string) => parseMediaDescriptor(answer).kind === MediaKind.File;
+  const written = (answer: string) =>
+    parseMediaDescriptor(answer).kind === MediaKind.File;
   const question = quiz.questions.find(
-    (one) => one.answers.length >= 2 && one.answers.every((answer) => written(answer.text) && answer.text.length < 40),
+    (one) =>
+      one.answers.length >= 2 &&
+      one.answers.every(
+        (answer) => written(answer.text) && answer.text.length < 40,
+      ),
   );
   if (question === undefined) return "";
   const answers = question.answers
     .slice(0, MAX_ANSWERS)
-    .map((answer, index) => `<li><b>${LETTERS[index]}</b>${escapeHtml(plain(answer.text))}</li>`);
+    .map(
+      (answer, index) =>
+        `<li><b>${LETTERS[index]}</b>${escapeHtml(plain(answer.text))}</li>`,
+    );
   return `<div class="card"><h2>${escapeHtml(plain(question.text.map((one) => one.text).join(" ")))}</h2><ol>${answers.join("")}</ol></div>`;
 }
 
 function themeStyles({ theme, themeFolder }: Poster): string {
   if (theme === null) return "";
-  const tokens = Object.entries(theme.tokens).map(([name, value]) => `${name}:${value};`);
-  const faces = theme.fonts.map(
-    (font) => {
-      const { weight, style } = fontOptions(font);
-      return `@font-face{font-family:"${font.family}";src:url("${themeFolder}${font.file}");font-weight:${weight};font-style:${style}}`;
-    },
+  const tokens = Object.entries(theme.tokens).map(
+    ([name, value]) => `${name}:${value};`,
   );
-  const slots = theme.fonts.map((font) => `--pq-font-${font.slot}:"${font.family}";`);
+  const faces = theme.fonts.map((font) => {
+    const { weight, style } = fontOptions(font);
+    return `@font-face{font-family:"${font.family}";src:url("${themeFolder}${font.file}");font-weight:${weight};font-style:${style}}`;
+  });
+  const slots = theme.fonts.map(
+    (font) => `--pq-font-${font.slot}:"${font.family}";`,
+  );
   const [background] = theme.backgrounds;
-  const image = background === undefined ? "" : `body{background-image:url("${themeFolder}${background}")}`;
+  const image =
+    background === undefined
+      ? ""
+      : `body{background-image:url("${themeFolder}${background}")}`;
   return `${faces.join("")}:root{${tokens.join("")}${slots.join("")}}${image}`;
 }
 
@@ -114,7 +130,10 @@ function titleSize(title: string): number {
 
 export function posterPage(poster: Poster, wide: boolean): string {
   const t = translator(poster.language);
-  const summary = poster.summary === "" ? "" : `<p class="summary">${escapeHtml(plain(poster.summary))}</p>`;
+  const summary =
+    poster.summary === ""
+      ? ""
+      : `<p class="summary">${escapeHtml(plain(poster.summary))}</p>`;
   return `<!doctype html>
 <html lang="${poster.language}"><head><meta charset="utf-8">
 <link rel="stylesheet" href="theme/paper.css">
@@ -146,7 +165,9 @@ export async function pictureFiles(
   poster: Poster,
 ): Promise<Record<string, Uint8Array>> {
   const files: Record<string, Uint8Array> = {};
-  const images = poster.theme?.backgrounds.map((path) => `${poster.themeFolder}${path}`) ?? [];
+  const images =
+    poster.theme?.backgrounds.map((path) => `${poster.themeFolder}${path}`) ??
+    [];
   const url = (name: string) => pathToFileURL(join(stage, name)).href;
   await page.prepare(FREEZE);
   for (const [name, view, file] of [
@@ -162,7 +183,9 @@ export async function pictureFiles(
   const inPage = images.map((path) => `../${path}`);
   await page.evaluate("PQTrivia.current.loading");
   for (const [index, moment] of MOMENTS.entries()) {
-    await page.evaluate(`(() => { const quiz = PQTrivia.current; ${PICK} ${moment}; })()`);
+    await page.evaluate(
+      `(() => { const quiz = PQTrivia.current; ${PICK} ${moment}; })()`,
+    );
     await page.evaluate(settled(inPage));
     files[`assets/shot-${index + 1}.webp`] = await page.screenshot();
   }

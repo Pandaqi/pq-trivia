@@ -12,12 +12,11 @@ import { setTheme, themeFromFiles } from "../../platform/browser/theme";
 import { DiagnosticCodes } from "../../../core/syntax/diagnostics";
 import type { StartViewModel } from "../../../core/session/viewModel";
 import { pluralKey } from "../../../core/values/marks";
-import { Actions } from "../components/Actions";
+import { Actions, StartActions } from "../components/Actions";
 import { Inline } from "../components/Inline";
 import { Media } from "../components/Media";
 import { Problems } from "../components/Problems";
 import { useT } from "../i18n";
-import { quizButtons, showsButton } from "../toolbar";
 
 /** Pick a theme folder from disk. On unless turned off. */
 export function ThemePicker({
@@ -324,9 +323,6 @@ export function StartScreen({
     `${screen.questionCount} ${t(pluralKey(screen.questionCount, "question"))}`,
     `${screen.roundCount} ${t(pluralKey(screen.roundCount, "round"))}`,
   ];
-  if (screen.seed.length > 0) {
-    facts.push(t("printSeed", { seed: screen.seed }));
-  }
 
   // The strip at the top already says the quiz is empty. Repeating it under
   // "problems" makes a draft look broken.
@@ -355,7 +351,6 @@ export function StartScreen({
         />
       )}
       <header class="pq-header">
-        <p class="pq-kicker">{t("startKicker")}</p>
         <h1 class="pq-title" data-pq-heading tabIndex={-1}>
           {screen.title || t("untitled")}
         </h1>
@@ -401,35 +396,7 @@ export function StartScreen({
           {t("emptyQuiz")}
         </p>
       ) : (
-        <div class="pq-start-actions">
-          {showsButton(quizButtons(quiz), "play") ? (
-            <button
-              type="button"
-              class="pq-primary"
-              data-pq-action="start"
-              onClick={() => begin(PlayMode.Questions, false)}
-            >
-              {t("playQuestions")}
-            </button>
-          ) : null}
-          {showsButton(quizButtons(quiz), "answers") ? (
-            <button
-              type="button"
-              onClick={() => begin(PlayMode.Answers, false)}
-            >
-              {t("playAnswers")}
-            </button>
-          ) : null}
-          {quiz.config.allowInput !== false &&
-          showsButton(quizButtons(quiz), "interactive") ? (
-            <button
-              type="button"
-              onClick={() => begin(PlayMode.Questions, true)}
-            >
-              {t("playInteractive")}
-            </button>
-          ) : null}
-        </div>
+        <StartActions quiz={quiz} begin={begin} />
       )}
 
       {screen.resume === null ? null : (
@@ -460,10 +427,13 @@ export function StartScreen({
       )}
 
       <LoadQuestions quiz={quiz} />
-      <section class="pq-insert" aria-label={t("loadHeading")}>
-        <InsertQuizFile quiz={quiz} />
-        <ThemePicker quiz={quiz} />
-      </section>
+      {/* A file picker is for an empty player. With a quiz it lives in Settings. */}
+      {screen.questionCount > 0 ? null : (
+        <section class="pq-insert" aria-label={t("loadHeading")}>
+          <InsertQuizFile quiz={quiz} />
+          <ThemePicker quiz={quiz} />
+        </section>
+      )}
 
       {quiz.config.hideErrors === true ? null : (
         <Problems diagnostics={problems} />

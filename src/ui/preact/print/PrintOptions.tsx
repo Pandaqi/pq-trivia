@@ -18,7 +18,8 @@ import { Inline } from "../components/Inline";
 
 const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
-function valueNodes(text: string): JSX.Element {
+/** Marks become type. Paper never shows a raw `**`. */
+export function valueNodes(text: string): JSX.Element {
   return <Inline nodes={parseInline(text).nodes} />;
 }
 
@@ -93,7 +94,7 @@ function LabelList({
             <span class="pq-label pq-label-static">
               {valueNodes(text)}
               {target === undefined ? null : (
-                <span class="pq-label-target"> → {target}</span>
+                <span class="pq-label-target"> → {valueNodes(target)}</span>
               )}
             </span>
           </li>

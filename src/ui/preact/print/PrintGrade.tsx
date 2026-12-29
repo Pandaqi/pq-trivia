@@ -12,7 +12,7 @@ import { QuestionType, type QuestionModel } from "../../../core/model/question";
 import { pluralKey } from "../../../core/values/marks";
 import type { FormRound } from "./PrintForm";
 import { useT } from "../i18n";
-
+import { valueNodes } from "./PrintOptions";
 const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
 function correctText(question: QuestionModel): string {
@@ -83,10 +83,12 @@ export function PrintGrade({
                       {numbers ? questions.indexOf(question) + 1 : index + 1}
                     </td>
                     <td>
-                      {question.text.map((value) => value.text).join(" ")}
+                      {valueNodes(
+                        question.text.map((value) => value.text).join(" "),
+                      )}
                     </td>
                     <td class="pq-grade-correct">
-                      {correctText(question)}
+                      {valueNodes(correctText(question))}
                       {question.type === QuestionType.Choice
                         ? `\u00A0(${question.correct
                             .map((value) => {

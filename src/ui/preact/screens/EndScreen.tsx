@@ -19,8 +19,18 @@ function EndActions({
   readonly canGrade: boolean;
 }): JSX.Element {
   const t = useT();
+  const results = canGrade && showsButton(quizButtons(quiz), "grade");
   return (
     <>
+      {results ? (
+        <button
+          type="button"
+          class="pq-primary"
+          onClick={() => quiz.showResults()}
+        >
+          {t("seeResults")}
+        </button>
+      ) : null}
       {showsButton(quizButtons(quiz), "start") ? (
         <button type="button" onClick={() => quiz.goToStart()}>
           {t("backToStart")}
@@ -29,7 +39,7 @@ function EndActions({
       {showsButton(quizButtons(quiz), "answers") ? (
         <button
           type="button"
-          class="pq-primary"
+          class={results ? undefined : "pq-primary"}
           onClick={() => {
             quiz.setMode(PlayMode.Answers);
             quiz.restart();
@@ -48,11 +58,6 @@ function EndActions({
           }}
         >
           {t("playAgain")}
-        </button>
-      ) : null}
-      {canGrade && showsButton(quizButtons(quiz), "grade") ? (
-        <button type="button" onClick={() => quiz.showResults()}>
-          {t("seeResults")}
         </button>
       ) : null}
     </>

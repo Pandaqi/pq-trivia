@@ -172,12 +172,16 @@ export function Toolbar({ quiz, screen, onNext }: ToolbarProps): JSX.Element {
             class={action.id === "next" ? "pq-primary pq-next" : undefined}
             data-pq-action={action.id}
             title={t(labelKey)}
+            aria-label={action.id.startsWith("font-") ? t(labelKey) : undefined}
             onClick={(event) => run(action, event.currentTarget)}
           >
             <span class="pq-action-icon" aria-hidden="true">
               {action.icon}
             </span>
-            <span class="pq-action-label">{t(labelKey)}</span>
+            {/* "A−" and "A+" say it already. */}
+            {action.id.startsWith("font-") ? null : (
+              <span class="pq-action-label">{t(labelKey)}</span>
+            )}
           </button>
         );
       })}

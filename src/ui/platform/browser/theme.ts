@@ -21,6 +21,13 @@ import {
   CONTRAST_TOKENS,
   type ContrastPair,
 } from "../../../core/values/contrast";
+import {
+  scopeRules,
+  scopeSelector,
+  type ScopedRule,
+} from "../../../core/values/themeScope";
+
+export { scopeSelector };
 
 export interface ThemeRuntime {
   readonly settings: ThemeSettings;
@@ -85,7 +92,20 @@ function createRuntime(
     link === null
       ? Promise.resolve()
       : new Promise<void>((settle) => {
-          link.addEventListener("load", () => settle(), { once: true });
+          link.addEventListener(
+            "load",
+            () => {
+              try {
+                if (link.sheet !== null) {
+                  scopeRules(link.sheet.cssRules as ArrayLike<ScopedRule>);
+                }
+              } catch {
+                // A page from disk may not read its own stylesheet.
+              }
+              settle();
+            },
+            { once: true },
+          );
           link.addEventListener("error", () => settle(), { once: true });
         });
   if (doc !== null && link !== null) {

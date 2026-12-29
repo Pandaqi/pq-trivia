@@ -21,7 +21,7 @@ import { Media } from "../components/Media";
 import { useT } from "../i18n";
 import { typeHintText } from "../typeHint";
 import { pluralKey } from "../../../core/values/marks";
-import { PrintOptions } from "./PrintOptions";
+import { PrintOptions, valueNodes } from "./PrintOptions";
 
 export function PrintQuestion({
   question,
@@ -150,7 +150,9 @@ export function PrintQuestion({
             <p class="pq-answer-key">
               <span>
                 <strong>{t("printAnswerColon")}</strong>{" "}
-                {question.correct.map((value) => value.text).join(", ")}
+                {valueNodes(
+                  question.correct.map((value) => value.text).join(", "),
+                )}
               </span>
               <span class="pq-answer-score" aria-hidden="true">
                 +{question.score}
@@ -160,7 +162,7 @@ export function PrintQuestion({
           {isMatch && !front ? (
             <ol class="pq-answers-plain">
               {refs.map((ref) => (
-                <li key={ref.id}>{ref.value.text}</li>
+                <li key={ref.id}>{valueNodes(ref.value.text)}</li>
               ))}
             </ol>
           ) : null}

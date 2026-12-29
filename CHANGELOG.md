@@ -1,5 +1,18 @@
 # Changelog
 
+## 5.1.0
+
+The screens speak to people.
+
+- The start offers `Play`, `Play together` and `Read the answers`. `Play` answers in the player.
+- The engine name, the seed and the file picker left the start screen. They are in Settings.
+- A played quiz ends on `See results`.
+- The text size buttons show `A−` and `A+`.
+- No clock while nothing has passed.
+- A theme stylesheet only styles its own quiz. So do the player's own page rules.
+- Printed answers show no raw `**`. The cover has the maker, not the engine.
+- Product pictures leave out the buttons for hosts.
+
 ## 5.0.1
 
 - A key pressed in a menu or window of the page around the quiz no longer reaches the quiz. Escape in the site's menu used to end it. Arrows still work after a click in the header.

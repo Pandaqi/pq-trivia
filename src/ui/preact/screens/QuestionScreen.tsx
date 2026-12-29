@@ -202,7 +202,9 @@ export function QuestionScreen({
 
   // The whole quiz counts up by default. A `QuizLimit` turns it into a
   // countdown, and the same line shows either.
-  const clock = formatTimer(quiz.quizRemaining(now) ?? quiz.elapsed(now) ?? 0);
+  // Nothing has passed yet, so there is nothing to tell.
+  const time = quiz.quizRemaining(now) ?? quiz.elapsed(now) ?? 0;
+  const clock = formatTimer(time);
   // A hotspot or diagram already puts the map on screen as the input. The
   // hotspot reveal draws its own marked map too. Do not print the same picture
   // again as ordinary media beside it.
@@ -285,7 +287,7 @@ export function QuestionScreen({
       <Timer quiz={quiz} sound={timerSound} />
 
       <p class="pq-meta-strip">
-        {quiz.config.hideTimerGlobal === true ? null : (
+        {quiz.config.hideTimerGlobal === true || time < 1000 ? null : (
           <span class="pq-meta-clock" title={t("quizClock")}>
             {clock}
           </span>

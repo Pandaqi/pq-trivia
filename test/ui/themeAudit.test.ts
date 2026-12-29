@@ -112,13 +112,20 @@ describe("a theme styles its own quiz", () => {
   });
 
   test("a rule that already names the player is left alone", () => {
-    for (const own of [".pq-quiz h1", ".pq-quiz .pq-answer:is(:hover, :focus)", 'html[data-theme="dark"] .pq-strip']) {
+    for (const own of [
+      ".pq-quiz h1",
+      ".pq-quiz .pq-answer:is(:hover, :focus)",
+      'html[data-theme="dark"] .pq-strip',
+    ]) {
       expect(scopeSelector(own)).toBe(own);
     }
   });
 
   test("the player's own stylesheet leaves the page around it alone", () => {
-    const css = readFileSync(join(import.meta.dir, "../../src/themes/paper.base.css"), "utf8");
+    const css = readFileSync(
+      join(import.meta.dir, "../../src/themes/paper.base.css"),
+      "utf8",
+    );
     expect(css).not.toMatch(/^(html|body|:root)\s*[,{]/m);
   });
 });

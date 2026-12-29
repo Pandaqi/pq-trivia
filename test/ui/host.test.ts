@@ -173,7 +173,7 @@ describe("the four settings arrive", () => {
     expect(element.settings).toEqual(VALUES);
     expect(root(element).dataset["pqDisplay"]).toBe("light");
     expect(root(element).dataset["pqMotion"]).toBe("still");
-    expect(element.textContent).toContain("Speel");
+    expect(element.textContent).toContain("Samen spelen");
     expect(element.quiz!.t("next")).toBe("Volgende");
     expect(
       element.quiz!.config.timerSound ?? element.quiz!.config.host?.sound,

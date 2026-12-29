@@ -234,7 +234,7 @@ correct => **Mercury**
 
 ### Sort these.
 type => sort
-answers => *Ant* | __Dog__
+answers => **Ant** | __Dog__
 `;
 
   async function paper(variant: "questions" | "answers") {

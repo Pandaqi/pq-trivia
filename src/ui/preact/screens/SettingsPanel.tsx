@@ -30,6 +30,7 @@ import {
   storedLayoutMode,
 } from "../../platform/browser/storage/layoutMode";
 import { useT } from "../i18n";
+import { includedRounds } from "../../settings/includedRounds";
 import { pinnedActions, TOOLBAR_ACTIONS } from "../toolbar";
 import { KeyMapPanel } from "../../forms/KeyMapPanel";
 import { PlaySettings } from "../../settings/PlaySettings";
@@ -40,19 +41,6 @@ import {
 import { ThemeAuditToggle } from "../components/Problems";
 import { builtinLanguages } from "../../../i18n/dictionary";
 import { languageName } from "../../../i18n/codes";
-
-function includedRounds(quiz: Quiz): Record<string, boolean> {
-  const hidden = new Set(
-    (quiz.config.filterSections ?? []).map((entry) => entry.toLowerCase()),
-  );
-  const out: Record<string, boolean> = {};
-  for (const round of quiz.rounds()) {
-    out[round.id] =
-      !hidden.has(round.name.toLowerCase()) &&
-      !hidden.has(round.id.toLowerCase());
-  }
-  return out;
-}
 
 export function SettingsPanel({
   quiz,
@@ -418,6 +406,8 @@ export function SettingsPanel({
       </SettingsSection>
 
       <ExportPanel quiz={quiz} />
+
+      <p class="pq-settings-note pq-engine">{t("startKicker")}</p>
 
       {onClose === undefined ? null : (
         <div class="pq-settings-row">

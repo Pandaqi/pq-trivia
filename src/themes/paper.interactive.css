@@ -901,6 +901,11 @@
 }
 
 @media (pointer: coarse) {
+  /* No keys to press, no list of them. */
+  .pq-keys {
+    display: none;
+  }
+
   .pq-numpad {
     display: grid;
   }

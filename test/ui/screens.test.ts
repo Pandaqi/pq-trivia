@@ -144,8 +144,11 @@ describe("the screens speak to people", () => {
   let player: MountedQuiz;
   let game: Quiz;
 
-  const all = (selector: string) => [...box.querySelectorAll<HTMLElement>(selector)];
-  const words = (selector: string) => all(selector).map((one) => one.textContent?.trim() ?? "");
+  const all = (selector: string) => [
+    ...box.querySelectorAll<HTMLElement>(selector),
+  ];
+  const words = (selector: string) =>
+    all(selector).map((one) => one.textContent?.trim() ?? "");
   const here = async (kind: string) => {
     await waitFor(() => box.querySelector(`.pq-screen-${kind}`) !== null);
     await new Promise((resolve) => setTimeout(resolve, 20));
@@ -167,7 +170,11 @@ describe("the screens speak to people", () => {
   });
 
   test("the start offers Play first, then Play together and Read the answers", () => {
-    expect(words(".pq-start-actions button")).toEqual(["Play", "Play together", "Read the answers"]);
+    expect(words(".pq-start-actions button")).toEqual([
+      "Play",
+      "Play together",
+      "Read the answers",
+    ]);
     expect(words(".pq-start-actions .pq-primary")).toEqual(["Play"]);
     // `data-pq-action="start"` stays on the read-aloud button: hosts click it.
     expect(words('[data-pq-action="start"]')).toEqual(["Play together"]);
@@ -175,7 +182,9 @@ describe("the screens speak to people", () => {
 
   test("the start has nothing technical: no engine name, seed or file picker", () => {
     const start = box.querySelector(".pq-screen-start");
-    expect(start?.textContent).not.toMatch(/pq-trivia|seed|insert a quiz|theme folder/i);
+    expect(start?.textContent).not.toMatch(
+      /pq-trivia|seed|insert a quiz|theme folder/i,
+    );
     expect(start?.querySelector('input[type="file"]')).toBeNull();
   });
 
@@ -192,14 +201,21 @@ describe("the screens speak to people", () => {
   test("Dutch says it the same way", async () => {
     game.configure({ uiLanguage: "nl" });
     await waitFor(() => words(".pq-start-actions .pq-primary")[0] === "Spelen");
-    expect(words(".pq-start-actions button")).toEqual(["Spelen", "Samen spelen", "Antwoorden lezen"]);
+    expect(words(".pq-start-actions button")).toEqual([
+      "Spelen",
+      "Samen spelen",
+      "Antwoorden lezen",
+    ]);
     game.configure({ uiLanguage: "en" });
   });
 
   test("without typing there is one way to play, and it is called Play", async () => {
     game.configure({ allowInput: false });
     await waitFor(() => words(".pq-start-actions button").length === 2);
-    expect(words(".pq-start-actions button")).toEqual(["Play", "Read the answers"]);
+    expect(words(".pq-start-actions button")).toEqual([
+      "Play",
+      "Read the answers",
+    ]);
     expect(words(".pq-start-actions .pq-primary")).toEqual(["Play"]);
     game.configure({ allowInput: true });
   });
@@ -207,7 +223,10 @@ describe("the screens speak to people", () => {
   test("the toolbar names text size in words and shows two letters", async () => {
     game.goTo(0);
     await here("question");
-    const named = all(".pq-toolbar button").map((one) => [one.getAttribute("aria-label"), one.textContent?.trim()]);
+    const named = all(".pq-toolbar button").map((one) => [
+      one.getAttribute("aria-label"),
+      one.textContent?.trim(),
+    ]);
     expect(named).toContainEqual(["Smaller text", "A−"]);
     expect(named).toContainEqual(["Bigger text", "A+"]);
   });
