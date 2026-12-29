@@ -4,6 +4,7 @@ import { parse } from "../../core/parse.ts";
 import { problem, split, unescape } from "../../core/text.ts";
 import type { Key, Node, Schema } from "../../core/types.ts";
 import { make, usual } from "./look.ts";
+import neutral from "./neutral/neutral.theme" with { type: "text" };
 import { layer, palette, type Entries, type Entry } from "./palette.ts";
 import { leavesFolder, OWN_FOLDER, safeColor, safeFile, safeLength, safeWord } from "./safe.ts";
 import { themeSchema } from "./schema.ts";
@@ -22,6 +23,7 @@ type Sections = Record<string, Entries>;
 const SHAPE = { corner: "8px", line: "1px", edge: "smooth", shadow: "soft", space: "1rem", scale: "1.2", align: "left" };
 const FEEL = { motion: "calm", speed: "1", reveal: "fade", celebrate: "none" };
 const FAMILY = "system-ui, sans-serif";
+const EXTENDS_NEUTRAL = /^extends\s*=>\s*neutral\s*$/m;
 
 function gather(into: Sections, id: string, node: Node, source: number) {
   const out = (into[id] ??= {});
@@ -36,7 +38,9 @@ function gather(into: Sections, id: string, node: Node, source: number) {
 function read(texts: string[], schema: Schema, problems: Found[]) {
   const sections: Sections = {};
   let name = "";
-  texts.forEach((text, source) => {
+  const builtIn = !texts.length || EXTENDS_NEUTRAL.test(texts[0]!) ? [neutral] : [];
+  [...builtIn, ...texts].forEach((text, index) => {
+    const source = index - builtIn.length;
     const { tree, problems: found } = parse(text, schema);
     problems.push(...found.map((p) => ({ ...p, source })));
     name = tree.name || name;
@@ -86,6 +90,7 @@ function reader(sections: Sections, folders: string[], problems: Found[]) {
     return out;
   };
   const place = (entry: Entry, file = entry.value) => {
+    if (entry.source < 0) return "";
     if (leavesFolder(file)) {
       bad(entry, `"${file}" is outside the theme's folder`, OWN_FOLDER);
       return "";
@@ -260,6 +265,6 @@ export function resolveTheme(texts: string[], options: Options = {}): Theme {
       ...Object.keys(moves).map((key) => `feel.${key}`),
       ...Object.keys(made).filter((key) => key in shape || (printing && key === "shadow")).map((key) => `shape.${key}`),
     ],
-    problems: [...unique.values()],
+    problems: [...unique.values()].filter((p) => p.source >= 0),
   };
 }
