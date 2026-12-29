@@ -12,6 +12,7 @@
     "./schemas": "./src/entries/schemas.ts",
     "./theme": "./src/entries/theme.ts",
     "./theme/web": "./src/entries/theme-web.ts",
+    "./theme/load": "./src/entries/theme-load.ts",
     "./theme/neutral": "./src/modules/theme/neutral/neutral.theme",
     "./theme/neutral.css": "./src/modules/theme/neutral/neutral.css",
     "./theme/neutral-font.css": "./src/modules/theme/neutral/neutral-font.css",

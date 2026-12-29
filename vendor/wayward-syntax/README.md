@@ -31,6 +31,8 @@ toCss(theme, (path) => `/themes/forest/${path}`);
 
 `theme` is plain data with every shared colour, font, shape and look filled in, plus `problems`. `theme.look.choice` (and the other nine things) can be drawn without CSS; `dress(theme, "choice", colour)` gives the same look in another colour. `checkCss(text)` checks that shared CSS stays with the ten things. The design: [themes](../plan/specs/syntax/themes.md). Two opposite themes on a map and a tune: `bun examples/themes/build.ts` writes `examples/themes/preview.html`.
 
+`/theme/load` reads a theme with all it extends (`readTheme`, `loadTheme`) and puts it on one element (`wearOn`); the tool gives the reader and the CSS.
+
 ## The editor
 
 ```ts
