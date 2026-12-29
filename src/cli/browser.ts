@@ -18,6 +18,7 @@ const DEADLINE = 90_000;
 const START_TIMEOUT = 30_000;
 const PICTURE_QUALITY = 88;
 const MM_PER_INCH = 25.4;
+const STREAM_PART = 4_000_000;
 
 /** Offline, silent and the same every run. */
 const FLAGS = [
@@ -139,7 +140,19 @@ type Connection = Awaited<ReturnType<typeof connect>>;
 const bytesOf = (reply: Reply) =>
   new Uint8Array(Buffer.from(String(reply["data"]), "base64"));
 
-function pageOf({ send, once }: Connection): Page {
+async function readStream(send: Connection["send"], handle: unknown): Promise<Uint8Array> {
+  const parts: Uint8Array[] = [];
+  let done = false;
+  while (!done) {
+    const reply = await send("IO.read", { handle, size: STREAM_PART });
+    parts.push(Buffer.from(String(reply["data"]), reply["base64Encoded"] === true ? "base64" : "utf8"));
+    done = reply["eof"] === true;
+  }
+  await send("IO.close", { handle });
+  return new Uint8Array(Buffer.concat(parts));
+}
+
+export function pageOf({ send, once }: Connection): Page {
   const evaluate = async <T>(expression: string): Promise<T> => {
     const reply = (await send("Runtime.evaluate", {
       expression,
@@ -179,18 +192,18 @@ function pageOf({ send, once }: Connection): Page {
     },
     async pdf(paper) {
       const inches = (mm: number) => mm / MM_PER_INCH;
-      return bytesOf(
-        await send("Page.printToPDF", {
-          paperWidth: inches(paper.width),
-          paperHeight: inches(paper.height),
-          marginTop: inches(paper.margin),
-          marginBottom: inches(paper.margin),
-          marginLeft: inches(paper.margin),
-          marginRight: inches(paper.margin),
-          printBackground: true,
-          generateTaggedPDF: false,
-        }),
-      );
+      const { stream } = await send("Page.printToPDF", {
+        paperWidth: inches(paper.width),
+        paperHeight: inches(paper.height),
+        marginTop: inches(paper.margin),
+        marginBottom: inches(paper.margin),
+        marginLeft: inches(paper.margin),
+        marginRight: inches(paper.margin),
+        printBackground: true,
+        generateTaggedPDF: false,
+        transferMode: "ReturnAsStream",
+      });
+      return readStream(send, stream);
     },
   };
 }
