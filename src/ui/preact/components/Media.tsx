@@ -1,7 +1,7 @@
 /** One media item. Lazy, no autoplay with sound, honest fallback. */
 
 import type { JSX } from "preact";
-import { useEffect, useState } from "preact/hooks";
+import { useEffect, useRef, useState } from "preact/hooks";
 import { fetchText } from "../../platform/browser/fetchText";
 import { MediaKind } from "../../../core/values/media";
 import type { MediaViewModel } from "../../../core/session/viewModel";
@@ -33,6 +33,86 @@ function Credit({
 }): JSX.Element | null {
   return text === null ? null : (
     <figcaption class="pq-media-credit">{text}</figcaption>
+  );
+}
+
+/**
+ * A sound as a button that says what it does. The browser's own bar is a grey
+ * stranger in every theme. Starting one clip stops the others, so a room hears
+ * one thing at a time.
+ */
+function AudioClip({
+  item,
+  autoplay,
+  onEnded,
+  onPlay,
+  onError,
+}: {
+  readonly item: MediaViewModel;
+  readonly autoplay: boolean;
+  readonly onEnded: (() => void) | undefined;
+  readonly onPlay: () => void;
+  readonly onError: () => void;
+}): JSX.Element {
+  const t = useT();
+  const clip = useRef<HTMLAudioElement>(null);
+  const [playing, setPlaying] = useState(false);
+
+  const toggle = (): void => {
+    const audio = clip.current;
+    if (audio === null) {
+      return;
+    }
+    if (audio.paused) {
+      void audio.play()?.catch(() => undefined);
+    } else {
+      audio.pause();
+    }
+  };
+
+  const started = (): void => {
+    const around = clip.current?.closest(".pq-quiz")?.querySelectorAll("audio");
+    for (const other of around ?? []) {
+      if (other !== clip.current && !other.paused) {
+        other.pause();
+      }
+    }
+    setPlaying(true);
+    onPlay();
+  };
+
+  return (
+    <>
+      <button
+        type="button"
+        class="pq-sound"
+        data-thing="button"
+        data-pq-playing={playing ? "true" : "false"}
+        onClick={toggle}
+      >
+        <span class="pq-sound-mark" aria-hidden="true" />
+        <span class="pq-sound-label">
+          {t(playing ? "soundStop" : "soundPlay")}
+        </span>
+      </button>
+      <audio
+        ref={clip}
+        src={item.path}
+        autoplay={autoplay}
+        preload="metadata"
+        onPlay={started}
+        onPause={() => setPlaying(false)}
+        onEnded={() => {
+          setPlaying(false);
+          onEnded?.();
+        }}
+        onError={onError}
+      >
+        {item.captions === null ? null : (
+          <track kind="captions" src={item.captions} default />
+        )}
+      </audio>
+    </>
   );
 }
 
@@ -168,20 +248,14 @@ export function Media({
   if (item.kind === MediaKind.Audio) {
     return (
       <figure class="pq-media" data-pq-transition={animate}>
-        <audio
+        <AudioClip
           key={attempt}
-          src={item.path}
-          controls
+          item={item}
           autoplay={autoplay}
-          preload="metadata"
           onEnded={onEnded}
           onPlay={countPlay}
           onError={() => setFailed(true)}
-        >
-          {item.captions === null ? null : (
-            <track kind="captions" src={item.captions} default />
-          )}
-        </audio>
+        />
         <Credit text={item.credit} />
         {item.transcript === null ? null : (
           <Transcript path={item.transcript} />

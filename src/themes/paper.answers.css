@@ -319,11 +319,43 @@
   box-shadow: var(--pq-shadow-1);
 }
 
-.pq-media audio {
-  /* A shrink-to-fit figure resolves a percentage width against an indefinite
-     parent, which is 0px. Give the clip a real width instead. */
-  width: 26rem;
-  max-width: 100%;
+/* A sound is a button: a round mark that turns into two bars while it plays. */
+.pq-quiz button.pq-sound {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pq-gap);
+  min-height: var(--pq-tap);
+  padding: var(--pq-gap-sm) var(--pq-gap-lg) var(--pq-gap-sm) var(--pq-gap-sm);
+  border: var(--pq-border-strong);
+  border-radius: var(--pq-r-pill);
+  background: var(--pq-slide);
+  color: var(--pq-ink);
+  font: inherit;
+  font-size: calc(var(--pq-text-lg) * var(--pq-text-scale, 1));
+  cursor: pointer;
+}
+
+.pq-sound-mark {
+  display: grid;
+  place-items: center;
+  width: 2.2em;
+  height: 2.2em;
+  border-radius: 50%;
+  background: var(--pq-accent);
+}
+
+.pq-sound-mark::before {
+  content: "";
+  width: 0.8em;
+  height: 0.95em;
+  margin-left: 0.2em;
+  background: var(--pq-accent-ink);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.pq-sound[data-pq-playing="true"] .pq-sound-mark::before {
+  margin-left: 0;
+  clip-path: polygon(0 0, 35% 0, 35% 100%, 0 100%, 0 0, 65% 0, 100% 0, 100% 100%, 65% 100%, 65% 0);
 }
 
 .pq-media-credit {

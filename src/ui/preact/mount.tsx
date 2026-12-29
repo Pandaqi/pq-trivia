@@ -46,6 +46,8 @@ export interface MountOptions {
   readonly keepHead?: boolean;
   readonly defaultFit?: Fit;
   readonly ownTheme?: boolean;
+  /** The caller is about to load a quiz into it. */
+  readonly awaiting?: boolean;
 }
 
 const PRINT_VARIANTS: Readonly<Record<PrintKind, PrintVariant>> = {
@@ -75,6 +77,7 @@ export function mountQuiz(
       timerSound: browserTimerSound,
       focusScreens: options.focusScreens !== false,
       defaultFit: options.defaultFit,
+      awaiting: options.awaiting,
     }),
     target,
   );

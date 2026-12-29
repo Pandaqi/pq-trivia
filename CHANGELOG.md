@@ -1,5 +1,12 @@
 # Changelog
 
+## 5.3.0
+
+A player that fits in somebody's page.
+
+- A sound is a Listen button that turns into Stop, instead of the browser's audio bar. One clip at a time.
+- While a quiz file is on its way the player says it is loading, not that there is no quiz.
+
 ## 5.2.0
 
 Quizzes wear the shared theme.

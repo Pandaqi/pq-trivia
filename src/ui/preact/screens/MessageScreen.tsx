@@ -8,9 +8,11 @@ import { ProblemRow } from "../components/Problems";
 export function MessageScreen({
   title,
   messages,
+  waiting = false,
 }: {
   readonly title: string;
   readonly messages: readonly Diagnostic[];
+  readonly waiting?: boolean | undefined;
 }): JSX.Element {
   const t = useT();
   return (
@@ -20,9 +22,10 @@ export function MessageScreen({
           {title}
         </h1>
       </header>
-      {messages.length === 0 ? (
+      {messages.length === 0 && !waiting ? (
         <p class="pq-description">{t("pickFile")}</p>
-      ) : (
+      ) : null}
+      {messages.length === 0 ? null : (
         <ul class="pq-problems">
           {messages.slice(0, 8).map((message, index) => (
             <ProblemRow key={index} diagnostic={message} />

@@ -409,6 +409,8 @@ const base: TranslationTable = {
 
   close: "Zamknij",
   loading: "Wczytywanie…",
+  soundPlay: "Posłuchaj",
+  soundStop: "Zatrzymaj",
   error: "Błąd",
   yes: "Tak",
   no: "Nie",

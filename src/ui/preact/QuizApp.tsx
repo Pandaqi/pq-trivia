@@ -140,6 +140,7 @@ export function QuizApp({
   timerSound,
   focusScreens = true,
   defaultFit,
+  awaiting = false,
 }: {
   readonly quiz: Quiz;
   readonly timerSound?: TimerSound | undefined;
@@ -149,6 +150,8 @@ export function QuizApp({
    */
   readonly focusScreens?: boolean | undefined;
   readonly defaultFit?: Fit | undefined;
+  /** A quiz is on its way, so an empty player is loading, not empty. */
+  readonly awaiting?: boolean | undefined;
 }): JSX.Element {
   const [snapshot, setSnapshot] = useState(() => ({
     state: quiz.state,
@@ -320,15 +323,22 @@ export function QuizApp({
         </div>
       );
     }
+    const { status } = snapshot.state;
+    const loading =
+      status === SessionStatus.Loading ||
+      (awaiting && status === SessionStatus.Idle);
+    const waiting = loading ? quiz.t("loading") : quiz.t("noQuiz");
     const title =
-      snapshot.state.status === SessionStatus.Error
-        ? quiz.t("loadFailed")
-        : quiz.t("noQuiz");
+      status === SessionStatus.Error ? quiz.t("loadFailed") : waiting;
     return (
       <UiContext.Provider value={t}>
         <div class="pq-quiz" ref={root} data-fit={fit}
           {...surfaceMarks(quiz.config)}>
-          <MessageScreen title={title} messages={quiz.diagnostics()} />
+          <MessageScreen
+            title={title}
+            messages={quiz.diagnostics()}
+            waiting={loading}
+          />
         </div>
       </UiContext.Provider>
     );

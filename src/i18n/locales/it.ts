@@ -413,6 +413,8 @@ const base: TranslationTable = {
 
   close: "Chiudi",
   loading: "Caricamento…",
+  soundPlay: "Ascolta",
+  soundStop: "Ferma",
   error: "Errore",
   yes: "Sì",
   no: "No",

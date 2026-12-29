@@ -231,6 +231,10 @@ export function mount(element: Element, options: PlaceOptions = {}): Placed {
         attempts: options.storageKey !== undefined,
         focusScreens: options.focusScreens !== false,
         ownTheme: false,
+        awaiting:
+          options.src !== undefined ||
+          options.text !== undefined ||
+          options.load !== undefined,
       });
   const unwatch = watch(quiz, () => id, emit);
   // The quiz language as the page left it. Another one is the reader's pick.
