@@ -397,3 +397,55 @@ describe("the same place on another page", () => {
     expect(element.quiz!.state.index).toBe(-1);
   });
 });
+
+describe("the keyboard is shared", () => {
+  const press = async (target: globalThis.Element, key: string) => {
+    target.dispatchEvent(
+      new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }),
+    );
+    await wait();
+  };
+  const outside = (html: string) => {
+    const box = document.createElement("div");
+    box.innerHTML = html;
+    document.body.append(box);
+    return box.querySelector("button")!;
+  };
+
+  test("a key pressed on the site's own button is the site's", async () => {
+    const element = await place();
+    await halfway(element);
+    const before = kept(element);
+    const button = outside("<button>Light</button>");
+    for (const key of ["Escape", "Enter", " ", "Home"]) {
+      await press(button, key);
+      expect(kept(element)).toEqual(before);
+    }
+  });
+
+  test("no key goes through an open window of the site", async () => {
+    const element = await place();
+    await halfway(element);
+    const before = kept(element);
+    const button = outside("<dialog open><button>Close</button></dialog>");
+    for (const key of ["ArrowLeft", "Escape", "m"]) {
+      await press(button, key);
+      expect(kept(element)).toEqual(before);
+    }
+  });
+
+  test("after a click in the header the arrows still turn the page", async () => {
+    const element = await place();
+    await halfway(element);
+    await press(outside("<button>Light</button>"), "ArrowLeft");
+    expect(element.quiz!.state.index).toBe(0);
+  });
+
+  test("Escape in the quiz itself still goes to the end", async () => {
+    const element = await place();
+    await halfway(element);
+    (document.activeElement as HTMLElement | null)?.blur();
+    await press(root(element), "Escape");
+    expect(element.quiz!.state.index).toBe(2);
+  });
+});
