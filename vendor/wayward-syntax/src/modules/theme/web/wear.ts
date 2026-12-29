@@ -182,6 +182,7 @@ export function wearCss(
   const rule = (selector: string, body: string) =>
     rules.push(`${selector}{${body}}`);
   rule(`${root}[data-themed]`, wearer.base);
+  rule(`${root}[data-themed],${root}[data-themed] *`, "scrollbar-width:thin;scrollbar-color:var(--theme-muted,var(--w-line)) transparent");
   for (const thing of wears(theme)) {
     const made = theme.look[thing];
     if (thing === "title") rule(at(thing), TITLE);
