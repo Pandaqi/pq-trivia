@@ -11,6 +11,7 @@ import { Quiz } from "../../src/core/quiz/class";
 import type { QuizConfig } from "../../src/core/quiz/types";
 import { ResponseKind } from "../../src/core/session/responses";
 import { keyMap } from "../../src/ui/preact/input/keys";
+import { preloadQuestionMedia } from "../../src/ui/platform/browser/preload";
 import {
   changeFontScale,
   FONT_MAX,
@@ -181,6 +182,22 @@ describe("buttons", () => {
     button.focus();
     button.dispatchEvent(press);
     expect(press.defaultPrevented).toBe(false);
+  });
+});
+
+describe("the next picture", () => {
+  test("is fetched from the quiz folder, not the page folder", () => {
+    const real = globalThis.Image;
+    const asked: string[] = [];
+    globalThis.Image = class {
+      set src(value: string) {
+        asked.push(value);
+      }
+    } as unknown as typeof Image;
+    const question = { media: [{ kind: "image", path: "egg.png", options: {} }] };
+    preloadQuestionMedia(question as never, { url: "/quizzes/egg/", subFolderMedia: "media" });
+    globalThis.Image = real;
+    expect(asked).toEqual(["/quizzes/egg/media/egg.png"]);
   });
 });
 
