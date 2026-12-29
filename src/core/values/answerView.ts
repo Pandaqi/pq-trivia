@@ -50,7 +50,6 @@ export function inlineValue(
     : [{ kind: InlineKind.Text, text: value.text }];
 }
 
-/** A question as one side of the card shows it: `?` before the answer, `!` after. */
 export function shownQuestion(question: QuestionModel, showAnswers: boolean): QuestionModel {
   const shown = (value: { readonly mask?: ValueMask }) => inView(value.mask, showAnswers);
   const kept = question.answers.map(shown);

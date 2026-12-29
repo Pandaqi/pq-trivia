@@ -265,7 +265,6 @@ export interface QuizConfig {
   readonly pool?: number;
   /** Spread a pool across the difficulty tags instead of taking the shuffle. */
   readonly balanceDifficulty?: boolean;
-  /** Stop after this many questions. For a host that wants a short round. */
   readonly questionLimit?: number;
   /** Sandboxed `Script` widgets. Off by default, on purpose. */
   readonly allowScripts?: boolean;

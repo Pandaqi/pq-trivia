@@ -83,7 +83,6 @@ export interface PlanOptions {
   readonly balanceDifficulty?: boolean;
   /** One timer for every round that names no `RoundTimer`. Milliseconds. */
   readonly roundTimerMs?: number | null;
-  /** Stop the quiz after this many played questions. */
   readonly questionLimit?: number | null;
 }
 

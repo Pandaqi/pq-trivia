@@ -708,8 +708,6 @@
   text-wrap: balance;
 }
 
-/* A question heading also fits its column and the window: sized by the window's
- * width alone, a long one in half a slide pushes the answers off the screen. */
 .pq-split-left {
   container-type: inline-size;
 }

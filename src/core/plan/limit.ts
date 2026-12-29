@@ -1,4 +1,3 @@
-/** `QuestionLimit => 10` stops the quiz after ten played questions. */
 
 import { questionMaxScore, QuestionType, type QuestionModel } from "../model/question";
 import type { PlannedRound } from "./plan";
