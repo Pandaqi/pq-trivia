@@ -742,19 +742,6 @@
   font-style: italic;
 }
 
-/* --- Per-question colour scheme ---------------------------------------- */
-/* A theme's `### ColorScheme name` block fills these four variables. */
-.pq-screen[data-pq-scheme] {
-  background-color: var(--pq-scheme-bg, transparent);
-  color: var(--pq-scheme-text, inherit);
-
-  .pq-title,
-  .pq-round-name,
-  .pq-count {
-    color: inherit;
-  }
-}
-
 /* --- Answer interfaces (Phase 10) --------------------------------------- */
 
 .pq-field-note {

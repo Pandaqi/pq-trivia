@@ -1,0 +1,57 @@
+# Jurassic
+css => style.css
+
+## colors
+paper => #fff6df
+surface => #fffdf3
+ink => #24321f
+muted => #5d6b52
+line => #d7c89a
+accent => #b2381c
+accent-ink => #fffdf3
+second => #f5b82e
+good => #3f7d3a
+bad => #b02a2a
+mark-1 => #e4552c
+mark-2 => #f5b82e
+mark-3 => #3f7d3a
+mark-4 => #b23a6b
+mark-5 => #3f8fbf
+
+## dark
+paper => #fff6df
+surface => #fffdf3
+ink => #24321f
+muted => #5d6b52
+line => #d7c89a
+accent => #b2381c
+accent-ink => #fffdf3
+second => #f5b82e
+good => #3f7d3a
+bad => #b02a2a
+mark-1 => #e4552c
+mark-2 => #f5b82e
+mark-3 => #3f7d3a
+mark-4 => #b23a6b
+mark-5 => #3f8fbf
+
+## art
+background => bg-leaves.svg | bg-fossil.svg
+background-strength => 0.2
+
+## mood: night
+paper => #132018
+surface => #132018
+ink => #fff1c9
+
+## quiz
+headings => bold
+
+### title
+look => marker
+
+### answer
+look => sticker
+
+### picture
+look => mount

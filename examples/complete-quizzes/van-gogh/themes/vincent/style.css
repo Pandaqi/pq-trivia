@@ -12,13 +12,6 @@
     letter-spacing: 0.005em;
   }
 
-  /* A painted line under the big titles, like the edge of a canvas. */
-  .pq-quiz .pq-screen-start .pq-title,
-  .pq-quiz .pq-screen-section .pq-title {
-    padding-bottom: 0.22em;
-    border-bottom: 3px double var(--pq-accent);
-  }
-
   .pq-quiz .pq-kicker {
     color: var(--pq-accent);
     letter-spacing: 0.18em;
@@ -51,4 +44,28 @@
   .pq-quiz .pq-banner {
     border-radius: var(--pq-r-sm);
   }
+}
+
+.pq-quiz[data-themed="on"] {
+  --pq-paper: light-dark(#f4ead4, #171410);
+  --pq-paper-deep: light-dark(#ece0c4, #100e0b);
+  --pq-slide: light-dark(#fbf5e6, #201c16);
+  --pq-ink: light-dark(#26221c, #f4ead4);
+  --pq-muted: light-dark(#6d6456, #b8ab93);
+  --pq-line: light-dark(#d9c7a4, #463c2c);
+  --pq-line-strong: light-dark(#b9a274, #6d5c40);
+  --pq-accent: light-dark(#274e8a, #e8b44a);
+  --pq-honey-soft: light-dark(#f8e3ae, #4a3a16);
+  --pq-pop: light-dark(#ffffff, #37322d);
+  --pq-strip: light-dark(#24211f, #121110);
+  --pq-strip-ink: light-dark(#fbf8f2, #f5f1ea);
+  --pq-berry: light-dark(#a8506a, #e7a2b3);
+  --pq-right: light-dark(#3a7449, #8ec6a1);
+  --pq-wrong: light-dark(#a63a34, #eaa096);
+  --pq-confetti-1: var(--pq-honey);
+  --pq-confetti-2: var(--pq-accent);
+  --pq-confetti-3: var(--pq-fern);
+  --pq-confetti-4: var(--pq-berry);
+  --pq-confetti-5: var(--pq-right);
+  --pq-fern-soft: light-dark(#dfe8d2, #2e3927);
 }

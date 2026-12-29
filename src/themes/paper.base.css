@@ -10,65 +10,63 @@
  * `<html>` only sets `color-scheme`.
  */
 
-:where(:root) {
+:where(:root),
+:where([data-themed]:not(.pq-quiz)) {
   color-scheme: light dark;
 
   /* Figtree is bundled with the player: one variable file, two subsets. */
-  --pq-font-heading: "Figtree", "Segoe UI", system-ui, sans-serif;
-  --pq-font-body: "Figtree", "Segoe UI", system-ui, sans-serif;
-  --pq-font-label: "Figtree", "Segoe UI", system-ui, sans-serif;
-  --pq-font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --pq-font-heading: var(--theme-font-heading, "Figtree", "Segoe UI", system-ui, sans-serif);
+  --pq-font-body: var(--theme-font-body, "Figtree", "Segoe UI", system-ui, sans-serif);
+  --pq-font-label: var(--theme-font-label, "Figtree", "Segoe UI", system-ui, sans-serif);
+  --pq-font-mono: var(--theme-font-code, ui-monospace, "Cascadia Mono", Consolas, monospace);
 
   /* Neutral paper, warm ink. The antique palette lives in examples/themes. */
-  --pq-ink: light-dark(#24211f, #f5f1ea);
-  --pq-muted: light-dark(#5f5952, #b7b0a6);
-  --pq-paper: light-dark(#f7f4ef, #1c1a18);
-  --pq-paper-deep: light-dark(#ede8e0, #141210);
-  --pq-slide: light-dark(#fffefa, #24211e);
-  --pq-line: light-dark(#d9d2c7, #47413a);
+  --pq-ink: var(--theme-ink, light-dark(#24211f, #f5f1ea));
+  --pq-muted: var(--theme-muted, light-dark(#5f5952, #b7b0a6));
+  --pq-paper: var(--theme-paper, light-dark(#f7f4ef, #1c1a18));
+  --pq-paper-deep: var(--theme-raised, light-dark(#ede8e0, #141210));
+  --pq-slide: var(--theme-surface, light-dark(#fffefa, #24211e));
+  --pq-line: var(--theme-line, light-dark(#d9d2c7, #47413a));
   --pq-line-strong: light-dark(#b6aca0, #675f55);
-  --pq-strip: light-dark(#24211f, #121110);
-  --pq-strip-ink: light-dark(#fbf8f2, #f5f1ea);
+  --pq-strip: var(--theme-ink, light-dark(#24211f, #121110));
+  --pq-strip-ink: var(--theme-paper, light-dark(#fbf8f2, #f5f1ea));
 
-  --pq-accent: var(--accent, light-dark(#a8431f, #f2a982));
-  --pq-accent-ink: light-dark(#fffaf5, #241a15);
-  --pq-honey: #f4b942;
+  --pq-accent: var(--theme-accent, var(--accent, light-dark(#a8431f, #f2a982)));
+  --pq-accent-ink: var(--theme-accent-ink, light-dark(#fffaf5, #241a15));
+  --pq-honey: var(--theme-second, #f4b942);
   --pq-honey-soft: light-dark(#fbe6bd, #46381d);
-  --pq-fern: light-dark(#5d7a4d, #a7c38c);
+  --pq-fern: var(--theme-good, light-dark(#5d7a4d, #a7c38c));
   --pq-fern-soft: light-dark(#dfe8d2, #2e3927);
   --pq-berry: light-dark(#a8506a, #e7a2b3);
   /* Celebration. A theme repaints the confetti without touching the code. */
-  --pq-confetti-1: var(--pq-honey);
-  --pq-confetti-2: var(--pq-accent);
-  --pq-confetti-3: var(--pq-fern);
-  --pq-confetti-4: var(--pq-berry);
-  --pq-confetti-5: var(--pq-right);
-  --pq-right: light-dark(#3a7449, #8ec6a1);
-  --pq-wrong: light-dark(#a63a34, #eaa096);
+  --pq-confetti-1: var(--theme-mark-1, var(--pq-honey));
+  --pq-confetti-2: var(--theme-mark-2, var(--pq-accent));
+  --pq-confetti-3: var(--theme-mark-3, var(--pq-fern));
+  --pq-confetti-4: var(--theme-mark-4, var(--pq-berry));
+  --pq-confetti-5: var(--theme-mark-5, var(--pq-right));
+  --pq-right: var(--theme-good, light-dark(#3a7449, #8ec6a1));
+  --pq-wrong: var(--theme-bad, light-dark(#a63a34, #eaa096));
   --pq-warn: light-dark(#8a5a12, #e9c47a);
   --pq-code-bg: #201e1c;
   --pq-code-ink: #f6f1e6;
   --pq-scan: #fff;
   --pq-veil: light-dark(rgb(20 18 16 / 0.45), rgb(0 0 0 / 0.6));
   /* A surface that floats: notes, bubbles, anything over the page. */
-  --pq-pop: light-dark(#ffffff, #37322d);
+  --pq-pop: var(--theme-raised, light-dark(#ffffff, #37322d));
 
   /* Shape. */
-  --pq-r-sm: 0.4rem;
-  --pq-r-md: 0.75rem;
-  --pq-r-organic: 1.15rem 0.85rem 1.3rem 0.9rem;
+  --pq-r-sm: var(--theme-corner, 0.4rem);
+  --pq-r-md: var(--theme-corner, 0.75rem);
+  --pq-r-organic: var(--theme-corner, 1.15rem 0.85rem 1.3rem 0.9rem);
   --pq-r-pill: 999rem;
-  --pq-line-w: 1px;
+  --pq-line-w: var(--theme-line-width, 1px);
   --pq-border: var(--pq-line-w) solid var(--pq-line);
   --pq-border-strong: 1.5px solid var(--pq-line-strong);
   /* A section rule. Dotted, so it separates without drawing a box. */
   --pq-rule-dot: var(--pq-line-w) dotted var(--pq-line-strong);
   --pq-focus: 3px solid var(--pq-accent);
-  --pq-shadow-1:
-    0 1px 2px light-dark(rgb(74 58 30 / 0.1), rgb(0 0 0 / 0.35)),
-    0 2px 6px -3px light-dark(rgb(74 58 30 / 0.1), rgb(0 0 0 / 0.35));
-  --pq-shadow-2: 0 10px 26px -16px
-    light-dark(rgb(74 58 30 / 0.55), rgb(0 0 0 / 0.7));
+  --pq-shadow-1: var(--theme-shadow, 0 1px 2px light-dark(rgb(74 58 30 / 0.1), rgb(0 0 0 / 0.35)), 0 2px 6px -3px light-dark(rgb(74 58 30 / 0.1), rgb(0 0 0 / 0.35)));
+  --pq-shadow-2: var(--theme-shadow, 0 10px 26px -16px light-dark(rgb(74 58 30 / 0.55), rgb(0 0 0 / 0.7)));
 
   /* Space and type. Every size is a clamp, so nothing needs a breakpoint. */
   --pq-gap-sm: 0.4rem;
@@ -76,7 +74,7 @@
   --pq-gap-lg: 1.75rem;
   --pq-tap: 2.75rem;
   --pq-bar: 0.35rem;
-  --pq-space: clamp(0.9rem, 2.6vw, 2.25rem);
+  --pq-space: var(--theme-space, clamp(0.9rem, 2.6vw, 2.25rem));
   --pq-text-xs: clamp(0.68rem, 0.66rem + 0.1vw, 0.78rem);
   --pq-text-sm: clamp(0.85rem, 0.83rem + 0.1vw, 0.95rem);
   --pq-text-md: clamp(1rem, 0.97rem + 0.15vw, 1.08rem);
@@ -474,7 +472,7 @@
   /* A question with its own colour scheme brings its own surface. Drape the
    * theme image in that colour, not in the light slide, or cream text ends up
    * on a grey wash. */
-  --pq-screen-wash: var(--pq-scheme-bg, var(--pq-slide));
+  --pq-screen-wash: var(--pq-slide);
   background: var(--pq-screen-wash);
   /* Theme folders put a per-question image here. The image sits behind a wash
    * of the surface colour, so light and dark schemes both stay readable. A

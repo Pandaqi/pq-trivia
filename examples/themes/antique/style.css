@@ -5,3 +5,24 @@
  * Everything this theme needs is in theme.trivia-theme. This file exists so the
  * folder is complete; add rules here if a quiz wants the old edges back.
  */
+
+.pq-quiz[data-themed="on"] {
+  --pq-heading-weight: 500;
+  --pq-paper-deep: light-dark(#f2e9d9, #141a18);
+  --pq-line-strong: light-dark(#b9ad99, #63755f);
+  --pq-strip: light-dark(#2f2a33, #121815);
+  --pq-strip-ink: light-dark(#fbf7ee, #f3ebdd);
+  --pq-honey-soft: light-dark(#fbe7b4, #4a3d20);
+  --pq-fern-soft: light-dark(#dce6cc, #2f3d2a);
+  --pq-berry: light-dark(#a9556b, #e39aa9);
+  --pq-right: light-dark(#3e7a4c, #8cc4a0);
+  --pq-warn: light-dark(#8a5a12, #e9c47a);
+  --pq-code-bg: #221f26;
+  --pq-code-ink: #f6f1e6;
+  --pq-pop: light-dark(#ffffff, #33413a);
+  --pq-confetti-1: var(--pq-honey);
+  --pq-confetti-2: var(--pq-accent);
+  --pq-confetti-3: var(--pq-fern);
+  --pq-confetti-4: var(--pq-berry);
+  --pq-confetti-5: var(--pq-right);
+}
