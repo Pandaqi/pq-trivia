@@ -6,6 +6,7 @@
 
 - `media => !poster.webp` shows only once the answer is up, `?poster.webp` only before.
 - The same for `comment =>`. Before, both showed while the question was still open.
+- `Show answer` no longer traps you. Next moves on, also when you never answered.
 
 ## 5.3.0
 

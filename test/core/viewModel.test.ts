@@ -1,3 +1,4 @@
+import { InteractivePolicy, nextCheck } from "../../src/core/session/policies";
 import { describe, expect, test } from "bun:test";
 import { buildAnswers } from "../../src/core/values/answerView";
 import { InlineKind } from "../../src/core/format/inline";
@@ -374,5 +375,18 @@ comment => ?Listen well. | !She did.
       media: ["after.webp", "always.webp"],
       comments: ["She did."],
     });
+  });
+});
+
+describe("showing the answer never traps the player", () => {
+  const asking = { ...loaded(), index: 0, interactive: true };
+
+  test("unanswered and open, Next asks for an answer", () => {
+    expect(nextCheck(asking, InteractivePolicy.Required).issues.length).toBeGreaterThan(0);
+  });
+
+  test("once revealed there is nothing left to answer, so Next moves on", () => {
+    const revealed = { ...asking, revealed: [plan.questions[0]!.id] };
+    expect(nextCheck(revealed, InteractivePolicy.Required)).toEqual({ issues: [], blocked: false });
   });
 });

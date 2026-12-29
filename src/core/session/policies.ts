@@ -312,6 +312,10 @@ export function nextCheck(
   if (question === null || question.type === QuestionType.Section) {
     return { issues: [], blocked: false };
   }
+  // A revealed question has no fields left to fill. Asking for an answer here traps the player.
+  if (state.revealed.includes(question.id)) {
+    return { issues: [], blocked: false };
+  }
   const response = state.responses[question.id] ?? defaultResponse(question);
   // Only interactive play has fields to fill. A read-aloud quiz has nothing to
   // type in, so "you must answer first" would block the presenter forever.
