@@ -68,7 +68,7 @@ describe("round colours without a theme", () => {
   });
 
   test("the header word is round-colors", () => {
-    expect(buildQuiz("# Quiz\nround-colors => false\n\n## Round\n\n### First?\nanswers => Yes | No\ncorrect => Yes\n").meta.config.roundColors).toBe(false);
+    expect(buildQuiz("# Quiz\nround-colors => false\n\n## Round\n\n### First?\nanswers => Yes | No\ncorrect => Yes\n").meta.config["roundColors"]).toBe(false);
   });
 });
 
