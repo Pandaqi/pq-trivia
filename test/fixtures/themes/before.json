@@ -1,0 +1,249 @@
+[
+ {
+  "name": "antique",
+  "folder": "examples/themes/antique",
+  "old": "Label => Antique\nStylesheet => style.css\nBoldHeadings => false\nColorScheme => light dark\n\n--pq-font-heading => \"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif\n--pq-heading-weight => 500\n--pq-font-body => \"Segoe UI\", system-ui, \"Trebuchet MS\", Helvetica, sans-serif\n--pq-font-label => \"Trebuchet MS\", \"Segoe UI\", system-ui, sans-serif\n\n--pq-ink => light-dark(#2f2a33, #f3ebdd)\n--pq-muted => light-dark(#5f585e, #b9b0a4)\n--pq-paper => light-dark(#faf5ea, #1d2522)\n--pq-paper-deep => light-dark(#f2e9d9, #141a18)\n--pq-slide => light-dark(#fffdf7, #24302a)\n--pq-line => light-dark(#d9d0be, #46564a)\n--pq-line-strong => light-dark(#b9ad99, #63755f)\n--pq-strip => light-dark(#2f2a33, #121815)\n--pq-strip-ink => light-dark(#fbf7ee, #f3ebdd)\n\n--pq-accent => light-dark(#6f4b98, #c6a8e8)\n--pq-accent-ink => light-dark(#fffdf7, #1d2522)\n--pq-honey => #f5c65d\n--pq-honey-soft => light-dark(#fbe7b4, #4a3d20)\n--pq-fern => light-dark(#839c66, #a8c48a)\n--pq-fern-soft => light-dark(#dce6cc, #2f3d2a)\n--pq-berry => light-dark(#a9556b, #e39aa9)\n--pq-right => light-dark(#3e7a4c, #8cc4a0)\n--pq-wrong => light-dark(#a03a3a, #e79a92)\n--pq-warn => light-dark(#8a5a12, #e9c47a)\n--pq-code-bg => #221f26\n--pq-code-ink => #f6f1e6\n--pq-pop => light-dark(#ffffff, #33413a)\n",
+  "was": {
+   "label": "Antique",
+   "stylesheet": "style.css",
+   "fonts": [],
+   "backgrounds": [],
+   "backgroundAlpha": null,
+   "boldHeadings": false,
+   "colorScheme": "light dark",
+   "tokens": {
+    "--pq-font-heading": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+    "--pq-heading-weight": "500",
+    "--pq-font-body": "\"Segoe UI\", system-ui, \"Trebuchet MS\", Helvetica, sans-serif",
+    "--pq-font-label": "\"Trebuchet MS\", \"Segoe UI\", system-ui, sans-serif",
+    "--pq-ink": "light-dark(#2f2a33, #f3ebdd)",
+    "--pq-muted": "light-dark(#5f585e, #b9b0a4)",
+    "--pq-paper": "light-dark(#faf5ea, #1d2522)",
+    "--pq-paper-deep": "light-dark(#f2e9d9, #141a18)",
+    "--pq-slide": "light-dark(#fffdf7, #24302a)",
+    "--pq-line": "light-dark(#d9d0be, #46564a)",
+    "--pq-line-strong": "light-dark(#b9ad99, #63755f)",
+    "--pq-strip": "light-dark(#2f2a33, #121815)",
+    "--pq-strip-ink": "light-dark(#fbf7ee, #f3ebdd)",
+    "--pq-accent": "light-dark(#6f4b98, #c6a8e8)",
+    "--pq-accent-ink": "light-dark(#fffdf7, #1d2522)",
+    "--pq-honey": "#f5c65d",
+    "--pq-honey-soft": "light-dark(#fbe7b4, #4a3d20)",
+    "--pq-fern": "light-dark(#839c66, #a8c48a)",
+    "--pq-fern-soft": "light-dark(#dce6cc, #2f3d2a)",
+    "--pq-berry": "light-dark(#a9556b, #e39aa9)",
+    "--pq-right": "light-dark(#3e7a4c, #8cc4a0)",
+    "--pq-wrong": "light-dark(#a03a3a, #e79a92)",
+    "--pq-warn": "light-dark(#8a5a12, #e9c47a)",
+    "--pq-code-bg": "#221f26",
+    "--pq-code-ink": "#f6f1e6",
+    "--pq-pop": "light-dark(#ffffff, #33413a)"
+   },
+   "schemes": {}
+  }
+ },
+ {
+  "name": "jurassic",
+  "folder": "examples/complete-quizzes/dino-detectives/themes/jurassic",
+  "old": "Label => Jurassic\nStylesheet => style.css\nBackgroundAlpha => 0.2\nBoldHeadings => true\nColorScheme => light\n\n--pq-paper => #fff6df\n--pq-paper-deep => #ffe9bd\n--pq-slide => #fffdf3\n--pq-ink => #24321f\n--pq-muted => #5d6b52\n--pq-line => #d7c89a\n--pq-line-strong => #a9b07a\n--pq-accent => #b2381c\n--pq-accent-ink => #fffdf3\n--pq-honey => #f5b82e\n--pq-honey-soft => #ffe6a8\n--pq-fern => #3f7d3a\n--pq-fern-soft => #dcefc9\n--pq-berry => #b23a6b\n--pq-right => #2f7a3a\n--pq-wrong => #b02a2a\n--pq-r-sm => 0.45rem\n--pq-r-md => 0.9rem\n--pq-r-organic => 1.4rem 1rem 1.5rem 1.1rem\n\n--pq-confetti-1 => #e4552c\n--pq-confetti-2 => #f5b82e\n--pq-confetti-3 => #3f7d3a\n--pq-confetti-4 => #b23a6b\n--pq-confetti-5 => #3f8fbf\n\n### Background\nbg-leaves.svg\nbg-fossil.svg\n\n### ColorScheme night\nLight => #fff1c9\nDark => #101c12\nBackground => #132018\nText => #fff1c9\n",
+  "was": {
+   "label": "Jurassic",
+   "stylesheet": "style.css",
+   "fonts": [],
+   "backgrounds": [
+    "bg-leaves.svg",
+    "bg-fossil.svg"
+   ],
+   "backgroundAlpha": 0.2,
+   "boldHeadings": true,
+   "colorScheme": "light",
+   "tokens": {
+    "--pq-paper": "#fff6df",
+    "--pq-paper-deep": "#ffe9bd",
+    "--pq-slide": "#fffdf3",
+    "--pq-ink": "#24321f",
+    "--pq-muted": "#5d6b52",
+    "--pq-line": "#d7c89a",
+    "--pq-line-strong": "#a9b07a",
+    "--pq-accent": "#b2381c",
+    "--pq-accent-ink": "#fffdf3",
+    "--pq-honey": "#f5b82e",
+    "--pq-honey-soft": "#ffe6a8",
+    "--pq-fern": "#3f7d3a",
+    "--pq-fern-soft": "#dcefc9",
+    "--pq-berry": "#b23a6b",
+    "--pq-right": "#2f7a3a",
+    "--pq-wrong": "#b02a2a",
+    "--pq-r-sm": "0.45rem",
+    "--pq-r-md": "0.9rem",
+    "--pq-r-organic": "1.4rem 1rem 1.5rem 1.1rem",
+    "--pq-confetti-1": "#e4552c",
+    "--pq-confetti-2": "#f5b82e",
+    "--pq-confetti-3": "#3f7d3a",
+    "--pq-confetti-4": "#b23a6b",
+    "--pq-confetti-5": "#3f8fbf"
+   },
+   "schemes": {
+    "night": {
+     "light": "#fff1c9",
+     "dark": "#101c12",
+     "bg": "#132018",
+     "text": "#fff1c9"
+    }
+   }
+  }
+ },
+ {
+  "name": "vincent",
+  "folder": "examples/complete-quizzes/van-gogh/themes/vincent",
+  "old": "Label => Vincent\nStylesheet => style.css\nBackgroundAlpha => 0.16\nBoldHeadings => true\n\n--pq-paper => light-dark(#f4ead4, #171410)\n--pq-paper-deep => light-dark(#ece0c4, #100e0b)\n--pq-slide => light-dark(#fbf5e6, #201c16)\n--pq-ink => light-dark(#26221c, #f4ead4)\n--pq-muted => light-dark(#6d6456, #b8ab93)\n--pq-line => light-dark(#d9c7a4, #463c2c)\n--pq-line-strong => light-dark(#b9a274, #6d5c40)\n--pq-accent => light-dark(#274e8a, #e8b44a)\n--pq-accent-ink => light-dark(#fffaf0, #201c16)\n--pq-honey => #edb23a\n--pq-honey-soft => light-dark(#f8e3ae, #4a3a16)\n--pq-fern => light-dark(#5f7040, #a9bd7e)\n\nFont => heading | Cormorant Garamond | regular | fonts/CormorantGaramond.woff2\nFont => heading | Cormorant Garamond | bold | fonts/CormorantGaramond.woff2\nFont => body | Karla | regular | fonts/Karla.woff2\nFont => body | Karla | bold | fonts/Karla.woff2\nFont => body | Karla | italic | fonts/Karla-Italic.woff2\n\n### Background\nbg-stars.svg\nbg-wheat.svg\n\n### ColorScheme night\nLight => #e8d9b0\nDark => #0b1830\nBackground => #0d1b34\nText => #f7ecc9\n",
+  "was": {
+   "label": "Vincent",
+   "stylesheet": "style.css",
+   "fonts": [
+    {
+     "slot": "heading",
+     "family": "Cormorant Garamond",
+     "variant": "regular",
+     "file": "fonts/CormorantGaramond.woff2"
+    },
+    {
+     "slot": "heading",
+     "family": "Cormorant Garamond",
+     "variant": "bold",
+     "file": "fonts/CormorantGaramond.woff2"
+    },
+    {
+     "slot": "body",
+     "family": "Karla",
+     "variant": "regular",
+     "file": "fonts/Karla.woff2"
+    },
+    {
+     "slot": "body",
+     "family": "Karla",
+     "variant": "bold",
+     "file": "fonts/Karla.woff2"
+    },
+    {
+     "slot": "body",
+     "family": "Karla",
+     "variant": "italic",
+     "file": "fonts/Karla-Italic.woff2"
+    }
+   ],
+   "backgrounds": [
+    "bg-stars.svg",
+    "bg-wheat.svg"
+   ],
+   "backgroundAlpha": 0.16,
+   "boldHeadings": true,
+   "colorScheme": null,
+   "tokens": {
+    "--pq-paper": "light-dark(#f4ead4, #171410)",
+    "--pq-paper-deep": "light-dark(#ece0c4, #100e0b)",
+    "--pq-slide": "light-dark(#fbf5e6, #201c16)",
+    "--pq-ink": "light-dark(#26221c, #f4ead4)",
+    "--pq-muted": "light-dark(#6d6456, #b8ab93)",
+    "--pq-line": "light-dark(#d9c7a4, #463c2c)",
+    "--pq-line-strong": "light-dark(#b9a274, #6d5c40)",
+    "--pq-accent": "light-dark(#274e8a, #e8b44a)",
+    "--pq-accent-ink": "light-dark(#fffaf0, #201c16)",
+    "--pq-honey": "#edb23a",
+    "--pq-honey-soft": "light-dark(#f8e3ae, #4a3a16)",
+    "--pq-fern": "light-dark(#5f7040, #a9bd7e)"
+   },
+   "schemes": {
+    "night": {
+     "light": "#e8d9b0",
+     "dark": "#0b1830",
+     "bg": "#0d1b34",
+     "text": "#f7ecc9"
+    }
+   }
+  }
+ },
+ {
+  "name": "harbour",
+  "folder": "examples/feature-demos/11-theming/themes/harbour",
+  "old": "Label => Harbour\nStylesheet => style.css\nBackgroundAlpha => 0.28\nBoldHeadings => true\n\n--pq-accent => #1f6f8b\n--pq-paper => #eef3f1\n--pq-slide => #fbfdfc\n--pq-ink => #1c2b31\n--pq-muted => #51666e\n--pq-honey => #d9a441\n\n### Background\nbg-tide.svg\nbg-rocks.svg\n\n### ColorScheme night\nLight => #cfd8dc\nDark => #0b1a22\nBackground => #0b1a22\nText => #f2f6f4\n",
+  "was": {
+   "label": "Harbour",
+   "stylesheet": "style.css",
+   "fonts": [],
+   "backgrounds": [
+    "bg-tide.svg",
+    "bg-rocks.svg"
+   ],
+   "backgroundAlpha": 0.28,
+   "boldHeadings": true,
+   "colorScheme": null,
+   "tokens": {
+    "--pq-accent": "#1f6f8b",
+    "--pq-paper": "#eef3f1",
+    "--pq-slide": "#fbfdfc",
+    "--pq-ink": "#1c2b31",
+    "--pq-muted": "#51666e",
+    "--pq-honey": "#d9a441"
+   },
+   "schemes": {
+    "night": {
+     "light": "#cfd8dc",
+     "dark": "#0b1a22",
+     "bg": "#0b1a22",
+     "text": "#f2f6f4"
+    }
+   }
+  }
+ },
+ {
+  "name": "forest",
+  "folder": "examples/quick-start-template/template/themes/forest",
+  "old": "Label => Forest\nStylesheet => style.css\nBackgroundAlpha => 0.55\nBoldHeadings => true\nColorScheme => light\n\nFont => heading | Lora | regular | Lora-Regular.woff2\nFont => heading | Lora | bold | Lora-Bold.woff2\nFont => body | Lora | regular | Lora-Regular.woff2\nFont => body | Lora | italic | Lora-Italic.woff2\n\n--pq-accent => #2f6b4f\n--pq-paper => #eaf0e2\n--pq-paper-deep => #dbe6cf\n--pq-slide => #f7faf2\n--pq-line => #c3d2b4\n\n### Background\nbg-dots.svg\nbg-waves.svg\n",
+  "was": {
+   "label": "Forest",
+   "stylesheet": "style.css",
+   "fonts": [
+    {
+     "slot": "heading",
+     "family": "Lora",
+     "variant": "regular",
+     "file": "Lora-Regular.woff2"
+    },
+    {
+     "slot": "heading",
+     "family": "Lora",
+     "variant": "bold",
+     "file": "Lora-Bold.woff2"
+    },
+    {
+     "slot": "body",
+     "family": "Lora",
+     "variant": "regular",
+     "file": "Lora-Regular.woff2"
+    },
+    {
+     "slot": "body",
+     "family": "Lora",
+     "variant": "italic",
+     "file": "Lora-Italic.woff2"
+    }
+   ],
+   "backgrounds": [
+    "bg-dots.svg",
+    "bg-waves.svg"
+   ],
+   "backgroundAlpha": 0.55,
+   "boldHeadings": true,
+   "colorScheme": "light",
+   "tokens": {
+    "--pq-accent": "#2f6b4f",
+    "--pq-paper": "#eaf0e2",
+    "--pq-paper-deep": "#dbe6cf",
+    "--pq-slide": "#f7faf2",
+    "--pq-line": "#c3d2b4"
+   },
+   "schemes": {}
+  }
+ }
+]
