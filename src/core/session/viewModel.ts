@@ -6,6 +6,7 @@
  * That is what makes DOM inspection useless in classroom mode.
  */
 
+import { inView } from "../values/qval";
 import { parseInline, type InlineNode } from "../format/inline";
 import { numberPrefix } from "../format/numbering";
 import type { QuestionPart } from "../model/parts";
@@ -264,7 +265,7 @@ export function questionScreen(
   const typeHint = typeHintOf(question);
   const hintCount = state.hints[question.id] ?? 0;
   const hints = question.hints.slice(0, hintCount);
-  const declaredMedia = question.media.map((item) =>
+  const declaredMedia = question.media.filter((item) => inView(item.mask, showAnswers)).map((item) =>
     toMediaViewModel(
       item,
       question.alt,
@@ -341,7 +342,7 @@ export function questionScreen(
             formatText,
           )
         : null,
-    comments: screenComments(question),
+    comments: screenComments(question, showAnswers),
     sources: question.sources,
     timerMs: question.timerMs,
     layout: question.layout,
@@ -411,11 +412,13 @@ function screenMedia(
   );
 }
 
-function screenComments(question: QuestionModel | null): InlineNode[] {
+function screenComments(question: QuestionModel | null, showAnswers = false): InlineNode[] {
   if (question === null) {
     return [];
   }
-  return question.comments.flatMap((value) => parseInline(value.text).nodes);
+  return question.comments
+    .filter((value) => inView(value.mask, showAnswers))
+    .flatMap((value) => parseInline(value.text).nodes);
 }
 
 function screenButtons(question: QuestionModel | null): readonly string[] {

@@ -1,5 +1,12 @@
 # Changelog
 
+## 5.3.1
+
+`?` and `!` work again on pictures, clips and comments.
+
+- `media => !poster.webp` shows only once the answer is up, `?poster.webp` only before.
+- The same for `comment =>`. Before, both showed while the question was still open.
+
 ## 5.3.0
 
 A player that fits in somebody's page.

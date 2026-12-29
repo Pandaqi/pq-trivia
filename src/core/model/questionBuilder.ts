@@ -9,7 +9,7 @@ import type { AstAttribute, AstQuestion } from "../syntax/ast";
 import { ATTRIBUTES } from "../syntax/attributeRegistry";
 import type { Diagnostic } from "../syntax/diagnostics";
 import { parseMediaDescriptor } from "../values/media";
-import { pickValue, type QuestionValue } from "../values/qval";
+import { pickValue, ValueMask, type QuestionValue } from "../values/qval";
 import {
   CONTINUE_VALUES,
   DIRECTION_VALUES,
@@ -166,9 +166,11 @@ export function createQuestion(
     correct: pickCorrect(type, answerValues, correctValues),
     alsoAccept: attributeValues(attributes, "AlsoAccept"),
     reject: attributeValues(attributes, "Reject"),
-    media: attributeValues(attributes, "Media").map((raw) =>
-      parseMediaDescriptor(pickValue(raw, symbols).text),
-    ),
+    media: attributeValues(attributes, "Media").map((raw) => {
+      const value = pickValue(raw, symbols);
+      const media = parseMediaDescriptor(value.text);
+      return value.mask === ValueMask.All ? media : { ...media, mask: value.mask };
+    }),
     alt: firstAttributeValue(attributes, "Alt") ?? null,
     printFallback: firstAttributeValue(attributes, "PrintFallback") ?? null,
     categories: attributeValues(attributes, "Category"),

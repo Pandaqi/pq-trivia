@@ -72,3 +72,8 @@ export function formatQuestionValue(
   }
   return value.text;
 }
+
+/** Whether a value belongs on screen, given whether the answer is up. */
+export function inView(mask: ValueMask | undefined, showAnswers: boolean): boolean {
+  return (mask ?? ValueMask.All) === ValueMask.All || mask === (showAnswers ? ValueMask.Answer : ValueMask.Question);
+}

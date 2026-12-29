@@ -344,3 +344,35 @@ answers => Clark Kent
     expect(screen.numberPrefix).toBe("");
   });
 });
+
+describe("masks: ? is for the question view, ! for the answer view", () => {
+  const masked = planQuiz(
+    buildQuiz(`### Who sings this
+answers => Darlene Love
+media => ?before.webp | !after.webp | always.webp
+comment => ?Listen well. | !She did.
+`),
+  ).questions[0]!;
+
+  const seen = (mode: PlayMode) => {
+    const screen = questionScreen(masked, { ...createSessionState(), mode }, view());
+    return {
+      media: screen.media.map((m) => m.path),
+      comments: screen.comments.map((n) => ("text" in n ? n.text : "")),
+    };
+  };
+
+  test("asking shows nothing that gives it away", () => {
+    expect(seen(PlayMode.Questions)).toEqual({
+      media: ["before.webp", "always.webp"],
+      comments: ["Listen well."],
+    });
+  });
+
+  test("the answer view swaps them", () => {
+    expect(seen(PlayMode.Answers)).toEqual({
+      media: ["after.webp", "always.webp"],
+      comments: ["She did."],
+    });
+  });
+});

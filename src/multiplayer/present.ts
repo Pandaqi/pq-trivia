@@ -4,6 +4,7 @@
  * One allowlist, in one place. If a field is not here, the player never gets it.
  */
 
+import { inView } from "../core/values/qval";
 import { countBlanks, parseInline } from "../core/format/inline";
 import { answerRefs } from "../core/model/answers";
 import { questionMaxScore, type QuestionModel } from "../core/model/question";
@@ -60,7 +61,7 @@ export function liveQuestion(
     title: question.text[0]?.text ?? "",
     body: question.text.slice(1).map((value) => value.text),
     answers: refs.map((ref) => ({ id: ref.id, text: ref.value.text })),
-    media: question.media.map((descriptor) => ({
+    media: question.media.filter((item) => inView(item.mask, false)).map((descriptor) => ({
       path: descriptor.path,
       kind: descriptor.kind,
       alt: descriptor.options["alt"] ?? null,

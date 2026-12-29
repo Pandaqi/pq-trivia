@@ -5,6 +5,8 @@
  * New form: `Media => crowd.jpg { alt="A packed hall", credit="Jane Doe" }`.
  */
 
+import type { ValueMask } from "./qval";
+
 export enum MediaKind {
   Image = "image",
   Audio = "audio",
@@ -46,6 +48,8 @@ export interface MediaDescriptor {
   readonly path: string;
   readonly kind: MediaKind;
   readonly options: Readonly<Record<string, string>>;
+  /** Set by `?` or `!`: only in the question view, or only in the answer view. */
+  readonly mask?: ValueMask;
 }
 
 export function mediaExtension(path: string): string {
