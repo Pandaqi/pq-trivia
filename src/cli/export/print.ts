@@ -3,6 +3,7 @@
 import { pathToFileURL } from "node:url";
 import { join } from "node:path";
 import type { Page, Paper } from "../browser";
+import { escapeHtml } from "./page";
 
 export type PaperSize = "a4" | "letter";
 
@@ -12,7 +13,11 @@ const PAPERS: Readonly<Record<PaperSize, Paper>> = {
   letter: { width: 215.9, height: 279.4, margin: MARGIN },
 };
 const PIXELS_PER_MM = 96 / 25.4;
-const VARIANTS = ["questions", "answers", "form"] as const;
+const PAPER_FILES = [
+  { name: "questions", variant: "questions", wide: true },
+  { name: "answers", variant: "key", wide: false },
+  { name: "form", variant: "form", wide: false },
+] as const;
 const FIXED_DATE = "19800101000000+00'00'";
 
 /** Many teachers who buy English quizzes are American. */
@@ -49,11 +54,23 @@ function drawing(text: string, language: string, variant: string): string {
   return `(async () => {
     const quiz = PQTrivia.createQuiz({ config: { languageDefault: ${JSON.stringify(language)}, uiLanguage: ${JSON.stringify(language)} } });
     await quiz.load({ type: "text", text: ${JSON.stringify(text)}, file: "quiz.quiz" });
+    const carried = document.getElementById("quiz-theme");
+    const theme = carried && PQTrivia.themeFromText(carried.textContent, carried.dataset.folder);
+    if (theme) {
+      PQTrivia.setTheme(theme);
+      await theme.ready;
+    }
     const sheet = PQTrivia.mountPrintSheet(quiz, document.querySelector(".pq-print-only"), { variant: ${JSON.stringify(variant)} });
     await document.fonts.ready;
     await Promise.all([...document.images].map((image) => (image.loading = "eager", image.decode().catch(() => {}))));
     sheet.fit();
   })()`;
+}
+
+export function printPage(theme: { readonly folder: string; readonly settings: string } | null): string {
+  if (theme === null) return PRINT_PAGE;
+  const carried = `<script id="quiz-theme" type="text/plain" data-folder="${escapeHtml(theme.folder)}">${theme.settings.replaceAll("</script", "<\\/script")}</script>`;
+  return PRINT_PAGE.replace("</body>", () => `${carried}</body>`);
 }
 
 export async function printFiles(
@@ -65,16 +82,16 @@ export async function printFiles(
   const url = pathToFileURL(join(stage, "print.html")).href;
   for (const language of quiz.languages) {
     for (const size of paperSizes(language)) {
-      const paper = PAPERS[size];
-      const view = {
-        width: Math.round((paper.width - 2 * MARGIN) * PIXELS_PER_MM),
-        height: Math.round((paper.height - 2 * MARGIN) * PIXELS_PER_MM),
-        media: "print",
-      } as const;
-      for (const variant of VARIANTS) {
-        await page.open(url, view);
+      for (const { name, variant, wide } of PAPER_FILES) {
+        const { width, height, margin } = PAPERS[size];
+        const paper = wide ? { width: height, height: width, margin } : { width, height, margin };
+        await page.open(url, {
+          width: Math.round((paper.width - 2 * margin) * PIXELS_PER_MM),
+          height: Math.round((paper.height - 2 * margin) * PIXELS_PER_MM),
+          media: "print",
+        });
         await page.evaluate(drawing(quiz.text, language, variant));
-        files[`print/${language}/${quiz.id}-${variant}-${size}.pdf`] = stablePdf(await page.pdf(paper));
+        files[`print/${language}/${quiz.id}-${name}-${size}.pdf`] = stablePdf(await page.pdf(paper));
       }
     }
   }

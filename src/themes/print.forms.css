@@ -160,3 +160,78 @@
 @page {
   margin: 12mm;
 }
+
+@media print {
+  .pq-key-title,
+  .pq-key-quiz {
+    margin: 0 0 4mm;
+    text-align: center;
+    font-family: var(--pq-font-heading);
+    font-weight: var(--pq-heading-weight, 700);
+  }
+
+  .pq-key-title {
+    font-size: 26pt;
+  }
+
+  .pq-key-quiz {
+    margin-bottom: 8mm;
+    color: #777;
+  }
+
+  .pq-key {
+    width: 100%;
+    margin-bottom: 6mm;
+    border-collapse: collapse;
+    text-align: center;
+    font-synthesis: none;
+  }
+
+  .pq-key caption {
+    margin-bottom: 2mm;
+    font-weight: var(--pq-heading-weight, 700);
+    break-after: avoid;
+  }
+
+  .pq-key tr {
+    break-inside: avoid;
+  }
+
+  .pq-key tr:nth-child(even) {
+    background: #ddd;
+    print-color-adjust: exact;
+  }
+
+  .pq-key td {
+    height: 9mm;
+    padding: 1.6mm 3mm;
+  }
+
+  .pq-key-number,
+  .pq-key-points {
+    width: 14mm;
+  }
+
+  .pq-key ol {
+    display: inline-block;
+    margin: 0;
+    padding-left: 6mm;
+    text-align: left;
+  }
+
+  .pq-key-letters {
+    display: inline-flex;
+    gap: 6mm;
+    align-items: baseline;
+  }
+
+  .pq-key-right {
+    -webkit-text-stroke: 0.45pt currentColor;
+    font-size: 1.15em;
+  }
+
+  .pq-key-other {
+    color: #555;
+    font-size: 0.85em;
+  }
+}

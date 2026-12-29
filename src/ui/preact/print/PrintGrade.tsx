@@ -10,6 +10,7 @@
 import type { JSX } from "preact";
 import { QuestionType, type QuestionModel } from "../../../core/model/question";
 import { pluralKey } from "../../../core/values/marks";
+import { orderedAnswerRefs } from "../../../core/values/answerView";
 import type { FormRound } from "./PrintForm";
 import { useT } from "../i18n";
 import { valueNodes } from "./PrintOptions";
@@ -92,8 +93,8 @@ export function PrintGrade({
                       {question.type === QuestionType.Choice
                         ? `\u00A0(${question.correct
                             .map((value) => {
-                              const index = question.answers.findIndex(
-                                (answer) => answer.text === value.text,
+                              const index = orderedAnswerRefs(question).findIndex(
+                                (ref) => ref.value.text === value.text,
                               );
                               return index < 0 ? null : LETTERS[index];
                             })

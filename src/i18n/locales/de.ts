@@ -294,6 +294,8 @@ const base: TranslationTable = {
     "Öffnet den Druckdialog deines Browsers. Wähle Als PDF speichern für eine Datei.",
   printQuestions: "Fragen drucken",
   printAnswers: "Antworten drucken",
+  answerSheetTitle: "Antwortblatt",
+  answerFormTitle: "Antwortbogen",
   printAnswerSheet: "Antwortblatt drucken",
   printAnswerForm: "Antwortformular drucken",
   mediaWord: "Medien",

@@ -14,7 +14,7 @@ import type { Flags } from "../lib";
 import { signPack } from "../sign";
 import { BundleProblem, collect, type Files, type Work } from "./files";
 import { pictureFiles, posterPage } from "./pictures";
-import { PRINT_PAGE, printFiles } from "./print";
+import { printFiles, printPage } from "./print";
 import { zipOf } from "./zip";
 
 export interface Exported {
@@ -61,7 +61,7 @@ async function rendered(program: string, work: Work, site: boolean): Promise<Fil
   try {
     await writeAll(stage, {
       ...work.files,
-      "print.html": bytes(PRINT_PAGE),
+      "print.html": bytes(printPage(theme === null ? null : { folder: `../${themeFolder}`, settings: JSON.stringify(theme) })),
       "thumbnail.html": bytes(posterPage(poster, false)),
       "banner.html": bytes(posterPage(poster, true)),
     });

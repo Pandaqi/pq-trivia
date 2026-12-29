@@ -297,6 +297,8 @@ const base: TranslationTable = {
     "Apre la finestra di stampa del browser. Scegli Salva come PDF per un file.",
   printQuestions: "Stampa domande",
   printAnswers: "Stampa risposte",
+  answerSheetTitle: "Soluzioni",
+  answerFormTitle: "Modulo risposte",
   printAnswerSheet: "Stampa foglio risposte",
   printAnswerForm: "Stampa modulo risposte",
   mediaWord: "Media",

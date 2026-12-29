@@ -63,6 +63,7 @@
     height: 100%;
     color: var(--pq-ink);
     font-family: var(--pq-font-body);
+    font-synthesis: none;
     font-size: 10.5pt;
     line-height: 1.35;
   }
@@ -87,6 +88,14 @@
     overflow: hidden;
     break-inside: avoid;
     background: var(--pq-paper);
+  }
+
+  @page pq-slides {
+    size: landscape;
+  }
+
+  .pq-print-sheet[data-pq-per-page="1"][data-pq-flash="false"]:is([data-pq-variant="questions"], [data-pq-variant="quiz"]) {
+    page: pq-slides;
   }
 
   /* A break goes before the next sheet, never after the last one. Chrome

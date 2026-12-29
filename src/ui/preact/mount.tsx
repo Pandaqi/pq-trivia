@@ -53,7 +53,7 @@ export interface MountOptions {
 const PRINT_VARIANTS: Readonly<Record<PrintKind, PrintVariant>> = {
   questions: "questions",
   answers: "answers",
-  sheet: "grade",
+  sheet: "key",
   form: "form",
   media: "media",
 };

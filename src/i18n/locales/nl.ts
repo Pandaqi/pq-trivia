@@ -294,6 +294,8 @@ const base: TranslationTable = {
     "Opent het printvenster van je browser. Kies Opslaan als PDF voor een bestand.",
   printQuestions: "Print vragen",
   printAnswers: "Print antwoorden",
+  answerSheetTitle: "Antwoordvel",
+  answerFormTitle: "Antwoordformulier",
   printAnswerSheet: "Print antwoordblad",
   printAnswerForm: "Print antwoordformulier",
   mediaWord: "Media",

@@ -17,6 +17,7 @@ import { numberPrefix } from "../../../core/format/numbering";
 import { roundAccent, roundAccentInk } from "../components/roundAccent";
 import { PrintForm, type FormRound } from "./PrintForm";
 import { PrintGrade } from "./PrintGrade";
+import { PrintKey } from "./PrintKey";
 import { PrintMedia } from "./PrintMedia";
 import { PrintQuestion } from "./PrintQuestion";
 import type { PrintOptions } from "./printTypes";
@@ -234,9 +235,23 @@ export function PrintSheet({
     );
   }
 
-  if (variant === "form" || variant === "grade") {
+  if (variant === "key" || variant === "form") {
+    const blank = variant === "form";
+    return frame(
+      <PrintKey
+        questions={blank ? asked : answered}
+        rounds={rounds}
+        title={t(blank ? "answerFormTitle" : "answerSheetTitle")}
+        quizTitle={quiz.meta?.title ?? ""}
+        blank={blank}
+        roundPageBreak={options.roundPageBreak === true}
+      />,
+    );
+  }
+
+  if (variant === "form-full" || variant === "grade") {
     const paper =
-      variant === "form" ? (
+      variant === "form-full" ? (
         <PrintForm
           questions={asked}
           rounds={rounds}

@@ -64,7 +64,7 @@ export interface PrintDocument {
 }
 
 export interface PrintModelOptions {
-  readonly variant?: "questions" | "answers" | "form" | "grade";
+  readonly variant?: "questions" | "answers" | "form" | "form-full" | "grade" | "key";
   readonly perPage?: 1 | 2 | 4;
   readonly includeHints?: boolean;
   readonly includeExplanations?: boolean;
@@ -88,7 +88,7 @@ function questionFor(
   number: number,
 ): PrintQuestion {
   const showCorrect =
-    options.variant === "answers" || options.variant === "grade";
+    options.variant === "answers" || options.variant === "grade" || options.variant === "key";
   const shown = shownQuestion(question, showCorrect);
   // Same order as the screen. Sort and rank start shuffled on paper too, unless
   // the sheet is the answer key.

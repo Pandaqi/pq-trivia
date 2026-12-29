@@ -146,6 +146,8 @@ export function dressTheme(
   const printed = resolveQuiz(source, "print");
   if (paint !== "")
     css.push(`@media print{${on}{${lines(colourMap(printed, printed, url))}}}`);
+  const worn = `${rule}${paint === "" ? "" : lines(colourMap(printed, printed, url))}`;
+  if (worn !== "") css.push(`@media print{.pq-print-sheet{${worn}}}`);
   const pictures = (theme: Theme) => (theme.art["background"] ?? []).map(url);
   const backgrounds: Record<string, string[]> = { "": pictures(base) };
   const moods = moodsOf(source.texts);

@@ -294,6 +294,8 @@ const base: TranslationTable = {
     "Abre a janela de impressão do navegador. Escolha Salvar como PDF para um arquivo.",
   printQuestions: "Imprimir perguntas",
   printAnswers: "Imprimir respostas",
+  answerSheetTitle: "Gabarito",
+  answerFormTitle: "Folha de respostas",
   printAnswerSheet: "Imprimir folha de respostas",
   printAnswerForm: "Imprimir formulário",
   mediaWord: "Mídia",

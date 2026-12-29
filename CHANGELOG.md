@@ -2,6 +2,7 @@
 
 ## 5.4.0
 
+- The answer sheet and answer form are the sold design again: number, answer or letters, points. The question pages print landscape in the quiz theme. The longer layouts stay as the `grade` and `form-full` print variants and "Print answers".
 - Paper respects `?` and `!`: question sheets, forms, media sheets, answer sheets, the printable HTML and phones. Questions, answers, pictures and hints.
 - A long question heading shrinks with its column and the window, so the answers stay in view.
 - `question-limit`: stop after that many questions.

@@ -63,7 +63,7 @@ Arrow keys move between questions. `r` shows the answer. `h` shows a hint.
 
 Open **Settings** and find the **Print** section. Choose **Print questions**, or
 **Print answer form** if you want the blank sheet people write on. **Print
-answer sheet** is the marking copy, with the answers filled in.
+answer sheet** holds only the answers: per question its number, the right letter or answer, and the points.
 
 `Ctrl+P` (or `Cmd+P`) prints the whole quiz, not just the question on screen.
 Choose "Save as PDF" in the print dialog and you have a file to email.

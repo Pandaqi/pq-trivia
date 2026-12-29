@@ -291,6 +291,8 @@ const base: TranslationTable = {
   printNote: "Opens your browser's print dialog. Pick Save as PDF for a file.",
   printQuestions: "Print questions",
   printAnswers: "Print answers",
+  answerSheetTitle: "Answer Sheet",
+  answerFormTitle: "Answer Form",
   printAnswerSheet: "Print answer sheet",
   printAnswerForm: "Print answer form",
   mediaWord: "Media",

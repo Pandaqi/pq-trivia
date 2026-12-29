@@ -293,6 +293,8 @@ const base: TranslationTable = {
     "Otwiera okno druku przeglądarki. Wybierz Zapisz jako PDF, żeby mieć plik.",
   printQuestions: "Drukuj pytania",
   printAnswers: "Drukuj odpowiedzi",
+  answerSheetTitle: "Arkusz odpowiedzi",
+  answerFormTitle: "Formularz odpowiedzi",
   printAnswerSheet: "Drukuj kartę odpowiedzi",
   printAnswerForm: "Drukuj formularz",
   mediaWord: "Media",
