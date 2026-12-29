@@ -1,16 +1,15 @@
 # Antique
-css => style.css
 
 ## colors
 ink => #2f2a33
 muted => #5f585e
 paper => #faf5ea
 surface => #fffdf7
-line => #d9d0be
+line => #8f897d
 accent => #6f4b98
 accent-ink => #fffdf7
-second => #f5c65d
-good => #839c66
+second => #a7873f
+good => #7b9360
 bad => #a03a3a
 
 ## dark
@@ -18,7 +17,7 @@ ink => #f3ebdd
 muted => #b9b0a4
 paper => #1d2522
 surface => #24302a
-line => #46564a
+line => #647167
 accent => #c6a8e8
 accent-ink => #1d2522
 second => #f5c65d
@@ -29,3 +28,15 @@ bad => #e79a92
 heading => Iowan Old Style, Palatino Linotype, Palatino, Georgia, serif
 body => Segoe UI, system-ui, Trebuchet MS, Helvetica, sans-serif
 label => Trebuchet MS, Segoe UI, system-ui, sans-serif
+
+## look
+title => plain
+panel => paper
+button => outline
+choice => paper
+field => outline
+picture => mount
+tip => paper
+label => flat
+bar => flat
+line => double

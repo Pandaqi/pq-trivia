@@ -80,7 +80,7 @@ function Lifelines({
       aria-label={t("lifelines")}
     >
       {shown.map((lifeline) => (
-        <button
+        <button data-thing="button"
           key={lifeline}
           type="button"
           class="pq-lifeline"
@@ -272,7 +272,7 @@ export function QuestionScreen({
     );
 
   return (
-    <main
+    <main data-thing="panel"
       class={className}
       data-pq-layout={screen.layout ?? "text-only"}
       data-pq-reveal={screen.reveal ?? undefined}
@@ -285,7 +285,7 @@ export function QuestionScreen({
     >
       <Timer quiz={quiz} sound={timerSound} />
 
-      <p class="pq-meta-strip">
+      <p data-thing="bar" class="pq-meta-strip">
         {quiz.config.hideTimerGlobal === true || time < 1000 ? null : (
           <span class="pq-meta-clock" title={t("quizClock")}>
             {clock}
@@ -321,7 +321,7 @@ export function QuestionScreen({
             ))}
         {quiz.config.hidePoints === true ||
         (quiz.config.hidePoints === "answers" && screen.revealed) ? null : (
-          <span class="pq-points">
+          <span data-thing="label" class="pq-points">
             {iconFor("⭐")}
             {t("pointsLabel", {
               points: screen.points,
@@ -341,7 +341,7 @@ export function QuestionScreen({
               class="pq-header"
               data-pq-transition={stepEnter(screen, StepPart.Question)}
             >
-              <h1 class="pq-title" data-pq-heading tabIndex={-1}>
+              <h1 data-thing="title" class="pq-title" data-pq-heading tabIndex={-1}>
                 {screen.numberPrefix}
                 <Inline nodes={screen.title} />
               </h1>
@@ -353,6 +353,8 @@ export function QuestionScreen({
           !showsStep(screen, StepPart.Question) ? null : (
             <p class="pq-type-hint">{typeHintText(t, screen.typeHint)}</p>
           )}
+
+          <hr class="pq-rule" data-thing="line" />
 
           {screen.body.length === 0 ||
           !showsStep(screen, StepPart.Question) ? null : (
@@ -388,7 +390,7 @@ export function QuestionScreen({
               question. A box above the toolbar was my idea, not a good one. */}
           {screen.explanation === null ||
           !showsStep(screen, StepPart.Explanation) ? null : (
-            <p
+            <p data-thing="tip"
               class="pq-explanation"
               data-pq-transition={stepEnter(screen, StepPart.Explanation)}
             >
@@ -422,7 +424,7 @@ export function QuestionScreen({
           )}
 
           {hintCount === 0 || !showsStep(screen, StepPart.Hints) ? null : (
-            <aside
+            <aside data-thing="tip"
               class="pq-hints"
               aria-label={t("hints")}
               data-pq-transition={stepEnter(screen, StepPart.Hints)}

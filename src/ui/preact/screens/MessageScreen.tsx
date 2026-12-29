@@ -14,9 +14,9 @@ export function MessageScreen({
 }): JSX.Element {
   const t = useT();
   return (
-    <main class="pq-screen pq-screen-message">
+    <main data-thing="panel" class="pq-screen pq-screen-message">
       <header class="pq-header">
-        <h1 class="pq-title" data-pq-heading tabIndex={-1}>
+        <h1 data-thing="title" class="pq-title" data-pq-heading tabIndex={-1}>
           {title}
         </h1>
       </header>

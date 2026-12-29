@@ -202,7 +202,7 @@ function LoadQuestions({ quiz }: { readonly quiz: Quiz }): JSX.Element | null {
   return (
     <section class="pq-load-questions" aria-label={t("loadHeading")}>
       {hasBuiltin ? (
-        <button
+        <button data-thing="button"
           type="button"
           class="pq-primary"
           onClick={() => void quiz.load({ type: "inline", data: builtin })}
@@ -211,7 +211,7 @@ function LoadQuestions({ quiz }: { readonly quiz: Quiz }): JSX.Element | null {
         </button>
       ) : null}
       {hasOnline ? (
-        <button
+        <button data-thing="button"
           type="button"
           onClick={() =>
             void quiz.load({
@@ -237,7 +237,7 @@ function LanguagePicker({ quiz }: { readonly quiz: Quiz }): JSX.Element | null {
   return (
     <label class="pq-field pq-language">
       <span class="pq-field-label">{t("language")}</span>
-      <select
+      <select data-thing="field"
         class="pq-input"
         value={current}
         onChange={(event) => quiz.setLanguage(event.currentTarget.value)}
@@ -264,7 +264,7 @@ function CustomSettings({ quiz }: { readonly quiz: Quiz }): JSX.Element | null {
         const value = values[setting.id] ?? setting.value ?? "";
         if (setting.type === "button") {
           return (
-            <button
+            <button data-thing="button"
               key={setting.id}
               type="button"
               onClick={() => setting.onChange?.(quiz, value)}
@@ -292,7 +292,7 @@ function CustomSettings({ quiz }: { readonly quiz: Quiz }): JSX.Element | null {
         return (
           <label class="pq-field" key={setting.id}>
             <span class="pq-field-label">{setting.label}</span>
-            <input
+            <input data-thing="field"
               class="pq-input"
               type="text"
               value={String(value)}
@@ -341,9 +341,9 @@ export function StartScreen({
   };
 
   return (
-    <main class="pq-screen pq-screen-start">
+    <main data-thing="panel" class="pq-screen pq-screen-start">
       {quiz.config.bannerImage === undefined ? null : (
-        <img
+        <img data-thing="picture"
           class="pq-banner"
           src={quiz.config.bannerImage}
           alt=""
@@ -351,7 +351,7 @@ export function StartScreen({
         />
       )}
       <header class="pq-header">
-        <h1 class="pq-title" data-pq-heading tabIndex={-1}>
+        <h1 data-thing="title" class="pq-title" data-pq-heading tabIndex={-1}>
           {screen.title || t("untitled")}
         </h1>
         {screen.description === null ? null : (
@@ -412,14 +412,14 @@ export function StartScreen({
             {t("resumeWhen", { time: whenLabel(screen.resume.savedAt) })}
           </p>
           <div class="pq-resume-actions">
-            <button
+            <button data-thing="button"
               type="button"
               class="pq-primary"
               onClick={() => quiz.resume()}
             >
               {t("resume")}
             </button>
-            <button type="button" onClick={() => void quiz.clearAttempt()}>
+            <button data-thing="button" type="button" onClick={() => void quiz.clearAttempt()}>
               {t("startOver")}
             </button>
           </div>

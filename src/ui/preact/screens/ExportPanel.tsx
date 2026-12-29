@@ -49,10 +49,10 @@ export function ExportPanel({ quiz }: { readonly quiz: Quiz }): JSX.Element {
     <>
       <SettingsSection label={t("settingsExport")} note={t("downloadNote")}>
         <div class="pq-settings-row">
-          <button type="button" onClick={() => downloadQuizJson(quiz)}>
+          <button data-thing="button" type="button" onClick={() => downloadQuizJson(quiz)}>
             {t("saveJson")}
           </button>
-          <button
+          <button data-thing="button"
             type="button"
             onClick={() => {
               void copyQuizJson(quiz).then((ok) =>
@@ -62,17 +62,17 @@ export function ExportPanel({ quiz }: { readonly quiz: Quiz }): JSX.Element {
           >
             {t("copyJson")}
           </button>
-          <button type="button" onClick={() => downloadQuizHandout(quiz)}>
+          <button data-thing="button" type="button" onClick={() => downloadQuizHandout(quiz)}>
             {t("saveHandout")}
           </button>
-          <button
+          <button data-thing="button"
             type="button"
             disabled={trivia === null}
             onClick={() => downloadQuizTrivia(quiz)}
           >
             {t("saveTrivia")}
           </button>
-          <button
+          <button data-thing="button"
             type="button"
             disabled={trivia === null}
             onClick={() => {
@@ -83,7 +83,7 @@ export function ExportPanel({ quiz }: { readonly quiz: Quiz }): JSX.Element {
           >
             {t("copyTrivia")}
           </button>
-          <button
+          <button data-thing="button"
             type="button"
             onClick={() => {
               void copyQuizShareLink(quiz).then((ok) =>
@@ -103,16 +103,16 @@ export function ExportPanel({ quiz }: { readonly quiz: Quiz }): JSX.Element {
         note={t("classroomNote")}
       >
         <div class="pq-settings-row">
-          <button type="button" onClick={() => downloadQuizCsv(quiz)}>
+          <button data-thing="button" type="button" onClick={() => downloadQuizCsv(quiz)}>
             {t("saveCsv")}
           </button>
-          <button type="button" onClick={() => downloadQuizGift(quiz)}>
+          <button data-thing="button" type="button" onClick={() => downloadQuizGift(quiz)}>
             {t("saveGift")}
           </button>
-          <button type="button" onClick={() => downloadQuizQti(quiz)}>
+          <button data-thing="button" type="button" onClick={() => downloadQuizQti(quiz)}>
             {t("saveQti")}
           </button>
-          <button type="button" onClick={() => downloadQuizGrades(quiz)}>
+          <button data-thing="button" type="button" onClick={() => downloadQuizGrades(quiz)}>
             {t("saveResultsCsv")}
           </button>
         </div>
@@ -120,7 +120,7 @@ export function ExportPanel({ quiz }: { readonly quiz: Quiz }): JSX.Element {
 
       <SettingsSection label={t("saveAnalyticsCsv")} note={t("analyticsNote")}>
         <div class="pq-settings-row">
-          <button
+          <button data-thing="button"
             type="button"
             onClick={() => {
               void downloadQuizAttempts(quiz).then((ok) =>
@@ -140,19 +140,19 @@ export function ExportPanel({ quiz }: { readonly quiz: Quiz }): JSX.Element {
 
       <SettingsSection label={t("settingsPrint")} note={t("printNote")}>
         <div class="pq-settings-row">
-          <button type="button" onClick={() => printQuiz("questions")}>
+          <button data-thing="button" type="button" onClick={() => printQuiz("questions")}>
             {t("printQuestions")}
           </button>
-          <button type="button" onClick={() => printQuiz("answers")}>
+          <button data-thing="button" type="button" onClick={() => printQuiz("answers")}>
             {t("printAnswers")}
           </button>
-          <button type="button" onClick={() => printQuiz("sheet")}>
+          <button data-thing="button" type="button" onClick={() => printQuiz("sheet")}>
             {t("printAnswerSheet")}
           </button>
-          <button type="button" onClick={() => printQuiz("form")}>
+          <button data-thing="button" type="button" onClick={() => printQuiz("form")}>
             {t("printAnswerForm")}
           </button>
-          <button type="button" onClick={() => printQuiz("media")}>
+          <button data-thing="button" type="button" onClick={() => printQuiz("media")}>
             {t("printMediaOnly")}
           </button>
         </div>

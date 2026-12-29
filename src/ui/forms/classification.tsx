@@ -50,7 +50,7 @@ export function ClassificationInput({
           const bucket = bucketOf.get(answer.text);
           return (
             <li key={answer.id}>
-              <button
+              <button data-thing="button"
                 type="button"
                 class="pq-label"
                 draggable
@@ -84,7 +84,7 @@ export function ClassificationInput({
               }
             }}
           >
-            <button
+            <button data-thing="button"
               type="button"
               class="pq-bucket-name"
               onClick={() => {
@@ -100,7 +100,7 @@ export function ClassificationInput({
                 .filter((pair) => pair[1] === bucket)
                 .map((pair) => (
                   <li key={pair[0]}>
-                    <button
+                    <button data-thing="button"
                       type="button"
                       class="pq-label pq-placed"
                       title={t("removeItem")}

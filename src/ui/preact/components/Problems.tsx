@@ -178,7 +178,7 @@ export function Problems({
   }
   if (!open) {
     return (
-      <button
+      <button data-thing="button"
         type="button"
         class="pq-problems-reopen"
         onClick={() => setOpen(true)}
@@ -196,7 +196,7 @@ export function Problems({
         {t(pluralKey(problems.length, "problemsFound"), {
           count: problems.length,
         })}
-        <button
+        <button data-thing="button"
           type="button"
           class="pq-problems-close"
           aria-label={t("problemsDismiss")}

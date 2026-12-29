@@ -39,7 +39,7 @@ export function TeamSetup({
     return (
       <section class="pq-team-setup" aria-label={t("teams")}>
         <p class="pq-teams-playing">{t("teamsPlaying", { teams: playing })}</p>
-        <button
+        <button data-thing="button"
           type="button"
           class="pq-team-setup-stop"
           onClick={() => quiz.stopTeams()}
@@ -54,7 +54,7 @@ export function TeamSetup({
       <summary class="pq-link">{t("playTeams")}</summary>
       <label class="pq-field">
         <span class="pq-field-label">{t("teamNames")}</span>
-        <input
+        <input data-thing="field"
           class="pq-input"
           type="text"
           value={names}
@@ -62,7 +62,7 @@ export function TeamSetup({
           onInput={(event) => setNames(event.currentTarget.value)}
         />
       </label>
-      <button
+      <button data-thing="button"
         type="button"
         class="pq-primary"
         disabled={names.trim().length === 0}
@@ -97,7 +97,7 @@ export function TeamsBadge({
   }
   const colours = assignTeamColours(teams.map((team) => team.name));
   return (
-    <button
+    <button data-thing="button"
       type="button"
       class="pq-badge pq-badge-teams"
       style={teamStyle(colourFor(colours, active.name))}

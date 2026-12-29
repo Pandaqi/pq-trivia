@@ -30,7 +30,7 @@ export function PartsInput({
           <label key={`${index}-${part.label}`} class="pq-field">
             <span class="pq-field-label">{part.label}</span>
             {part.kind === PartKind.Number ? (
-              <input
+              <input data-thing="field"
                 class="pq-input"
                 type="number"
                 inputMode="decimal"
@@ -40,7 +40,7 @@ export function PartsInput({
                 onInput={onInput}
               />
             ) : (
-              <input
+              <input data-thing="field"
                 class="pq-input"
                 type="text"
                 value={values[index] ?? ""}

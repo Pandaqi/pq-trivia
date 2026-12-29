@@ -697,3 +697,7 @@
 .pq-body {
   white-space: pre-wrap;
 }
+
+.pq-rule {
+  display: none;
+}

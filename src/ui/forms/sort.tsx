@@ -62,7 +62,7 @@ export function SortInput({
         {order.map((id, index) => (
           <li
             key={id}
-            class="pq-sort-item"
+            class="pq-sort-item" data-thing="choice"
             draggable
             data-pq-dragging={dragging === id ? "true" : "false"}
             onDragStart={(event) => {

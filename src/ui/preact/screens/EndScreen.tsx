@@ -23,7 +23,7 @@ function EndActions({
   return (
     <>
       {results ? (
-        <button
+        <button data-thing="button"
           type="button"
           class="pq-primary"
           onClick={() => quiz.showResults()}
@@ -32,12 +32,12 @@ function EndActions({
         </button>
       ) : null}
       {showsButton(quizButtons(quiz), "start") ? (
-        <button type="button" onClick={() => quiz.goToStart()}>
+        <button data-thing="button" type="button" onClick={() => quiz.goToStart()}>
           {t("backToStart")}
         </button>
       ) : null}
       {showsButton(quizButtons(quiz), "answers") ? (
-        <button
+        <button data-thing="button"
           type="button"
           class={results ? undefined : "pq-primary"}
           onClick={() => {
@@ -50,7 +50,7 @@ function EndActions({
         </button>
       ) : null}
       {showsButton(quizButtons(quiz), "restart") ? (
-        <button
+        <button data-thing="button"
           type="button"
           onClick={() => {
             quiz.restart();
@@ -76,10 +76,10 @@ export function EndScreen({
   // presentation, not a test.
   const canGrade = quiz.state.interactive;
   return (
-    <main class="pq-screen pq-screen-end">
+    <main data-thing="panel" class="pq-screen pq-screen-end">
       <header class="pq-header">
-        <p class="pq-kicker">{t("thatIsAll")}</p>
-        <h1 class="pq-title" data-pq-heading tabIndex={-1}>
+        <p data-thing="label" class="pq-kicker">{t("thatIsAll")}</p>
+        <h1 data-thing="title" class="pq-title" data-pq-heading tabIndex={-1}>
           {screen.title || t("untitled")}
         </h1>
         <p class="pq-description">

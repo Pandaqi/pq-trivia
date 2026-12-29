@@ -12,6 +12,7 @@ import {
   timerUrgency,
   type TimerSound,
 } from "../../../core/session/timers";
+import { getTheme } from "../../platform/browser/theme";
 import { useT } from "../i18n";
 
 /** Spoken once each. Below these numbers, ears need the news. */
@@ -82,6 +83,7 @@ export function Timer({
       ) {
         lastSecond.current = seconds;
         sound?.warning();
+        getTheme()?.play("tick");
       }
       if (left <= 0 && !expired.current) {
         expired.current = true;
@@ -124,7 +126,7 @@ export function Timer({
       <p class="pq-visually-hidden" aria-live="assertive" aria-atomic="true">
         {announcement}
       </p>
-      <span class="pq-timer-bar" aria-hidden="true">
+      <span data-thing="bar" class="pq-timer-bar" aria-hidden="true">
         <span style={`width: ${percent}%`} />
       </span>
       {urgency === TimerUrgency.Done ? (

@@ -387,7 +387,7 @@ export function QuizApp({
           value={quiz.config.codeHighlight === true}
         >
           {/* Each question is a new screen, so its entrance animation plays.
-              Without the key, Preact reuses one <main> and the transition is
+              Without the key, Preact reuses one <main data-thing="panel"> and the transition is
               only ever seen once. */}
           <ScreenView
             key={

@@ -26,7 +26,7 @@ function InfoButton({ note }: { readonly note: string }): JSX.Element {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button
+      <button data-thing="button"
         ref={button}
         type="button"
         class="pq-info-button"

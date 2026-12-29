@@ -68,13 +68,13 @@ export function ReadOnlyAnswers({
         return (
           <li
             key={answer.id}
-            class="pq-answer pq-answer-static"
+            class="pq-answer pq-answer-static" data-thing="choice"
             data-pq-correct={
               answer.correct === null ? undefined : String(answer.correct)
             }
           >
             {label === "" ? null : (
-              <span class="pq-answer-number" aria-hidden="true">
+              <span data-thing="label" class="pq-answer-number" aria-hidden="true">
                 {label}
               </span>
             )}
@@ -140,7 +140,7 @@ function HotspotReveal({
   return (
     <figure class="pq-hotspot-reveal">
       <div class="pq-hotspot-reveal-map">
-        <img
+        <img data-thing="picture"
           src={screen.map.path}
           alt={screen.map.alt ?? ""}
           loading="lazy"
@@ -247,9 +247,9 @@ function OptionCards({
           ? answerLabel(index, quiz.config.answerLabels)
           : "";
         return (
-          <li key={answer.id} class="pq-answer pq-answer-static">
+          <li key={answer.id} class="pq-answer pq-answer-static" data-thing="choice">
             {label === "" ? null : (
-              <span class="pq-answer-number" aria-hidden="true">
+              <span data-thing="label" class="pq-answer-number" aria-hidden="true">
                 {label}
               </span>
             )}
@@ -401,14 +401,14 @@ function MatchOptions({
     <div class="pq-match pq-match-static">
       <ul class="pq-match-column" aria-label={t("left")}>
         {pairs.map((pair) => (
-          <li key={pair[0]} class="pq-match-static-item">
+          <li key={pair[0]} class="pq-match-static-item" data-thing="choice">
             <Inline nodes={parseInline(pair[0]).nodes} />
           </li>
         ))}
       </ul>
       <ul class="pq-match-column" aria-label={t("right")}>
         {rights.map((right) => (
-          <li key={right} class="pq-match-static-item">
+          <li key={right} class="pq-match-static-item" data-thing="choice">
             <Inline nodes={parseInline(right).nodes} />
           </li>
         ))}

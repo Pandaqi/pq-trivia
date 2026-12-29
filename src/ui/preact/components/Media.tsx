@@ -140,7 +140,7 @@ export function Media({
   if (item.kind === MediaKind.Image) {
     return (
       <figure class="pq-media" data-pq-transition={animate}>
-        <img
+        <img data-thing="picture"
           key={attempt}
           src={item.path}
           srcset={item.srcset ?? undefined}
@@ -193,7 +193,7 @@ export function Media({
   if (item.kind === MediaKind.Video) {
     return (
       <figure class="pq-media" data-pq-transition={animate}>
-        <video
+        <video data-thing="picture"
           key={attempt}
           src={item.path}
           poster={item.poster ?? undefined}

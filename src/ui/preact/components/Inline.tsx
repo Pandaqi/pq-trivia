@@ -57,7 +57,7 @@ function NodeView({
       return <br />;
     case InlineKind.Image:
       return (
-        <img
+        <img data-thing="picture"
           class="pq-inline-media"
           src={node.src}
           alt={node.alt}

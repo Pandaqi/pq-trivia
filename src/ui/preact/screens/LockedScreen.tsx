@@ -25,8 +25,8 @@ export function LockedScreen({ quiz }: { readonly quiz: Quiz }): JSX.Element {
   };
 
   return (
-    <main class="pq-screen pq-screen-message">
-      <h1 class="pq-title">{t("lockedTitle")}</h1>
+    <main data-thing="panel" class="pq-screen pq-screen-message">
+      <h1 data-thing="title" class="pq-title">{t("lockedTitle")}</h1>
       <p class="pq-body">{t("lockedBody")}</p>
       <form
         class="pq-settings-body"
@@ -37,7 +37,7 @@ export function LockedScreen({ quiz }: { readonly quiz: Quiz }): JSX.Element {
       >
         <label class="pq-field">
           <span class="pq-field-label">{t("passphrase")}</span>
-          <input
+          <input data-thing="field"
             class="pq-input"
             type="password"
             value={passphrase}
@@ -50,7 +50,7 @@ export function LockedScreen({ quiz }: { readonly quiz: Quiz }): JSX.Element {
             {error}
           </p>
         )}
-        <button
+        <button data-thing="button"
           type="submit"
           class="pq-primary"
           disabled={busy || passphrase.length === 0}

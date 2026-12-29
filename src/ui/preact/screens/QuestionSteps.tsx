@@ -60,7 +60,7 @@ export function StepBar({
           total: screen.steps.total,
         })}
       </p>
-      <button
+      <button data-thing="button"
         type="button"
         class="pq-primary"
         data-pq-action="step"

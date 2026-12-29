@@ -1,19 +1,18 @@
 # Jurassic
-css => style.css
 
 ## colors
 paper => #fff6df
 surface => #fffdf3
 ink => #24321f
 muted => #5d6b52
-line => #d7c89a
+line => #968c6c
 accent => #b2381c
 accent-ink => #fffdf3
-second => #f5b82e
+second => #b08421
 good => #3f7d3a
 bad => #b02a2a
 mark-1 => #e4552c
-mark-2 => #f5b82e
+mark-2 => #b08421
 mark-3 => #3f7d3a
 mark-4 => #b23a6b
 mark-5 => #3f8fbf
@@ -23,17 +22,39 @@ paper => #fff6df
 surface => #fffdf3
 ink => #24321f
 muted => #5d6b52
-line => #d7c89a
+line => #968c6c
 accent => #b2381c
 accent-ink => #fffdf3
-second => #f5b82e
+second => #b08421
 good => #3f7d3a
 bad => #b02a2a
 mark-1 => #e4552c
-mark-2 => #f5b82e
+mark-2 => #b08421
 mark-3 => #3f7d3a
 mark-4 => #b23a6b
 mark-5 => #3f8fbf
+
+## look
+title => marker
+panel => sticker
+button => sticker
+choice => sticker
+field => outline
+picture => mount
+tip => stripe
+label => flat
+bar => sticker
+line => hand
+
+## fonts
+heading => Trebuchet MS, Verdana, system-ui, sans-serif
+body => Segoe UI, Verdana, system-ui, sans-serif
+heading-style => bold
+
+## shape
+corner => 14px
+line => 1.5px
+shadow => hard
 
 ## art
 background => bg-leaves.svg | bg-fossil.svg
@@ -43,15 +64,3 @@ background-strength => 0.2
 paper => #132018
 surface => #132018
 ink => #fff1c9
-
-## quiz
-headings => bold
-
-### title
-look => marker
-
-### answer
-look => sticker
-
-### picture
-look => mount

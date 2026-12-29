@@ -15,7 +15,7 @@ export function Actions({ quiz }: { readonly quiz: Quiz }): JSX.Element | null {
   return (
     <>
       {actions.map((action) => (
-        <button
+        <button data-thing="button"
           key={action.id}
           type="button"
           class="pq-action"
@@ -48,7 +48,7 @@ export function StartActions({
   return (
     <div class="pq-start-actions">
       {solo ? (
-        <button
+        <button data-thing="button"
           type="button"
           class="pq-primary"
           onClick={() => begin(PlayMode.Questions, true)}
@@ -57,7 +57,7 @@ export function StartActions({
         </button>
       ) : null}
       {showsButton(buttons, "play") ? (
-        <button
+        <button data-thing="button"
           type="button"
           class={solo ? undefined : "pq-primary"}
           data-pq-action="start"
@@ -67,7 +67,7 @@ export function StartActions({
         </button>
       ) : null}
       {showsButton(buttons, "answers") ? (
-        <button type="button" onClick={() => begin(PlayMode.Answers, false)}>
+        <button data-thing="button" type="button" onClick={() => begin(PlayMode.Answers, false)}>
           {t("playAnswers")}
         </button>
       ) : null}

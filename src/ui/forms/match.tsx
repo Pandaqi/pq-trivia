@@ -181,7 +181,7 @@ export function MatchInput({
               const match = connected.get(left);
               return (
                 <li key={left}>
-                  <button
+                  <button data-thing="choice"
                     type="button"
                     class="pq-match-item"
                     draggable
@@ -215,7 +215,7 @@ export function MatchInput({
           <ul class="pq-match-column" aria-label={t("right")}>
             {rights.map((right) => (
               <li key={right}>
-                <button
+                <button data-thing="choice"
                   type="button"
                   class="pq-match-item"
                   data-pq-connected={usedRights.has(right) ? "true" : "false"}

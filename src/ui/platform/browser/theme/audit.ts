@@ -147,6 +147,7 @@ export function themeWarnings(
   probe.style.overflow = "hidden";
   probe.style.opacity = "0";
   probe.style.pointerEvents = "none";
+  probe.style.transition = "none";
   host.append(probe);
   const colors: Record<string, string> = {};
   try {

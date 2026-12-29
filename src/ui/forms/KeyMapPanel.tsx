@@ -90,7 +90,7 @@ export function KeyMapPanel({
             <span class="pq-key-capture-row">
               {isRecording ? (
                 <>
-                  <input
+                  <input data-thing="field"
                     ref={capture}
                     class="pq-input pq-key-capture"
                     type="text"

@@ -32,7 +32,7 @@ function AnswerButton({
 }): JSX.Element {
   const t = useT();
   return (
-    <button
+    <button data-thing="choice"
       type="button"
       class="pq-answer"
       aria-pressed={chosen}
@@ -57,7 +57,7 @@ function AnswerButton({
       }}
     >
       {answerLabel(index, quiz.config.answerLabels) === "" ? null : (
-        <span class="pq-answer-number" aria-hidden="true">
+        <span data-thing="label" class="pq-answer-number" aria-hidden="true">
           {answerLabel(index, quiz.config.answerLabels)}
         </span>
       )}
@@ -142,7 +142,7 @@ export function ReasonedInput({
       >
         {screen.answers.map((answer, index) => (
           <li key={answer.id}>
-            <button
+            <button data-thing="choice"
               type="button"
               class="pq-answer"
               aria-pressed={selected.includes(answer.id)}
@@ -162,7 +162,7 @@ export function ReasonedInput({
               }
             >
               {answerLabel(index, quiz.config.answerLabels) === "" ? null : (
-                <span class="pq-answer-number" aria-hidden="true">
+                <span data-thing="label" class="pq-answer-number" aria-hidden="true">
                   {answerLabel(index, quiz.config.answerLabels)}
                 </span>
               )}
@@ -177,7 +177,7 @@ export function ReasonedInput({
       <FieldError issues={issues} field="answer" />
       <label class="pq-field">
         <span class="pq-field-label">{t("reasonPlaceholder")}</span>
-        <input
+        <input data-thing="field"
           class="pq-input"
           type="text"
           value={reason}

@@ -124,7 +124,7 @@ export function SettingsPanel({
           {quizLanguages.length === 0 ? null : (
             <label class="pq-field">
               <span class="pq-field-label">{t("quizLanguage")}</span>
-              <select
+              <select data-thing="field"
                 class="pq-input"
                 value={quizLanguage}
                 onChange={(event) => {
@@ -142,7 +142,7 @@ export function SettingsPanel({
           {host.lang !== undefined ? null : (
             <label class="pq-field">
               <span class="pq-field-label">{t("uiLanguageLabel")}</span>
-              <select
+              <select data-thing="field"
                 class="pq-input"
                 value={uiLanguage}
                 data-setting="lang"
@@ -174,7 +174,7 @@ export function SettingsPanel({
       <SettingsSection label={t("settingsOrder")} note={t("orderNote")}>
         <label class="pq-field">
           <span class="pq-field-label">{t("seed")}</span>
-          <input
+          <input data-thing="field"
             class="pq-input"
             type="text"
             value={draftSeed}
@@ -198,7 +198,7 @@ export function SettingsPanel({
           />
           {t("shuffleRounds")}
         </label>
-        <button
+        <button data-thing="button"
           type="button"
           onClick={() =>
             quiz.setOrder({
@@ -237,7 +237,7 @@ export function SettingsPanel({
         <HoverNote text={t("settingsLayoutNote")}>
           <label class="pq-field">
             <span class="pq-field-label">{t("settingsLayout")}</span>
-            <select
+            <select data-thing="field"
               class="pq-input"
               value={layout}
               onChange={(event) => {
@@ -255,7 +255,7 @@ export function SettingsPanel({
         {host.display !== undefined ? null : (
           <label class="pq-field">
             <span class="pq-field-label">{t("themeMode")}</span>
-            <select
+            <select data-thing="field"
               class="pq-input"
               value={mode}
               data-setting="display"
@@ -281,7 +281,7 @@ export function SettingsPanel({
       <SettingsSection label={t("settingsAnswers")}>
         <label class="pq-field">
           <span class="pq-field-label">{t("answerLabels")}</span>
-          <select
+          <select data-thing="field"
             class="pq-input"
             value={labels}
             onChange={(event) => {
@@ -411,7 +411,7 @@ export function SettingsPanel({
 
       {onClose === undefined ? null : (
         <div class="pq-settings-row">
-          <button type="button" class="pq-primary" onClick={onClose}>
+          <button data-thing="button" type="button" class="pq-primary" onClick={onClose}>
             {t("save")}
           </button>
         </div>
@@ -476,7 +476,7 @@ export function SettingsOverlay({
       >
         <header class="pq-settings-head">
           <h2 class="pq-settings-title">{t("settingsTitle")}</h2>
-          <button type="button" class="pq-settings-close" onClick={onClose}>
+          <button data-thing="button" type="button" class="pq-settings-close" onClick={onClose}>
             {t("close")}
           </button>
         </header>

@@ -26,7 +26,7 @@ export interface ThemeRuntime {
 
 type Url = (path: string) => string;
 
-const OWN = /^data-(themed|mood|look-|color-|icons)/;
+const OWN = /^data-(themed|mood|wears|look-)/;
 const STILL = "data-pq-motion";
 
 function addSheet(href: string): { link: HTMLLinkElement; ready: Promise<void> } {

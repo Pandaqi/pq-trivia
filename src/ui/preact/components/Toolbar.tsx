@@ -30,7 +30,7 @@ export function SettingsToggle({
   readonly iconOnly?: boolean;
 }): JSX.Element {
   return (
-    <button
+    <button data-thing="button"
       type="button"
       class="pq-settings-toggle"
       data-display={iconOnly ? "icon" : "text"}
@@ -166,7 +166,7 @@ export function Toolbar({ quiz, screen, onNext }: ToolbarProps): JSX.Element {
         const labelKey =
           action.id === "reveal" && revealed ? "hideAnswer" : action.labelKey;
         return (
-          <button
+          <button data-thing="button"
             key={action.id}
             type="button"
             class={action.id === "next" ? "pq-primary pq-next" : undefined}

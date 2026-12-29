@@ -40,14 +40,18 @@ export function useTheme(
     }
     if (question?.revealed !== true || heard.current === question.id) return;
     heard.current = question.id;
-    if (element.querySelector(PICKED) === null) return;
+    if (element.querySelector(PICKED) === null) {
+      play("open");
+      return;
+    }
     play(element.querySelector(`${PICKED}[data-pq-correct="true"]`) === null ? "wrong" : "right");
   }, [version, screen]);
 
   useEffect(() => {
     const element = root.current;
     const click = (event: Event): void => {
-      if ((event.target as Element).closest("button") !== null) play("click");
+      const button = (event.target as Element).closest("button");
+      if (button !== null) play(button.closest(".pq-start-actions") === null ? "click" : "start");
     };
     element?.addEventListener("click", click);
     return () => element?.removeEventListener("click", click);

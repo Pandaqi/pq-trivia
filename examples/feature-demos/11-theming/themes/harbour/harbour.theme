@@ -1,5 +1,4 @@
 # Harbour
-css => style.css
 
 ## colors
 accent => #1f6f8b
@@ -7,7 +6,7 @@ paper => #eef3f1
 surface => #fbfdfc
 ink => #1c2b31
 muted => #51666e
-second => #d9a441
+second => #ae8334
 
 ## dark
 accent => #1f6f8b
@@ -15,7 +14,26 @@ paper => #eef3f1
 surface => #fbfdfc
 ink => #1c2b31
 muted => #51666e
-second => #d9a441
+second => #ae8334
+
+## look
+title => underline
+panel => paper
+button => flat
+choice => outline
+field => outline
+picture => mount
+tip => stripe
+label => flat
+bar => flat
+line => hand
+
+## fonts
+heading => Georgia, Iowan Old Style, serif
+body => Segoe UI, system-ui, sans-serif
+
+## shape
+corner => 7px
 
 ## art
 background => bg-tide.svg | bg-rocks.svg
@@ -25,6 +43,3 @@ background-strength => 0.28
 paper => #0b1a22
 surface => #0b1a22
 ink => #f2f6f4
-
-## quiz
-headings => bold

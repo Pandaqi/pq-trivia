@@ -55,7 +55,7 @@ const CONFIDENCE_LABELS: Readonly<Record<string, string>> = {
 function NoIdea({ quiz, screen }: InputProps): JSX.Element {
   const t = useT();
   return (
-    <button
+    <button data-thing="button"
       type="button"
       class="pq-no-idea"
       aria-pressed={screen.noIdea}
@@ -76,7 +76,7 @@ function ConfidencePicker({ quiz, screen }: InputProps): JSX.Element {
     >
       <span class="pq-field-label">{t("confidence")}</span>
       {CONFIDENCE_LEVELS.map((level) => (
-        <button
+        <button data-thing="button"
           key={level}
           type="button"
           class="pq-confidence-key"

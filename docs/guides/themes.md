@@ -78,41 +78,45 @@ motion => none
 ## mood: night
 paper => #0d1b34
 
-## quiz
-headings => bold
+## look
+title => marker
+choice => sticker
 
-### title
-look => marker
-
-### answer
-look => sticker
+### choice
 color => #8a3b12
 ```
 
-| Part           | Words                                                                                                                    |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Part             | Words                                                                              |
+| ---------------- | ---------------------------------------------------------------------------------- |
 | `colors`, `dark` | `paper` `surface` `raised` `ink` `muted` `line` `accent` `accent-ink` `second` `good` `bad` `focus` `mark-1` to `mark-8` (confetti) |
-| `fonts`        | `heading` `body` `label` `code`: `family :: file`, more files with `\|` and `:: bold` or `:: italic`                      |
-| `shape`        | `corner` `line` `space` `shadow` (`none` `soft` `hard`)                                                                    |
-| `art`          | `background` (one is picked per question) and `background-strength`, 0 to 1                                               |
-| `icons`        | `right` `wrong` `hint` `time` `next` `lock`                                                                                |
-| `sound`        | `right` `wrong` `finish` `click` `music` `music-volume`                                                                    |
-| `feel`         | `motion => none` holds everything still                                                                                   |
+| `fonts`          | `heading` `body` `label` `code`: `family :: file`, plus `heading-style`           |
+| `shape`          | `corner` `line` `edge` `shadow` `space` `align`                                    |
+| `art`            | `background` `background-strength` `pattern` `frame` `divider` `emblem` `cover`   |
+| `icons`          | `right` `wrong` `hint` `time` `next` `back` `lock` `open` `settings` `sound` `play` `pause` `points` `print` |
+| `sound`          | `start` `click` `right` `wrong` `open` `tick` `finish` `music` `music-volume`     |
+| `feel`           | `motion` `reveal` `celebrate`                                                      |
 
-Words for other tools are fine in the same file. A map reads `## map`, the quiz
-skips it. One theme dresses the whole world.
+## The ten things
 
-## The quiz's own words
+A theme dresses ten things. An escape room wears the same ten, so one file fits
+both.
 
-| Word                | What it takes                    |
-| ------------------- | -------------------------------- |
-| `headings`          | `regular` `bold`                 |
-| `### card`          | `look => flat` or `sticker`      |
-| `### title`         | `look => plain`, `marker` or `underline` (start and round screens) |
-| `### answer`        | `look => card`, `sticker` or `stripe` |
-| `### picture`       | `look => plain` or `mount`       |
+| Thing     | In a quiz                        |
+| --------- | -------------------------------- |
+| `title`   | the question                     |
+| `panel`   | the slide                        |
+| `button`  | Next and friends                 |
+| `choice`  | an answer                        |
+| `field`   | a typed answer                   |
+| `picture` | a picture                        |
+| `tip`     | the explanation and hints        |
+| `label`   | answer letters, points, kicker   |
+| `bar`     | clock and score                  |
+| `line`    | between question and answers     |
 
-Each of the four also takes `color`.
+`choice => sticker` under `## look` picks a look. `### choice` adds `color`,
+`corner`, `icon` and `size`. Words for other tools (`## map`, `## escape`) are
+skipped.
 
 ## Moods
 
@@ -161,7 +165,8 @@ Changing the theme keeps the quiz where it is.
 
 ## Your own CSS
 
-`css => style.css` is for what has no word. It only styles its own quiz.
+`css => style.css` under `## quiz` is for what has no word. It only styles its
+own quiz. A stylesheet that selects `.pq-quiz` does not travel to other tools.
 The player is built from tokens, so a few lines go far:
 
 | Token                                    | Job             |
@@ -189,14 +194,6 @@ A winner gets confetti, coloured by `mark-1` to `mark-5`. Turn it off with
 `class => spotlight center` adds classes to one question. Paper ships `center`,
 `dark`, `invert`, `quote` and `spotlight`, and every theme keeps them.
 `background => image: fern.svg` sets one picture for one question.
-
-## Old theme folders
-
-Turn a `theme.trivia-theme` folder into the new format once:
-
-```bash
-bun run scripts/convertTheme.ts themes/forest
-```
 
 ## Default type
 

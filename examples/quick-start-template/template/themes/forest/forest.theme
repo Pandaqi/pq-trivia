@@ -1,28 +1,36 @@
 # Forest
-css => style.css
 
 ## colors
 accent => #2f6b4f
 paper => #eaf0e2
 surface => #f7faf2
-line => #c3d2b4
+line => #818b77
 
 ## dark
 accent => #2f6b4f
 paper => #eaf0e2
 surface => #f7faf2
-line => #c3d2b4
+line => #818b77
 
 ## fonts
 heading => Lora :: Lora-Regular.woff2 | Lora-Bold.woff2 :: bold
 body => Lora :: Lora-Regular.woff2 | Lora-Italic.woff2 :: italic
 
+## look
+title => plain
+panel => paper
+button => flat
+choice => stripe
+field => outline
+picture => outline
+tip => stripe
+label => flat
+bar => flat
+line => dotted
+
+## shape
+corner => 6px
+
 ## art
 background => bg-dots.svg | bg-waves.svg
 background-strength => 0.55
-
-## quiz
-headings => bold
-
-### answer
-look => stripe

@@ -138,7 +138,7 @@ function ReviewCard({
       </div>
       {/* The question itself is the way back. A "question type" link was
           never the thing you wanted to click. */}
-      <button
+      <button data-thing="button"
         type="button"
         class="pq-review-title pq-review-open"
         title={t("openQuestion")}
@@ -223,10 +223,10 @@ export function ResultsScreen({
   }
 
   return (
-    <main class="pq-screen pq-screen-results" data-pq-band={report.band}>
+    <main data-thing="panel" class="pq-screen pq-screen-results" data-pq-band={report.band}>
       <header class="pq-header">
-        <p class="pq-kicker">{t("results")}</p>
-        <h1 class="pq-title" data-pq-heading tabIndex={-1}>
+        <p data-thing="label" class="pq-kicker">{t("results")}</p>
+        <h1 data-thing="title" class="pq-title" data-pq-heading tabIndex={-1}>
           {screen.title || t("untitled")}
         </h1>
         {quiz.config.hidePoints === true ? null : (
@@ -319,7 +319,7 @@ export function ResultsScreen({
         {FILTERS.map((value) => {
           const count = filterQuestions(report, value).length;
           return (
-            <button
+            <button data-thing="button"
               key={value}
               type="button"
               class="pq-filter"
@@ -345,16 +345,16 @@ export function ResultsScreen({
 
       {quiz.config.disableUI === true ? null : (
         <footer class="pq-toolbar">
-          <button type="button" onClick={() => window.print()}>
+          <button data-thing="button" type="button" onClick={() => window.print()}>
             {t("print")}
           </button>
-          <button type="button" onClick={() => quiz.retryWrong()}>
+          <button data-thing="button" type="button" onClick={() => quiz.retryWrong()}>
             {t("retryWrong")}
           </button>
-          <button type="button" onClick={() => quiz.restart()}>
+          <button data-thing="button" type="button" onClick={() => quiz.restart()}>
             {t("playAgain")}
           </button>
-          <button
+          <button data-thing="button"
             type="button"
             class="pq-primary"
             onClick={() => quiz.hideResults()}

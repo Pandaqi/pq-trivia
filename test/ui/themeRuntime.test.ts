@@ -19,10 +19,8 @@ const THEME = [
   "## mood: night",
   "paper => #000000",
   "",
-  "## quiz",
-  "",
-  "### title",
-  "look => marker",
+  "## look",
+  "title => marker",
 ].join("\n");
 
 function player(display?: string): HTMLElement {

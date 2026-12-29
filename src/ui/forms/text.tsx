@@ -54,7 +54,7 @@ function NumberPad({
   return (
     <div class="pq-numpad pq-center" role="group" aria-label={t("numberPad")}>
       {["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((digit) => (
-        <button
+        <button data-thing="button"
           key={digit}
           type="button"
           class="pq-numpad-key"
@@ -63,23 +63,23 @@ function NumberPad({
           {digit}
         </button>
       ))}
-      <button type="button" class="pq-numpad-key" onClick={() => onKey(".")}>
+      <button data-thing="button" type="button" class="pq-numpad-key" onClick={() => onKey(".")}>
         .
       </button>
-      <button type="button" class="pq-numpad-key" onClick={() => onKey("0")}>
+      <button data-thing="button" type="button" class="pq-numpad-key" onClick={() => onKey("0")}>
         0
       </button>
-      <button type="button" class="pq-numpad-key" onClick={() => onKey("-")}>
+      <button data-thing="button" type="button" class="pq-numpad-key" onClick={() => onKey("-")}>
         −
       </button>
-      <button
+      <button data-thing="button"
         type="button"
         class="pq-numpad-key pq-numpad-wide"
         onClick={() => onKey("back")}
       >
         {t("backspace")}
       </button>
-      <button
+      <button data-thing="button"
         type="button"
         class="pq-numpad-key pq-numpad-wide"
         onClick={() => onKey("clear")}
@@ -145,7 +145,7 @@ function NumberField({
       <label class="pq-field">
         <span class="pq-field-label">{label}</span>
         <span class="pq-input-row">
-          <input
+          <input data-thing="field"
             class="pq-input pq-input-number"
             type="number"
             inputMode="decimal"
@@ -180,7 +180,7 @@ export function OpenInput({
       <span class="pq-field-label">{t("answerPlaceholder")}</span>
       <span class="pq-input-row">
         <span class="pq-input-wrap">
-          <input
+          <input data-thing="field"
             class="pq-input"
             type="text"
             value={value}
@@ -195,7 +195,7 @@ export function OpenInput({
             }
           />
           {showMic ? (
-            <button
+            <button data-thing="button"
               type="button"
               class="pq-mic"
               aria-label={mic !== null ? t("stopListening") : t("speak")}
@@ -317,7 +317,7 @@ export function ListInput({
   return (
     <label class="pq-field">
       <span class="pq-field-label">{t("listPlaceholder")}</span>
-      <textarea
+      <textarea data-thing="field"
         class="pq-input"
         rows={3}
         value={items.join("\n")}
@@ -351,7 +351,7 @@ export function ClozeInput({
             <span class="pq-field-label">
               {t("blank", { number: index + 1 })}
             </span>
-            <input
+            <input data-thing="field"
               class="pq-input"
               type="text"
               value={blank}

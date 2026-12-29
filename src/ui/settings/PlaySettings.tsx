@@ -52,7 +52,7 @@ function NumberSetting({
   return (
     <label class="pq-field">
       <span class="pq-field-label">{label}</span>
-      <input
+      <input data-thing="field"
         class="pq-input"
         type="number"
         min={0}
@@ -127,7 +127,7 @@ function Timers({ quiz }: { readonly quiz: Quiz }): JSX.Element {
       </label>
       <label class="pq-field">
         <span class="pq-field-label">{t("timerStrategyLabel")}</span>
-        <select
+        <select data-thing="field"
           class="pq-input"
           value={config.timerStrategy ?? "expire"}
           onChange={(event) =>
@@ -162,7 +162,7 @@ function Scoring({ quiz }: { readonly quiz: Quiz }): JSX.Element {
       />
       <label class="pq-field">
         <span class="pq-field-label">{t("scoringPreset")}</span>
-        <select
+        <select data-thing="field"
           class="pq-input"
           value={config.scoringPreset ?? ScoringPreset.Standard}
           onChange={(event) =>
@@ -209,7 +209,7 @@ function Scoring({ quiz }: { readonly quiz: Quiz }): JSX.Element {
       </label>
       <label class="pq-field">
         <span class="pq-field-label">{t("pointsVisibility")}</span>
-        <select
+        <select data-thing="field"
           class="pq-input"
           value={
             config.hidePoints === true

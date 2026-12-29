@@ -77,7 +77,7 @@ function MapFrame({
           {children}
         </div>
       ) : (
-        <button
+        <button data-thing="button"
           type="button"
           class="pq-map-surface"
           aria-label={inlineToPlainText(screen.title)}
@@ -96,7 +96,7 @@ function MapFrame({
             }
           }}
         >
-          <img
+          <img data-thing="picture"
             src={screen.map.path}
             alt={screen.map.alt ?? ""}
             loading="lazy"
@@ -219,7 +219,7 @@ export function DiagramInput({
         {screen.targets.map((target) => {
           const owner = pairs.find((pair) => pair[1] === target.label);
           return (
-            <button
+            <button data-thing="button"
               key={target.label}
               type="button"
               class="pq-target"
@@ -253,7 +253,7 @@ export function DiagramInput({
           const target = placed.get(answer.text);
           return (
             <li key={answer.id}>
-              <button
+              <button data-thing="button"
                 type="button"
                 class="pq-label"
                 draggable

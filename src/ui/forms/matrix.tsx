@@ -45,7 +45,7 @@ export function MatrixInput({
                 </th>
                 {screen.answers.map((answer) => (
                   <td key={answer.id}>
-                    <input
+                    <input data-thing="field"
                       type={type}
                       name={`${screen.id}-row-${index}`}
                       checked={selected.includes(answer.id)}

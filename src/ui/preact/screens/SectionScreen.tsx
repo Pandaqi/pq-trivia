@@ -58,18 +58,18 @@ export function SectionScreen({
       </div>
     );
   return (
-    <main
+    <main data-thing="panel"
       class="pq-screen pq-screen-section"
       style={`${accentStyle(colour)};${backgroundStyle(screen.background) ?? ""}`}
     >
       <Timer quiz={quiz} sound={timerSound} />
       <div class="pq-section-body">
-        <p class="pq-kicker">
+        <p data-thing="label" class="pq-kicker">
           {screen.roundNumber === null
             ? t("roundWord")
             : t("roundNumber", { number: screen.roundNumber })}
         </p>
-        <h1 class="pq-title pq-section-title" data-pq-heading tabIndex={-1}>
+        <h1 data-thing="title" class="pq-title pq-section-title" data-pq-heading tabIndex={-1}>
           {screen.numberPrefix}
           {screen.title.length === 0 ? (
             (screen.roundName ?? t("roundWord"))
