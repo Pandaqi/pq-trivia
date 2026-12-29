@@ -314,7 +314,7 @@
 .pq-media img,
 .pq-media video {
   max-width: 100%;
-  max-height: 55vh;
+  max-height: calc(55 * var(--pq-vh, 1vh));
   border-radius: var(--pq-r-md);
   box-shadow: var(--pq-shadow-1);
 }

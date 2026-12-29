@@ -160,6 +160,7 @@ const VALUES = {
   display: "light",
   motion: "still",
   sound: "on",
+  fit: "box",
 } as const;
 
 describe("the four settings arrive", () => {
@@ -210,12 +211,14 @@ describe("the four settings arrive", () => {
       display: "pink",
       motion: "fast",
       sound: "loud",
+      fit: "sideways",
     });
     expect(element.settings).toEqual({
       lang: null,
       display: null,
       motion: null,
       sound: null,
+      fit: null,
     });
   });
 
@@ -323,7 +326,7 @@ describe("one switch per setting", () => {
   test("without a site the tool shows its own switches and follows the device", async () => {
     const element = await place();
     await openSettings(element);
-    expect(switches(element)).toEqual(["display", "lang", "sound"]);
+    expect(switches(element)).toEqual(["display", "fit", "lang", "sound"]);
     expect(root(element).hasAttribute("data-pq-display")).toBe(false);
   });
 

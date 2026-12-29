@@ -252,8 +252,8 @@ const base: TranslationTable = {
   balanceDifficulty: "Spread a round across difficulties",
   settingsFile: "Quiz file",
   settingsLayout: "Layout",
-  layoutViewport: "Fill the window",
-  layoutInline: "Fit inline",
+  fitWindow: "Fill the window",
+  fitGrow: "Grow with the page",
   settingsLayoutNote:
     "Fill: one screen high, long slides scroll inside. Fit: grows with the page. Remembered on this device.",
   themeMode: "Colour mode",

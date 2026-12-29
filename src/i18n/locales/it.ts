@@ -256,8 +256,8 @@ const base: TranslationTable = {
   balanceDifficulty: "Distribuisci il round per difficoltà",
   settingsFile: "File del quiz",
   settingsLayout: "Impaginazione",
-  layoutViewport: "Riempi la finestra",
-  layoutInline: "Adatta alla pagina",
+  fitWindow: "Riempi la finestra",
+  fitGrow: "Adatta alla pagina",
   settingsLayoutNote:
     "Riempi: uno schermo alto, le slide lunghe scorrono dentro. Adatta: cresce con la pagina. Ricordato su questo dispositivo.",
   themeMode: "Modalità colore",

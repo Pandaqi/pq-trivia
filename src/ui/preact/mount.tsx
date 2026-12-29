@@ -14,12 +14,8 @@ import { consumePrintKind, type PrintKind } from "../platform/browser/print";
 import { browserTimerSound } from "../platform/browser/sound";
 import { createBrowserJournal } from "../platform/browser/storage/local";
 import { storedUiLanguage } from "../platform/browser/storage/uiLanguage";
-import {
-  getTheme,
-  loadTheme,
-  resolveThemeFolder,
-  setTheme,
-} from "../platform/browser/theme";
+import { themeHolder, themePath } from "../platform/browser/theme/wear";
+import type { Fit } from "../../core/quiz/types";
 import { QuizApp } from "./QuizApp";
 import { mountPrintSheet, type MountedPrintSheet } from "./print/mountPrint";
 import type { PrintOptions, PrintVariant } from "./print/PrintSheet";
@@ -48,6 +44,10 @@ export interface MountOptions {
    * renames the tab or relabels the page is changing someone else's site.
    */
   readonly keepHead?: boolean;
+  /** The fit when nothing else says one. */
+  readonly defaultFit?: Fit;
+  /** Off when the caller puts the theme of `config.theme` on itself. */
+  readonly ownTheme?: boolean;
 }
 
 const PRINT_VARIANTS: Readonly<Record<PrintKind, PrintVariant>> = {
@@ -76,6 +76,7 @@ export function mountQuiz(
       quiz,
       timerSound: browserTimerSound,
       focusScreens: options.focusScreens !== false,
+      defaultFit: options.defaultFit,
     }),
     target,
   );
@@ -93,32 +94,12 @@ export function mountQuiz(
   const unsubscribeHead = quiz.subscribe(syncChrome);
 
   // `createQuiz({ config: { theme: "themes/forest/" } })`, the V2 door.
-  const requested = quiz.config.theme;
-  let loadedTheme = false;
-  if (
-    quiz.config.themeDisabled !== true &&
-    typeof requested === "string" &&
-    requested.trim().length > 0
-  ) {
-    // V2's `subFolderTheme`: a bare name lives under that folder.
-    const value = requested.includes("/") || requested.includes(".")
-      ? `${quiz.config.url ?? ""}${requested}`
-      : requested;
-    const root = `${quiz.config.url ?? ""}${quiz.config.subFolderTheme ?? "themes/"}`;
-    void loadTheme(resolveThemeFolder(value, root))
-      .then((theme) => {
-        // A folder picked while this was loading wins. Late fetches must not
-        // snatch the theme back.
-        if (getTheme() !== null) {
-          theme.destroy();
-          return;
-        }
-        loadedTheme = true;
-        setTheme(theme);
-      })
-      .catch((error: unknown) => {
-        console.warn(`[pq-trivia] ${String(error)}`);
-      });
+  const theme = themeHolder();
+  const requested = quiz.config.theme?.trim() ?? "";
+  if (options.ownTheme !== false && requested.length > 0) {
+    void theme.wear(themePath(quiz.config, requested), false).catch((error: unknown) => {
+      console.warn(`[pq-trivia] ${String(error)}`);
+    });
   }
 
   // Attempts need the quiz key, which needs the title, seed and count. So the
@@ -191,9 +172,7 @@ export function mountQuiz(
       printHost.remove();
       icon?.remove();
       render(null, target);
-      if (loadedTheme && getTheme() !== null) {
-        setTheme(null);
-      }
+      theme.drop();
     },
   };
 }

@@ -16,7 +16,7 @@ export enum ThemeMode {
 }
 
 /** How the quiz fills its host page. */
-export type LayoutMode = "viewport" | "inline";
+export type Fit = "grow" | "window" | "box";
 
 /** The settings control is either its word or a gear, for a tight header. */
 export type SettingsDisplay = "text" | "icon";
@@ -302,7 +302,7 @@ export interface QuizConfig {
    * `viewport` fills the window and scrolls inside the slide. `inline` lets
    * the quiz grow with the page, with a sensible minimum height.
    */
-  readonly layoutMode?: LayoutMode;
+  readonly fit?: Fit;
   /**
    * A prepared embedded quiz, like V2's `builtin`. When set, the start screen
    * offers "Play the built-in questions" and loads it without a fetch.

@@ -420,22 +420,28 @@
   box-sizing: border-box;
 }
 
-/* The quiz owns the window, so the page must not scroll as well. Without this
-   the browser's default 8px body margin pushes the page 16px past the screen
-   and you get a scrollbar inside a scrollbar. */
-:where(html:has(> body > .pq-quiz, > body > pq-trivia)),
-:where(body:has(> .pq-quiz, > pq-trivia)) {
+/* A quiz that is alone on its page leaves no margin that would scroll it. */
+:where(
+  body:not(:has(> :not(pq-trivia, .pq-host, .pq-print-only, script, style, link))):has(.pq-quiz)
+) {
   margin: 0;
+}
+
+:where(pq-trivia, .pq-host) {
+  display: block;
+}
+
+:where(
+  pq-trivia:has(.pq-quiz[data-fit="box"]),
+  .pq-host:has(> .pq-quiz[data-fit="box"])
+) {
   height: 100%;
 }
 
-/* V2 behaviour: the quiz owns the window. Content scrolls inside it. */
 .pq-quiz {
   position: relative;
-  height: 100vh;
-  height: 100dvh;
   min-height: 0;
-  overflow: hidden;
+  scrollbar-width: thin;
   background-color: var(--pq-paper);
   /* Paper grain: two dot layers, barely there, no image needed. */
   background-image:
@@ -457,6 +463,10 @@
   font-size: var(--pq-text-md);
   line-height: 1.5;
   -webkit-text-size-adjust: 100%;
+}
+
+.pq-quiz * {
+  scrollbar-width: thin;
 }
 
 .pq-screen {
@@ -519,7 +529,7 @@
   display: block;
   flex: 0 0 auto;
   width: 100%;
-  max-height: min(36vh, 20rem);
+  max-height: min(calc(36 * var(--pq-vh, 1vh)), 20rem);
   border-radius: var(--pq-r-md);
   box-shadow: var(--pq-shadow-1);
   object-fit: cover;
@@ -532,7 +542,7 @@
   gap: var(--pq-gap);
   width: min(100%, 52rem);
   margin: auto;
-  padding: clamp(1rem, 4vh, 3rem) 0;
+  padding: clamp(1rem, calc(4 * var(--pq-vh, 1vh)), 3rem) 0;
 }
 
 .pq-section-stats,
@@ -554,14 +564,27 @@
   font-size: var(--pq-text-md);
 }
 
-/* Fill the window means fill the window: no desk, no sheet edge, no gutter.
- * The sheet on the desk belongs to the inline layout, where the quiz shares
- * the page with other things. */
-.pq-quiz[data-pq-layout="inline"] {
-  height: auto;
+/* `fit` says who scrolls. In `window` and `box` the screen does, inside the
+ * quiz. In `grow` only the page does, and the slide is a sheet on the desk. */
+.pq-quiz[data-fit="window"] {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.pq-quiz[data-fit="box"] {
+  --pq-vh: 1cqh;
+  --pq-dialog-vh: 1cqh;
+  height: 100%;
+  overflow: hidden;
+  contain: layout;
+  container-type: size;
+}
+
+.pq-quiz[data-fit="grow"] {
+  --pq-vh: 8px;
   min-height: 20rem;
   padding: clamp(0.5rem, 2vw, 1.75rem);
-  overflow: visible;
 
   .pq-screen {
     width: min(100%, 78rem);
@@ -575,9 +598,18 @@
   }
 }
 
+:where(
+  body:not(:has(> :not(pq-trivia, .pq-host, .pq-print-only, script, style, link)))
+    > :is(pq-trivia, .pq-host)
+)
+  .pq-quiz[data-fit="grow"] {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
 /* One screen, no scrolling: the layout gives back the room it does not need.
  * One token block instead of eight rules fighting the same spacing. */
-.pq-quiz[data-pq-layout="viewport"] {
+.pq-quiz:is([data-fit="window"], [data-fit="box"]) {
   --pq-gap-sm: 0.3rem;
   --pq-gap: 0.55rem;
   --pq-gap-lg: 0.85rem;
@@ -634,7 +666,7 @@
 }
 
 .pq-header {
-  padding: clamp(1.1rem, 3.6vh, 2.2rem) 0 0;
+  padding: clamp(1.1rem, calc(3.6 * var(--pq-vh, 1vh)), 2.2rem) 0 0;
   text-align: center;
 }
 

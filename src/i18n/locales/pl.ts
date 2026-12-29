@@ -253,8 +253,8 @@ const base: TranslationTable = {
   balanceDifficulty: "Rozłóż rundę po trudnościach",
   settingsFile: "Plik quizu",
   settingsLayout: "Układ",
-  layoutViewport: "Wypełnij okno",
-  layoutInline: "Dopasuj do strony",
+  fitWindow: "Wypełnij okno",
+  fitGrow: "Dopasuj do strony",
   settingsLayoutNote:
     "Wypełnij: jeden ekran wysokości, długie slajdy przewijają się w środku. Dopasuj: rośnie ze stroną. Zapamiętane na tym urządzeniu.",
   themeMode: "Tryb kolorów",

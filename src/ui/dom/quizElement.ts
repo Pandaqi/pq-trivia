@@ -45,6 +45,7 @@ export class QuizElement extends HTMLElement {
       "display",
       "motion",
       "sound",
+      "fit",
       "place",
       "filenames",
       "filename",
@@ -69,14 +70,14 @@ export class QuizElement extends HTMLElement {
     return this.#placed?.quiz ?? null;
   }
 
-  /** The four settings as the page passed them. */
+  /** The settings as the page passed them. */
   get settings(): Settings | undefined {
     return this.#placed?.settings;
   }
 
   /** The attributes are the truth, so this only writes them. */
   update(change: SettingsChange): void {
-    for (const name of HOST_NAMES) {
+    for (const name of [...HOST_NAMES, "theme"] as const) {
       const value = change[name];
       if (value === null) this.removeAttribute(name);
       else if (value !== undefined) this.setAttribute(name, value);
@@ -105,7 +106,7 @@ export class QuizElement extends HTMLElement {
       return;
     }
     // A setting changes what is on screen. Anything else is another quiz.
-    if ((HOST_NAMES as readonly string[]).includes(name)) {
+    if (name === "theme" || (HOST_NAMES as readonly string[]).includes(name)) {
       this.#placed.update({ [name]: value });
     } else if (name !== "place") {
       this.#boot();
@@ -159,7 +160,7 @@ export class QuizElement extends HTMLElement {
       ...(place === undefined ? {} : { place }),
       // The element never reads the embedding page: it is told.
       ...Object.fromEntries(
-        ["display", "motion", "sound"].map((name) => [name, attribute(name)]),
+        ["display", "motion", "sound", "fit"].map((name) => [name, attribute(name)]),
       ),
       ...(theme === undefined ? {} : { theme }),
       ...(mode === undefined ? {} : { mode }),

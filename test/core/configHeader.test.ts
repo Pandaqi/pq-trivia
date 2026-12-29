@@ -9,7 +9,7 @@ only => Author = Pandaqi | Type = Choice
 only-rounds => Round two | Round five
 default-language => nl
 color-mode => dark
-default-layout => inline
+fit => window
 default-timer => 30s
 media-formats => jpg | png
 
@@ -32,7 +32,7 @@ describe("header settings", () => {
       defaultTimer: 30,
       languageDefault: "nl",
       themeMode: "dark",
-      layoutMode: "inline",
+      fit: "window",
     });
   });
 

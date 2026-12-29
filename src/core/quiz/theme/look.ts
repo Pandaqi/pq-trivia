@@ -54,6 +54,6 @@ export function slideCss(root: string): string {
   return [
     `${card}{background-image:linear-gradient(${veil},${veil}),var(--pq-theme-image,none);background-size:cover;background-position:center}`,
     `${card} .pq-screen{--gap:clamp(.5rem,2.2vw,1.5rem);margin:var(--gap);height:calc(100% - var(--gap) * 2)}`,
-    `${card}[data-pq-layout="inline"] .pq-screen{margin-block:0;height:auto}`,
+    `${card}[data-fit="grow"] .pq-screen{margin-block:0;height:auto}`,
   ].join("\n");
 }

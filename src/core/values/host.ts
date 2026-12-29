@@ -1,5 +1,5 @@
 /**
- * What the page around a quiz decides: language, display, motion, sound.
+ * What the page around a quiz decides: language, display, motion, sound, fit.
  *
  * What is passed wins over the file and over anything the reader saved here,
  * and the player does not offer it again.
@@ -11,6 +11,7 @@ export interface HostSettings {
   readonly display?: "dark" | "light" | "high-contrast";
   readonly motion?: "full" | "still";
   readonly sound?: "on" | "off";
+  readonly fit?: "grow" | "window" | "box";
 }
 
 export type HostName = keyof HostSettings;
@@ -20,6 +21,7 @@ const KNOWN: Readonly<Record<HostName, (value: string) => boolean>> = {
   display: (value) => ["dark", "light", "high-contrast"].includes(value),
   motion: (value) => value === "full" || value === "still",
   sound: (value) => value === "on" || value === "off",
+  fit: (value) => ["grow", "window", "box"].includes(value),
 };
 
 export const HOST_NAMES = Object.keys(KNOWN) as readonly HostName[];

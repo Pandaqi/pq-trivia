@@ -95,7 +95,7 @@
 
       const text = document.getElementById("quiz-text").textContent;
       const quiz = createQuiz({
-        config: { layoutMode: "inline", theme: "harbour" },
+        config: { fit: "grow", theme: "harbour" },
       });
       mountQuiz(quiz, document.getElementById("quiz"));
       await quiz.load({ type: "text", text, file: "theming.trivia" });

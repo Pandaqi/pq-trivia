@@ -305,6 +305,7 @@ function boot(): void {
     return;
   }
   const host = document.createElement("div");
+  host.className = "pq-host";
   quizHost = host;
   if (source === null) {
     document.body.append(host);
@@ -317,7 +318,7 @@ function boot(): void {
     return;
   }
   const quiz = new Quiz({ config: { answersKey: browserAnswerKey } });
-  mountQuiz(quiz, host);
+  mountQuiz(quiz, host, { defaultFit: "window" });
   // The quiz of this page, for whoever wants to steer it.
   api.current = quiz;
   attachLiveAction(quiz);

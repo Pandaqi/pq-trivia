@@ -253,8 +253,8 @@ const base: TranslationTable = {
   balanceDifficulty: "Distribuir a rodada por dificuldades",
   settingsFile: "Arquivo do quiz",
   settingsLayout: "Layout",
-  layoutViewport: "Preencher a janela",
-  layoutInline: "Caber na página",
+  fitWindow: "Preencher a janela",
+  fitGrow: "Caber na página",
   settingsLayoutNote:
     "Preencher: uma tela de altura, slides longos rolam por dentro. Caber: cresce com a página. Lembrado neste aparelho.",
   themeMode: "Modo de cor",

@@ -254,8 +254,8 @@ const base: TranslationTable = {
   balanceDifficulty: "Repartir la ronda por dificultades",
   settingsFile: "Archivo del quiz",
   settingsLayout: "Diseño",
-  layoutViewport: "Llenar la ventana",
-  layoutInline: "Encajar en la página",
+  fitWindow: "Llenar la ventana",
+  fitGrow: "Encajar en la página",
   settingsLayoutNote:
     "Llenar: una pantalla de alto, las diapositivas largas hacen scroll dentro. Encajar: crece con la página. Se recuerda en este dispositivo.",
   themeMode: "Modo de color",

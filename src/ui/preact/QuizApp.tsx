@@ -23,7 +23,8 @@ import { translator } from "../../i18n/dictionary";
 import { uiLanguageOf } from "../../core/quiz/languageOptions";
 import type { Translate } from "../../i18n/types";
 import { preloadNextQuestion } from "../platform/browser/preload";
-import { storedLayoutMode } from "../platform/browser/storage/layoutMode";
+import { fitOf } from "../platform/browser/storage/fit";
+import type { Fit } from "../../core/quiz/types";
 import { EndScreen } from "./screens/EndScreen";
 import { LockedScreen } from "./screens/LockedScreen";
 import { MessageScreen } from "./screens/MessageScreen";
@@ -137,6 +138,7 @@ export function QuizApp({
   quiz,
   timerSound,
   focusScreens = true,
+  defaultFit,
 }: {
   readonly quiz: Quiz;
   readonly timerSound?: TimerSound | undefined;
@@ -145,6 +147,8 @@ export function QuizApp({
    * the player sits inside another app that owns the caret.
    */
   readonly focusScreens?: boolean | undefined;
+  /** The fit when neither the page, the reader nor the quiz says one. */
+  readonly defaultFit?: Fit | undefined;
 }): JSX.Element {
   const [snapshot, setSnapshot] = useState(() => ({
     state: quiz.state,
@@ -301,9 +305,7 @@ export function QuizApp({
     preloadNextQuestion(quiz);
   }, [quiz, screenKey]);
 
-  const layoutMode =
-    storedLayoutMode() ??
-    (quiz.config.layoutMode === "inline" ? "inline" : "viewport");
+  const fit = fitOf(quiz.config, defaultFit);
   if (screen === null) {
     if (quiz.locked()) {
       return (
@@ -311,7 +313,7 @@ export function QuizApp({
           class="pq-quiz"
           ref={root}
           data-pq-screen="locked"
-          data-pq-layout={layoutMode}
+          data-fit={fit}
         >
           <LockedScreen quiz={quiz} />
         </div>
@@ -323,7 +325,7 @@ export function QuizApp({
         : quiz.t("noQuiz");
     return (
       <UiContext.Provider value={t}>
-        <div class="pq-quiz" ref={root} data-pq-layout={layoutMode}>
+        <div class="pq-quiz" ref={root} data-fit={fit}>
           <MessageScreen title={title} messages={quiz.diagnostics()} />
         </div>
       </UiContext.Provider>
@@ -363,7 +365,7 @@ export function QuizApp({
       class="pq-quiz"
       ref={root}
       data-pq-screen={screen.kind}
-      data-pq-layout={layoutMode}
+      data-fit={fit}
     >
       <p class="pq-live" aria-live="polite">
         {label}

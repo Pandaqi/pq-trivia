@@ -255,8 +255,8 @@ const base: TranslationTable = {
   balanceDifficulty: "Répartir la manche par difficulté",
   settingsFile: "Fichier du quiz",
   settingsLayout: "Mise en page",
-  layoutViewport: "Remplir la fenêtre",
-  layoutInline: "Tenir dans la page",
+  fitWindow: "Remplir la fenêtre",
+  fitGrow: "Tenir dans la page",
   settingsLayoutNote:
     "Remplir : un écran de haut, les longues diapos défilent dedans. Tenir : grandit avec la page. Mémorisé sur cet appareil.",
   themeMode: "Mode de couleur",

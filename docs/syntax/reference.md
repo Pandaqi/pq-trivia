@@ -123,7 +123,7 @@ Put these under the top header, under the `#` title. The same keys work in `crea
 | `hide-settings` | `hideDefaultSettings` | boolean |
 | `settings-button` | `settingsDisplay` | text |
 | `color-mode` | `themeMode` | text |
-| `default-layout` | `layoutMode` | text |
+| `fit` | `fit` | text |
 | `no-themes` | `themeDisabled` | boolean |
 | `theme-upload` | `themeUpload` | boolean |
 | `check-contrast` | `themeAudit` | boolean |

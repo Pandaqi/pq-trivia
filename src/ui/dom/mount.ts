@@ -14,15 +14,11 @@ import {
   type HostSettings,
 } from "../../core/values/host";
 import type { LoadInput, ParseHook, QuizConfig } from "../../core/quiz/types";
-import { themeFile } from "../../core/quiz/theme/source";
 import { createQuiz, type Quiz } from "../../core/session/quiz";
 import { SessionStatus, type SessionState } from "../../core/session/session";
 import { browserAnswerKey } from "../platform/answerKey";
 import { fetchText } from "../platform/browser/fetchText";
-import {
-  loadTheme,
-  setTheme,
-} from "../platform/browser/theme";
+import { themeHolder, themePath } from "../platform/browser/theme/wear";
 import { mountPrintSheet, mountQuiz } from "../preact/mount";
 
 export type MountMode = "play" | "teach" | "test" | "print";
@@ -34,13 +30,14 @@ export interface PlaceOptions {
   readonly text?: string;
   /**
    * The page's language: the buttons, and the quiz itself when it has it.
-   * With `display`, `motion` and `sound`: what is passed wins, and the player
-   * shows no switch for it.
+   * With `display`, `motion`, `sound` and `fit`: what is passed wins, and the
+   * player shows no switch for it.
    */
   readonly lang?: string;
   readonly display?: HostSettings["display"];
   readonly motion?: HostSettings["motion"];
   readonly sound?: HostSettings["sound"];
+  readonly fit?: HostSettings["fit"];
   /** Start where `place()` of an earlier mount left off. */
   readonly place?: string;
   /** A theme folder or stylesheet. */
@@ -66,11 +63,13 @@ export interface QuizEvents {
   error: { message: string };
 }
 
-/** The four settings as passed. `null`: not passed, the player decides. */
+/** The settings as passed. `null`: not passed, the player decides. */
 export type Settings = { [Name in keyof HostSettings]-?: string | null };
 
 /** `undefined` leaves a setting as it is, `null` gives it back to the player. */
-export type SettingsChange = { [Name in keyof HostSettings]?: string | null };
+export type SettingsChange = { [Name in keyof HostSettings]?: string | null } & {
+  readonly theme?: string | null;
+};
 
 export interface Placed {
   readonly quiz: Quiz;
@@ -119,7 +118,7 @@ function folderOf(path: string, from = "."): string | null {
 }
 
 function configFor(options: PlaceOptions): QuizConfig {
-  const { src, lang, theme, mode, config } = options;
+  const { src, lang, mode, config } = options;
   const host = hostSettings(options, config?.host);
   // An explicit base wins; otherwise the quiz file's own folder is the base,
   // so nothing depends on how the host page happens to be addressed.
@@ -132,7 +131,6 @@ function configFor(options: PlaceOptions): QuizConfig {
   return {
     answersKey: browserAnswerKey,
     ...(lang === undefined ? {} : { languageDefault: lang }),
-    ...(theme === undefined ? {} : { theme }),
     ...(mode === "test" ? { restricted: true } : {}),
     ...config,
     host,
@@ -183,22 +181,6 @@ function watch(
   });
 }
 
-/** A theme named in the file, when the host named none. */
-async function headerTheme(quiz: Quiz): Promise<void> {
-  const name = quiz.meta?.theme?.trim() ?? "";
-  if (name.length === 0 || (quiz.config.theme ?? "") !== "") {
-    return;
-  }
-  const file = themeFile(name, quiz.config.subFolderTheme ?? "themes/");
-  try {
-    const base = quiz.config.url ?? "";
-    const path = base.length === 0 ? file : new URL(file, base).href;
-    setTheme(await loadTheme(path));
-  } catch (error) {
-    console.warn(`[pq-trivia] Theme ${file} could not load: ${String(error)}`);
-  }
-}
-
 export function mount(element: Element, options: PlaceOptions = {}): Placed {
   const host = element.ownerDocument.createElement("div");
   host.className = "pq-host";
@@ -208,6 +190,17 @@ export function mount(element: Element, options: PlaceOptions = {}): Placed {
     config: configFor(options),
     ...(options.parseText ? { parseText: options.parseText } : {}),
   });
+  const theme = themeHolder();
+  let asked = options.theme;
+  const dress = async (replace: boolean): Promise<void> => {
+    const name = (asked ?? quiz.config.theme ?? quiz.meta?.theme ?? "").trim();
+    const path = themePath(quiz.config, name);
+    try {
+      await theme.wear(path, replace);
+    } catch (error) {
+      console.warn(`[pq-trivia] Theme ${path} could not load: ${String(error)}`);
+    }
+  };
   const listeners = new Map<string, Set<(detail: never) => void>>();
   let gone = false;
   let id = "";
@@ -237,6 +230,7 @@ export function mount(element: Element, options: PlaceOptions = {}): Placed {
         keepHead: true,
         attempts: options.storageKey !== undefined,
         focusScreens: options.focusScreens !== false,
+        ownTheme: false,
       });
   const unwatch = watch(quiz, () => id, emit);
   // The quiz language as the page left it. Another one is the reader's pick.
@@ -259,6 +253,10 @@ export function mount(element: Element, options: PlaceOptions = {}): Placed {
         ? {}
         : { languageDefault: passed.lang }),
     });
+    if (change.theme !== undefined) {
+      asked = change.theme ?? undefined;
+      if (loaded) void dress(true);
+    }
     const lang = change.lang;
     if (untouched && lang && quiz.setLanguage(lang)) {
       followed = quiz.state.language;
@@ -277,7 +275,7 @@ export function mount(element: Element, options: PlaceOptions = {}): Placed {
       await quiz.load(payloadOf(text, options.src ?? "quiz.quiz"));
     }
     if (gone) return;
-    await headerTheme(quiz);
+    await dress(false);
     loaded = true;
     followed = quiz.state.language;
     if (waiting !== undefined) resume(waiting);
@@ -309,6 +307,7 @@ export function mount(element: Element, options: PlaceOptions = {}): Placed {
       if (gone) return;
       gone = true;
       unwatch();
+      theme.drop();
       view.destroy();
       quiz.destroy();
       host.remove();

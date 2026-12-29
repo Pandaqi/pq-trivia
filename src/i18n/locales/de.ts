@@ -254,8 +254,8 @@ const base: TranslationTable = {
   balanceDifficulty: "Runde über Schwierigkeiten streuen",
   settingsFile: "Quizdatei",
   settingsLayout: "Layout",
-  layoutViewport: "Fenster füllen",
-  layoutInline: "Inline einpassen",
+  fitWindow: "Fenster füllen",
+  fitGrow: "Inline einpassen",
   settingsLayoutNote:
     "Füllen: ein Bildschirm hoch, lange Folien scrollen innen. Einpassen: wächst mit der Seite. Auf diesem Gerät gemerkt.",
   themeMode: "Farbmodus",

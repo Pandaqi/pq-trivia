@@ -111,7 +111,7 @@ duration: `quiz-time => 45m`.
 | `allowInput`               | `true`     | Offer interactive play on the start screen      |
 | `allowScripts`             | `false`    | Sandboxed `Script` widgets                      |
 | `teams`                    | none       | Team names to start with                        |
-| `layoutMode`               | `viewport` | `viewport` fills the window, `inline` grows     |
+| `fit`                      | `grow`     | `grow` with the page, `window` or `box` |
 | `themeMode`                | `auto`     | `auto`, `light`, `dark` or `high-contrast`      |
 
 `policy` takes `permissive`, `required` or `strict`.
@@ -384,6 +384,7 @@ Light DOM. One quiz per element. `element.quiz` gives you the controller;
 | `display`            | `dark`, `light` or `high-contrast`            |
 | `motion`             | `full` or `still`                             |
 | `sound`              | `on` or `off`                                 |
+| `fit`                | `grow`, `window` or `box`. See below          |
 | `place`              | Go on where `element.place()` left off        |
 | `settings-display`   | `text` or `icon` for the settings control      |
 | `filenames`          | Explicit file list, comma separated           |
@@ -402,9 +403,21 @@ it lives at `/nl/quizzes/sound/`, and a wrapper never has to pass `base-url` to
 make that true. `subfolder-media` names a folder inside that root; a path that
 already includes it is not prefixed twice.
 
+## How it fits the page
+
+`fit` says who scrolls.
+
+| `fit`    | Height                                                  | Who scrolls                             |
+| -------- | ------------------------------------------------------- | --------------------------------------- |
+| `grow`   | As tall as the content, alone on a page at least the window | Only the page                        |
+| `window` | Exactly the window                                      | The quiz. A downloaded quiz does this   |
+| `box`    | Exactly the element it is mounted in                    | The quiz                                |
+
+An element grows unless it says otherwise. A quiz file may ask with `fit => window`.
+
 ## Inside a site
 
-The page around a quiz knows four things. It passes them as attributes, as
+The page around a quiz knows five things. It passes them as attributes, as
 options of `mount`, or later with `update`.
 
 ```js

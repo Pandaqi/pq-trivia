@@ -95,7 +95,7 @@
       } from "../../../dist/v3/player.js";
 
       const text = document.getElementById("quiz-text").textContent;
-      const quiz = createQuiz({ config: { layoutMode: "inline" } });
+      const quiz = createQuiz({ config: { fit: "grow" } });
       mountQuiz(quiz, document.getElementById("quiz"));
       await quiz.load({ type: "text", text, file: "export.trivia" });
 

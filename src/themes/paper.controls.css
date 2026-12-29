@@ -340,7 +340,7 @@
 /* The panel in the overlay is the exception: it is the whole page's settings. */
 .pq-settings-panel {
   width: min(100%, 38rem);
-  max-height: calc(100dvh - var(--pq-gap-lg) * 2);
+  max-height: calc(100 * var(--pq-dialog-vh, 1dvh) - var(--pq-gap-lg) * 2);
   margin: 0 0 0 auto;
   overflow: auto;
   /* The same wash as a question slide. A settings panel that drops the theme

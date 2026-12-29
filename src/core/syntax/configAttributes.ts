@@ -90,7 +90,7 @@ export const CONFIG_HEADER_ROWS: readonly ConfigHeaderRow[] = [
   row("hide-settings", "hideDefaultSettings", ConfigValueKind.Boolean),
   row("settings-button", "settingsDisplay", ConfigValueKind.Text),
   row("color-mode", "themeMode", ConfigValueKind.Text),
-  row("default-layout", "layoutMode", ConfigValueKind.Text),
+  row("fit", "fit", ConfigValueKind.Text),
   row("no-themes", "themeDisabled", ConfigValueKind.Boolean),
   row("theme-upload", "themeUpload", ConfigValueKind.Boolean),
   row("check-contrast", "themeAudit", ConfigValueKind.Boolean),

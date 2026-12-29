@@ -487,7 +487,10 @@
  * leave the step button on screen. A 720p laptop still has to click Next. */
 [data-pq-step="media"] .pq-media-list img,
 [data-pq-step="media"] .pq-media-list video {
-  max-height: min(72vh, calc(100vh - 18rem));
+  max-height: min(
+    calc(72 * var(--pq-vh, 1vh)),
+    calc(100 * var(--pq-vh, 1vh) - 18rem)
+  );
 }
 
 /* --- Motion ------------------------------------------------------------ */

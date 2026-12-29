@@ -12,7 +12,7 @@ import { useEffect, useState } from "preact/hooks";
 import {
   AnswerLabels,
   ThemeMode,
-  type LayoutMode,
+  type Fit,
 } from "../../../core/quiz/types";
 import type { Quiz } from "../../../core/session/quiz";
 import { bubbleIsOpen, dismissBubbles } from "../../../shared/bubble";
@@ -26,9 +26,9 @@ import {
   storedDisplay,
 } from "../../platform/browser/display";
 import {
-  setLayoutMode,
-  storedLayoutMode,
-} from "../../platform/browser/storage/layoutMode";
+  fitOf,
+  setStoredFit,
+} from "../../platform/browser/storage/fit";
 import { useT } from "../i18n";
 import { includedRounds } from "../../settings/includedRounds";
 import { pinnedActions, TOOLBAR_ACTIONS } from "../toolbar";
@@ -69,10 +69,7 @@ export function SettingsPanel({
   const [mode, setMode] = useState<ThemeMode>(
     storedDisplay() ?? quiz.config.themeMode ?? ThemeMode.Auto,
   );
-  const [layout, setLayout] = useState<LayoutMode>(
-    storedLayoutMode() ??
-      (quiz.config.layoutMode === "inline" ? "inline" : "viewport"),
-  );
+  const [fit, setFit] = useState<Fit>(fitOf(quiz.config));
   const [included, setIncluded] = useState(() => includedRounds(quiz));
   const [labels, setLabels] = useState<AnswerLabels>(
     quiz.config.answerLabels ?? AnswerLabels.Letters,
@@ -234,24 +231,27 @@ export function SettingsPanel({
       )}
 
       <SettingsSection label={t("settingsAppearance")}>
-        <HoverNote text={t("settingsLayoutNote")}>
-          <label class="pq-field">
-            <span class="pq-field-label">{t("settingsLayout")}</span>
-            <select data-thing="field"
-              class="pq-input"
-              value={layout}
-              onChange={(event) => {
-                const next = event.currentTarget.value as LayoutMode;
-                setLayout(next);
-                setLayoutMode(next);
-                quiz.configure({ layoutMode: next });
-              }}
-            >
-              <option value="viewport">{t("layoutViewport")}</option>
-              <option value="inline">{t("layoutInline")}</option>
-            </select>
-          </label>
-        </HoverNote>
+        {host.fit !== undefined || fit === "box" ? null : (
+          <HoverNote text={t("settingsLayoutNote")}>
+            <label class="pq-field">
+              <span class="pq-field-label">{t("settingsLayout")}</span>
+              <select data-thing="field"
+                class="pq-input"
+                value={fit}
+                data-setting="fit"
+                onChange={(event) => {
+                  const next = event.currentTarget.value as Fit;
+                  setFit(next);
+                  setStoredFit(next);
+                  quiz.configure({ fit: next });
+                }}
+              >
+                <option value="window">{t("fitWindow")}</option>
+                <option value="grow">{t("fitGrow")}</option>
+              </select>
+            </label>
+          </HoverNote>
+        )}
         {host.display !== undefined ? null : (
           <label class="pq-field">
             <span class="pq-field-label">{t("themeMode")}</span>

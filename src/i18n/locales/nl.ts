@@ -258,8 +258,8 @@ const base: TranslationTable = {
   balanceDifficulty: "Ronde over moeilijkheden spreiden",
   settingsFile: "Quizbestand",
   settingsLayout: "Indeling",
-  layoutViewport: "Vul het venster",
-  layoutInline: "Inline in de pagina",
+  fitWindow: "Vul het venster",
+  fitGrow: "Inline in de pagina",
   settingsLayoutNote:
     "Vullen: één scherm hoog, lange dia's scrollen binnenin. Passen: groeit mee met de pagina. Hier onthouden.",
   themeMode: "Kleurmodus",
