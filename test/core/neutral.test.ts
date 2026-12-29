@@ -71,3 +71,12 @@ describe("round colours without a theme", () => {
     expect(buildQuiz("# Quiz\nround-colors => false\n\n## Round\n\n### First?\nanswers => Yes | No\ncorrect => Yes\n").meta.config.roundColors).toBe(false);
   });
 });
+
+describe("the question screen has air", () => {
+  test("hint and answers are a large gap apart, split or not", async () => {
+    const base = await read("src/themes/paper.base.css");
+    const answers = await read("src/themes/paper.answers.css");
+    expect(base).toMatch(/\.pq-byline,\s*\.pq-type-hint \{\s*margin-top: var\(--pq-gap-lg\);/);
+    expect(answers).toMatch(/grid-template-columns: minmax\(0, 1fr\);\s*margin-top: var\(--pq-gap-lg\);/);
+  });
+});

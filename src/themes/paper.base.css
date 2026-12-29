@@ -714,7 +714,7 @@
 
 .pq-byline,
 .pq-type-hint {
-  margin-top: var(--pq-gap);
+  margin-top: var(--pq-gap-lg);
   font-size: var(--pq-text-sm);
 }
 

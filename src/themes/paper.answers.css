@@ -214,7 +214,7 @@
   /* Half a slide already has a column; a grid inside it does not need two. */
   .pq-answers {
     grid-template-columns: minmax(0, 1fr);
-    margin-top: 0;
+    margin-top: var(--pq-gap-lg);
   }
 
   .pq-media-list {
