@@ -87,6 +87,24 @@ describe("mount", () => {
     expect(Object.keys({ ...window.localStorage })).toEqual([]);
   });
 
+  test("a host can keep the focus where it was", async () => {
+    const outside = document.body.appendChild(document.createElement("button"));
+    for (const [focusScreens, stays] of [[undefined, false], [false, true]] as const) {
+      const target = place();
+      const placed = mount(target, { text: TEXT, ...(focusScreens === undefined ? {} : { focusScreens }) });
+      await wait();
+      outside.focus();
+      placed.quiz.goTo(0);
+      await wait(80);
+      placed.quiz.goTo(1);
+      await wait(80);
+      expect(document.activeElement === outside).toBe(stays);
+      placed.destroy();
+      target.remove();
+    }
+    outside.remove();
+  });
+
   test("the element is <pq-trivia>", () => {
     expect(customElements.get("pq-trivia")).toBeDefined();
   });

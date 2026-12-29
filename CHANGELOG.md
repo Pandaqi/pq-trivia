@@ -8,6 +8,7 @@ Quizzes wear the shared theme.
 - Three colours make a complete theme. `extends`, moods, backgrounds, icons and sounds too.
 - `## quiz` picks looks for the card, title, answer and picture.
 - A question asks for `mood => night`. `color-scheme` is gone.
+- `mount` takes `focusScreens: false`, for a player beside an editor.
 - A site can dress Paper with `--theme-*` variables.
 - `validate` names wrong words, missing theme files and weak contrast, with file and line.
 - `parseThemeSettings` and `backgroundFor` left the player's exports.

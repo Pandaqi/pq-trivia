@@ -50,6 +50,8 @@ export interface PlaceOptions {
   /** Remember answers under this name. Nothing is kept without it. */
   readonly storageKey?: string;
   readonly config?: QuizConfig;
+  /** Off for a player beside an editor, so the caret stays there. */
+  readonly focusScreens?: boolean;
   /** Set by a host that wants worker parsing, e.g. from `./browser`. */
   readonly parseText?: ParseHook | null;
   /** Fetch the files some other way. Used when there is no `src` or `text`. */
@@ -234,6 +236,7 @@ export function mount(element: Element, options: PlaceOptions = {}): Placed {
     : mountQuiz(quiz, host, {
         keepHead: true,
         attempts: options.storageKey !== undefined,
+        focusScreens: options.focusScreens !== false,
       });
   const unwatch = watch(quiz, () => id, emit);
   // The quiz language as the page left it. Another one is the reader's pick.
