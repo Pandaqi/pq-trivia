@@ -7,9 +7,17 @@
 
 import type { QuestionModel } from "../../../core/model/question";
 import type { Quiz } from "../../../core/session/quiz";
-import { MediaKind } from "../../../core/values/media";
+import {
+  MediaKind,
+  type MediaOptions,
+  mediaForConfig,
+  mediaOptionsFrom,
+} from "../../../core/values/media";
 
-export function preloadQuestionMedia(question: QuestionModel | null): void {
+export function preloadQuestionMedia(
+  question: QuestionModel | null,
+  options: MediaOptions = {},
+): void {
   if (question === null || typeof Image === "undefined") {
     return;
   }
@@ -19,7 +27,7 @@ export function preloadQuestionMedia(question: QuestionModel | null): void {
   }
   const loader = new Image();
   loader.decoding = "async";
-  loader.src = image.path;
+  loader.src = mediaForConfig(image, options).path;
 }
 
 export function preloadNextQuestion(quiz: Quiz): void {
@@ -27,5 +35,8 @@ export function preloadNextQuestion(quiz: Quiz): void {
   if (plan === null) {
     return;
   }
-  preloadQuestionMedia(plan.questions[quiz.state.index + 1] ?? null);
+  preloadQuestionMedia(
+    plan.questions[quiz.state.index + 1] ?? null,
+    mediaOptionsFrom(quiz.config),
+  );
 }

@@ -9,6 +9,8 @@ The screens speak to people.
 - A played quiz ends on `See results`.
 - The text size buttons show `A−` and `A+`.
 - No clock while nothing has passed.
+- `Enter` on a focused button presses it instead of playing media.
+- The next picture is warmed from the quiz folder, so a translated page asks for no missing file.
 - A theme stylesheet only styles its own quiz. So do the player's own page rules.
 - Printed answers show no raw `**`. The cover has the maker, not the engine.
 - Product pictures leave out the buttons for hosts.

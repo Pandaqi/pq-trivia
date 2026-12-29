@@ -263,9 +263,9 @@ export function QuizApp({
       if (config.disableKeys === true || config.disableUI === true) {
         return;
       }
-      // Space on a focused button is that button's click, not a second action.
+      // Space and Enter on a focused button are that button's click, not a second action.
       if (
-        event.key === " " &&
+        (event.key === " " || event.key === "Enter") &&
         (event.target as HTMLElement | null)?.closest?.("button, a") !== null
       ) {
         return;
