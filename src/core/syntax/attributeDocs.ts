@@ -63,7 +63,7 @@ export const ATTRIBUTE_DESCRIPTIONS: Readonly<Record<string, string>> = {
   Class: "Extra CSS classes on the screen.",
   Layout: "Named layout. CSS does the rest.",
   Background: "color:..., image:..., gradient:..., none.",
-  ColorScheme: "Named color scheme.",
+  Mood: "A mood from the theme, its second set of colours and art.",
   Transition: "Screen enter animation.",
   Reveal: "Answer reveal animation.",
   Steps:

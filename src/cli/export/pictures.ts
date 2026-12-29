@@ -3,7 +3,8 @@
 import { pathToFileURL } from "node:url";
 import { join } from "node:path";
 import type { QuizModel } from "../../core/model/quiz";
-import { fontOptions, type ThemeSettings } from "../../core/quiz/theme";
+import { dressTheme } from "../../core/quiz/theme/dress";
+import type { ThemeSource } from "../../core/quiz/theme/source";
 import { pluralKey } from "../../core/values/marks";
 import { parseMediaDescriptor, MediaKind } from "../../core/values/media";
 import { translator } from "../../i18n/dictionary";
@@ -33,7 +34,7 @@ export interface Poster {
   readonly summary: string;
   readonly language: string;
   readonly quiz: QuizModel;
-  readonly theme: ThemeSettings | null;
+  readonly theme: ThemeSource | null;
   /** Where the theme's fonts and backgrounds are, from the bundle root. */
   readonly themeFolder: string;
 }
@@ -82,24 +83,8 @@ function sample(quiz: QuizModel): string {
   return `<div class="card"><h2>${escapeHtml(plain(question.text.map((one) => one.text).join(" ")))}</h2><ol>${answers.join("")}</ol></div>`;
 }
 
-function themeStyles({ theme, themeFolder }: Poster): string {
-  if (theme === null) return "";
-  const tokens = Object.entries(theme.tokens).map(
-    ([name, value]) => `${name}:${value};`,
-  );
-  const faces = theme.fonts.map((font) => {
-    const { weight, style } = fontOptions(font);
-    return `@font-face{font-family:"${font.family}";src:url("${themeFolder}${font.file}");font-weight:${weight};font-style:${style}}`;
-  });
-  const slots = theme.fonts.map(
-    (font) => `--pq-font-${font.slot}:"${font.family}";`,
-  );
-  const [background] = theme.backgrounds;
-  const image =
-    background === undefined
-      ? ""
-      : `body{background-image:url("${themeFolder}${background}")}`;
-  return `${faces.join("")}:root{${tokens.join("")}${slots.join("")}}${image}`;
+function dressed({ theme, themeFolder }: Poster) {
+  return theme === null ? null : dressTheme(theme, (path) => `${themeFolder}${path}`, ":root");
 }
 
 const STYLE = `
@@ -129,15 +114,21 @@ function titleSize(title: string): number {
 }
 
 export function posterPage(poster: Poster, wide: boolean): string {
+  const theme = dressed(poster);
+  const attributes = Object.entries({ ...theme?.attributes, ...(theme === null ? {} : { "data-themed": "on" }) })
+    .map(([name, value]) => ` ${name}="${value}"`)
+    .join("");
+  const [image] = theme?.images ?? [];
+  const background = image === undefined ? "" : `body{background-image:url("${image}")}`;
   const t = translator(poster.language);
   const summary =
     poster.summary === ""
       ? ""
       : `<p class="summary">${escapeHtml(plain(poster.summary))}</p>`;
   return `<!doctype html>
-<html lang="${poster.language}"><head><meta charset="utf-8">
+<html lang="${poster.language}"${attributes}><head><meta charset="utf-8">
 <link rel="stylesheet" href="theme/paper.css">
-<style>${STYLE}${themeStyles(poster)}</style></head>
+<style>${STYLE}${theme?.css ?? ""}${background}</style></head>
 <body><div class="slide"><p class="kicker">${escapeHtml(t("quizWord"))}</p>
 <h1 style="font-size:${titleSize(poster.title)}px">${escapeHtml(poster.title)}</h1>${summary}${stats(poster)}</div>
 ${wide ? sample(poster.quiz) : ""}</body></html>
@@ -165,9 +156,7 @@ export async function pictureFiles(
   poster: Poster,
 ): Promise<Record<string, Uint8Array>> {
   const files: Record<string, Uint8Array> = {};
-  const images =
-    poster.theme?.backgrounds.map((path) => `${poster.themeFolder}${path}`) ??
-    [];
+  const images = dressed(poster)?.images ?? [];
   const url = (name: string) => pathToFileURL(join(stage, name)).href;
   await page.prepare(FREEZE);
   for (const [name, view, file] of [

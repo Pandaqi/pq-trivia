@@ -36,7 +36,7 @@ export function ThemePicker({
     try {
       const theme = await themeFromFiles(files);
       setTheme(theme);
-      setNote(t("themeLoaded", { label: theme.settings.label }));
+      setNote(t("themeLoaded", { label: theme.label }));
     } catch (error) {
       setNote(
         t("themeError", {

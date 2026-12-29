@@ -226,7 +226,7 @@ media => media/asteroid.jpg { alt="A bright asteroid streaks across an orange su
 category => The end
 explain => A 10-kilometre asteroid hit near Chicxulub, in Mexico, about 66 million years ago. The dust darkened the sky and the food chains fell apart.
 hint => It came from space.
-color-scheme => night
+mood => night
 steps => media | question | answers
 
 ### Which animals alive today are the direct descendants of dinosaurs?

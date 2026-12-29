@@ -674,7 +674,7 @@ const editor: TranslationTable = {
   descClass: "Classi CSS extra sulla schermata.",
   descLayout: "Impaginazione con nome. Il CSS fa il resto.",
   descBackground: "color:..., image:..., gradient:..., none.",
-  descColorScheme: "Schema colori con nome.",
+  descMood: "Un'atmosfera del tema: il suo secondo set di colori e immagini.",
   descTransition: "Animazione di ingresso della schermata.",
   descReveal: "Animazione della rivelazione delle risposte.",
   descSteps:

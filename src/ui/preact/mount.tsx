@@ -101,9 +101,11 @@ export function mountQuiz(
     requested.trim().length > 0
   ) {
     // V2's `subFolderTheme`: a bare name lives under that folder.
-    const root = quiz.config.subFolderTheme ?? "themes/";
-    const path = requested.includes("/") ? requested : `${root}${requested}/`;
-    void loadTheme(resolveThemeFolder(`${quiz.config.url ?? ""}${path}`))
+    const value = requested.includes("/") || requested.includes(".")
+      ? `${quiz.config.url ?? ""}${requested}`
+      : requested;
+    const root = `${quiz.config.url ?? ""}${quiz.config.subFolderTheme ?? "themes/"}`;
+    void loadTheme(resolveThemeFolder(value, root))
       .then((theme) => {
         // A folder picked while this was loading wins. Late fetches must not
         // snatch the theme back.

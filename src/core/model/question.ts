@@ -148,7 +148,7 @@ export interface QuestionModel {
   readonly placeAfter: readonly string[];
   readonly layout: string | null;
   readonly background: string | null;
-  readonly colorScheme: string | null;
+  readonly mood: string | null;
   readonly transition: string | null;
   readonly reveal: string | null;
   /** Parts shown one at a time, in this order. Empty means all at once. */

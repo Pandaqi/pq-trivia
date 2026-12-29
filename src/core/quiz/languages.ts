@@ -233,9 +233,9 @@ export function syncTranslation(
       root.background,
       (value) => value === null,
     ),
-    colorScheme: takeIfUnset(
-      target.colorScheme,
-      root.colorScheme,
+    mood: takeIfUnset(
+      target.mood,
+      root.mood,
       (value) => value === null,
     ),
     transition: takeIfUnset(

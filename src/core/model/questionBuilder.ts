@@ -264,7 +264,7 @@ export function createQuestion(
     placeAfter: attributeValues(attributes, "PlaceAfter"),
     layout: firstAttributeValue(attributes, "Layout") ?? null,
     background: firstAttributeValue(attributes, "Background") ?? null,
-    colorScheme: firstAttributeValue(attributes, "ColorScheme") ?? null,
+    mood: firstAttributeValue(attributes, "Mood") ?? null,
     transition: firstAttributeValue(attributes, "Transition") ?? null,
     reveal: firstAttributeValue(attributes, "Reveal") ?? null,
     steps: readSteps(attributes, diagnostics, location),

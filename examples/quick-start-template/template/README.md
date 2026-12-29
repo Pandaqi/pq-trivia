@@ -19,8 +19,8 @@ has every attribute.
 
 ```
 themes/forest/
-  theme.trivia-theme   settings: fonts, backgrounds, tokens
-  style.css            the rest of the look
+  forest.theme         colours, fonts, backgrounds, looks
+  style.css            what has no word yet
   *.woff2              font files
   *.svg                background images
 ```
@@ -38,8 +38,8 @@ bun run preview
 # then open /examples/quick-start-template/template/theme.html
 ```
 
-`theme-upload` adds "Load a theme folder" on the start screen. Pick any folder
-with a `theme.trivia-theme` in it; nothing is uploaded anywhere.
+`theme-upload` adds "Insert a theme folder" on the start screen. Pick any folder
+with a `.theme` file in it; nothing is uploaded anywhere.
 
 ## Print
 

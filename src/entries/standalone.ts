@@ -335,8 +335,7 @@ function boot(): void {
     if (name === null || name === undefined || name.trim().length === 0) {
       return;
     }
-    const folder = name.includes("/") ? name : `themes/${name}/`;
-    void loadTheme(resolveThemeFolder(folder))
+    void loadTheme(resolveThemeFolder(name))
       .then(setTheme)
       .catch(() => undefined);
   });

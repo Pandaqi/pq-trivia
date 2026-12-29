@@ -51,9 +51,8 @@ the quickest way to test a live room.
 ## The text is hard to read in my theme
 
 The player measures your text colours against your backgrounds and warns under
-the WCAG AA contrast line. Darken the ink or lighten the paper. If your theme
-pins a light background, set `ColorScheme => light` in the theme settings,
-otherwise the text can turn light while the paper stays light.
+the WCAG AA contrast line. Darken the ink or lighten the paper. `validate`
+names the line.
 
 ## The quiz plays, but a picture or sound is missing
 

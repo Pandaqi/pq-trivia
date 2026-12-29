@@ -17,7 +17,7 @@
       <a href="../index.html">← all demos</a>
       <strong>11 · Theming</strong>
       <span
-        >A folder with a settings file, a stylesheet and two backgrounds.</span
+        >A folder with a theme file, a stylesheet and two backgrounds.</span
       >
     </header>
     <div class="demo-body">
@@ -26,16 +26,15 @@
         <h2>Look for</h2>
         <ul>
           <li>
-            <code>themes/harbour/theme.trivia-theme</code> holds the tokens, the
-            two backgrounds and a colour scheme. No JavaScript.
+            <code>themes/harbour/harbour.theme</code> holds the colours, the two
+            backgrounds and a mood. No JavaScript.
           </li>
           <li>
             The background changes per question, from a stable hash. The same
             question gets the same image when you go back.
           </li>
           <li>
-            <code>ColorScheme => night</code> uses the scheme block from the
-            same settings file.
+            <code>mood => night</code> uses the mood from the same theme file.
           </li>
           <li><code>Background</code> on a question beats the theme's pick.</li>
           <li>
@@ -65,8 +64,8 @@
       Answers => Stable
       Type => Open
 
-      Question => A dark scheme, from the theme's settings file.
-      ColorScheme => night
+      Question => A dark mood, from the theme file.
+      Mood => night
       Answers => Night
       Type => Open
 
@@ -107,7 +106,7 @@
         label.textContent =
           theme === null
             ? "No theme loaded yet."
-            : `${theme.settings.label}: ${theme.settings.backgrounds.length} backgrounds, ${Object.keys(theme.settings.schemes).length} schemes.`;
+            : `${theme.label}: ${theme.images.length} backgrounds, ${theme.dressed.moods.length} moods.`;
       };
       subscribeTheme(show);
       show();

@@ -116,7 +116,7 @@ export interface QuestionViewModel {
   readonly timerMs: number | null;
   readonly layout: string | null;
   readonly classes: readonly string[];
-  readonly colorScheme: string | null;
+  readonly mood: string | null;
   readonly transition: string | null;
   readonly reveal: string | null;
   /** One part at a time. `total` of 1 means everything shows at once. */
@@ -346,7 +346,7 @@ export function questionScreen(
     timerMs: question.timerMs,
     layout: question.layout,
     classes: question.classes,
-    colorScheme: question.colorScheme,
+    mood: question.mood,
     transition: question.transition,
     reveal: question.reveal,
     // The answer is up, or the host asked for everything: one step, all parts.

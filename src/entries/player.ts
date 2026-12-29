@@ -32,12 +32,6 @@ export {
   resolveThemeFolder,
   type ThemeRuntime,
 } from "../ui/platform/browser/theme";
-export {
-  parseThemeSettings,
-  backgroundFor,
-  type ThemeSettings,
-  type ThemeFont,
-} from "../core/quiz/theme";
 export { downloadText, fileSlug } from "../ui/platform/browser/download";
 export {
   applyShareOrder,

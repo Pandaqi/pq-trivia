@@ -1,12 +1,12 @@
 /** What goes into a bundle, before the pictures and the PDFs. */
 
 import { readdir, readFile, stat } from "node:fs/promises";
-import { basename, dirname, join, posix } from "node:path";
+import { dirname, join, posix } from "node:path";
 import type { QuizModel } from "../../core/model/quiz";
 import { describe, type WorkInfo } from "../../core/model/describe";
-import { parseThemeSettings, type ThemeSettings } from "../../core/quiz/theme";
+import { isStylesheet, readTheme, type ThemeSource } from "../../core/quiz/theme/source";
 import { formatText } from "../../core/syntax/serialize";
-import { checkAssets } from "../assets";
+import { checkAssets, themeRoot } from "../assets";
 import { readExpanded, ROOT } from "../lib";
 import { indexPage } from "./page";
 
@@ -17,7 +17,7 @@ export interface Work {
   readonly quiz: QuizModel;
   /** The quiz in one piece, with its seed, as the player gets it. */
   readonly text: string;
-  readonly theme: ThemeSettings | null;
+  readonly theme: ThemeSource | null;
   /** The theme folder, from the bundle root. */
   readonly themeFolder: string;
   readonly files: Files;
@@ -58,28 +58,31 @@ interface Theme {
   readonly from: string;
   readonly name: string;
   readonly files: readonly string[];
-  readonly text: string;
+  /** The theme, its parents included, with paths seen from `from`. */
+  readonly source: ThemeSource;
 }
 
-/** A theme is a folder, or one stylesheet. */
+/** A theme is a folder, a `.theme` file or one stylesheet. */
 async function themeOf(quiz: QuizModel, base: string): Promise<Theme | null> {
-  const theme = quiz.meta.theme?.trim() ?? "";
-  if (theme === "") return null;
-  if (/\.css$/i.test(theme)) {
-    const file = basename(theme);
-    return { from: dirname(theme), name: "", files: [file], text: `Stylesheet => ${file}` };
+  const value = quiz.meta.theme?.trim() ?? "";
+  if (value === "") return null;
+  const source = await readTheme(
+    value,
+    (path) => readFile(join(base, path), "utf8").then((text) => text.replaceAll("\r\n", "\n"), () => null),
+    themeRoot(quiz),
+  );
+  if (source === null) return null;
+  const main = source.files.at(-1) ?? "";
+  const from = posix.dirname(main);
+  if (isStylesheet(value)) return { from, name: "", files: [posix.basename(main)], source };
+  const files = new Set(await filesUnder(join(base, from)));
+  for (const [index, file] of source.files.entries()) {
+    const parent = source.folders[index] ?? "";
+    if (parent === "") continue;
+    files.add(posix.relative(from, file));
+    for (const name of await filesUnder(join(base, from, parent))) files.add(posix.join(parent, name));
   }
-  const root = quiz.meta.config["subFolderTheme"];
-  const from = posix.join(
-    theme.includes("/") ? "" : typeof root === "string" ? root : "themes",
-    theme,
-  );
-  const files = await filesUnder(join(base, from));
-  if (files.length === 0) return null;
-  const text = await readFile(join(base, from, "theme.trivia-theme"), "utf8").catch(
-    () => "Stylesheet => style.css",
-  );
-  return { from, name: basename(from), files, text };
+  return { from, name: posix.basename(from), files: [...files], source };
 }
 
 const outside = (path: string) => path.startsWith("..") || /^([a-z]:|\/)/i.test(path);
@@ -108,7 +111,7 @@ export async function collect(file: string, seedFlag: string | undefined): Promi
   }
   const themeFolder = theme === null || theme.name === "" ? "theme/" : `theme/${theme.name}/`;
   for (const name of theme?.files ?? []) {
-    files[`${themeFolder}${name}`] = await readFile(join(base, theme!.from, name));
+    files[posix.join(themeFolder, name)] = await readFile(join(base, theme!.from, name));
   }
   files["theme/paper.css"] = await built("themes/paper.css");
   files["theme/print.css"] = await built("themes/print.css");
@@ -121,14 +124,14 @@ export async function collect(file: string, seedFlag: string | undefined): Promi
       title: facts.title,
       language,
       text: source,
-      theme: theme === null ? null : { folder: `../${themeFolder}`, settings: theme.text },
+      theme: theme === null ? null : { folder: `../${themeFolder}`, settings: JSON.stringify(theme.source) },
     }),
   );
   return {
     info: { ...facts, seed },
     quiz: expanded.quiz,
     text: source,
-    theme: theme === null ? null : parseThemeSettings(theme.text),
+    theme: theme === null ? null : theme.source,
     themeFolder,
     files,
   };

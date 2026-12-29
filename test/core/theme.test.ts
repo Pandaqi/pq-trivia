@@ -86,13 +86,14 @@ describe("dressing a quiz", () => {
     const dressed = dressTheme(await forest(), url);
     expect(dressed.label).toBe("Forest");
     expect(dressed.sheet).toBe("u/style.css");
-    expect(dressed.css).toContain("--theme-accent:#1d5c3f");
+    expect(dressed.css).toContain("--theme-accent:light-dark(#1d5c3f,");
     expect(dressed.css).toContain("--pq-accent:var(--theme-accent)");
     expect(dressed.css).toContain("--pq-r-md:var(--theme-corner)");
     expect(dressed.css).toContain("--pq-heading-weight:700");
     expect(dressed.css).toContain("--pq-answer-color:#b8432f");
     expect(dressed.css).not.toContain("[data-themed]{--theme");
-    expect(dressed.attributes).toMatchObject({ "data-look-answer": "sticker", "data-icons": "right" });
+    expect(dressed.attributes).toEqual({ "data-look-answer": "sticker" });
+    expect(dressed.css).toContain("var(--theme-icon-right)");
     expect(dressed.motion).toBe("none");
     expect(dressed.sounds).toEqual({ right: "u/chime.mp3" });
     expect(dressed.images).toEqual(["u/../base/a.svg", "u/../base/b.svg"]);
@@ -119,6 +120,7 @@ describe("dressing a quiz", () => {
         const dressed = dressTheme({ texts: [text], folders: [""], files: ["x.theme"] }, url);
         expect(dressed.attributes[`data-look-${thing}`]).toBe(look);
         expect(dressed.css).toContain(`--pq-${thing}-color:#123456`);
+        expect(dressed.css).toContain(`[data-themed="on"] .pq-`);
       }
     }
   });

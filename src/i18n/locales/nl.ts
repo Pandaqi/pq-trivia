@@ -668,7 +668,7 @@ const editor: TranslationTable = {
   descClass: "Extra CSS-klassen op het scherm.",
   descLayout: "Benoemde layout. CSS doet de rest.",
   descBackground: "color:..., image:..., gradient:..., none.",
-  descColorScheme: "Benoemd kleurenschema.",
+  descMood: "Een sfeer uit het thema: een tweede set kleuren en beelden.",
   descTransition: "Binnenkomende schermanimatie.",
   descReveal: "Animatie bij het onthullen van antwoorden.",
   descSteps:

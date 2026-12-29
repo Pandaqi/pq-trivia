@@ -94,7 +94,7 @@ const ROWS: readonly Row[] = [
   ["Class", ["Classes"], AttributeType.List, AttributeGroup.Display],
   ["Layout", [], AttributeType.Enum, AttributeGroup.Display],
   ["Background", [], AttributeType.Text, AttributeGroup.Display],
-  ["ColorScheme", [], AttributeType.Text, AttributeGroup.Display],
+  ["Mood", [], AttributeType.Text, AttributeGroup.Display],
   ["Transition", ["Animation"], AttributeType.Text, AttributeGroup.Display],
   ["Reveal", [], AttributeType.Text, AttributeGroup.Display],
   ["Steps", [], AttributeType.List, AttributeGroup.Display],

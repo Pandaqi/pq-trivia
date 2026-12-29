@@ -3,6 +3,7 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { convertTheme } from "../../scripts/convertTheme";
+import { collect } from "../../src/cli/export/files";
 import { checkThemeFiles } from "../../src/cli/themeCheck";
 import { dressTheme } from "../../src/core/quiz/theme/dress";
 import { readTheme, type ThemeSource } from "../../src/core/quiz/theme/source";
@@ -100,5 +101,17 @@ describe("validate and themes", () => {
     expect(output).toContain("themes/demo/demo.theme:4");
     expect(output).toContain("themes/demo/demo.theme:7");
     expect(code).toBe(1);
+  });
+
+  test("a bundle carries the theme and what it extends", async () => {
+    const file = await quiz("# Demo\nextends => ../base/base.theme\n");
+    await mkdir(join(folder, "themes", "base"), { recursive: true });
+    await writeFile(join(folder, "themes", "base", "base.theme"), "## art\nbackground => bg.svg\n");
+    await writeFile(join(folder, "themes", "base", "bg.svg"), "<svg/>");
+    const work = await collect(file, undefined);
+    expect(Object.keys(work.files)).toEqual(
+      expect.arrayContaining(["theme/demo/demo.theme", "theme/base/bg.svg", "source/themes/base/base.theme"]),
+    );
+    expect(work.theme?.folders).toEqual(["../base", ""]);
   });
 });

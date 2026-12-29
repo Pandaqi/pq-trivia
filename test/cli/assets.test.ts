@@ -69,13 +69,15 @@ describe("asset checking", () => {
   test("theme stylesheets, fonts and backgrounds are checked", async () => {
     await mkdir(join(folder, "themes", "demo", "fonts"), { recursive: true });
     await writeFile(
-      join(folder, "themes", "demo", "theme.trivia-theme"),
-      `Label => Demo
-Stylesheet => style.css
-Font => body | Demo | regular | fonts/demo.woff2
+      join(folder, "themes", "demo", "demo.theme"),
+      `# Demo
+css => style.css
 
-### Background
-bg.svg
+## fonts
+body => Demo :: fonts/demo.woff2
+
+## art
+background => bg.svg
 `,
     );
     const text = await writeQuiz({ theme: "demo" });

@@ -2,7 +2,7 @@
 
 import type { JSX } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
-import { getTheme, subscribeTheme } from "../platform/browser/theme";
+import { useTheme } from "../platform/browser/theme/useTheme";
 import { ThemeAudit } from "./components/Problems";
 import type { ViewRenderer } from "../../core/session/registry";
 import { SessionStatus, type SessionState } from "../../core/session/session";
@@ -161,66 +161,7 @@ export function QuizApp({
     DIAGNOSTIC_KEYS.has(key) ? diagnosticT(key, params) : quiz.t(key, params);
   const root = useRef<HTMLDivElement>(null);
   const lastScreenKey = useRef<string | null>(null);
-  const appliedTheme = useRef<ReturnType<typeof getTheme>>(null);
-  const [themeVersion, setThemeVersion] = useState(0);
   const [settingsOpen, setSettingsOpen] = useState(false);
-
-  useEffect(
-    () => subscribeTheme(() => setThemeVersion((value) => value + 1)),
-    [],
-  );
-
-  // Tokens, fonts and a background per question. The theme is a runtime; this
-  // effect only moves its CSS variables onto the current root.
-  useEffect(() => {
-    const element = root.current;
-    if (element === null) {
-      return;
-    }
-    const previous = appliedTheme.current;
-    const theme = getTheme();
-    // A swap must not leave the old theme's fonts, veil or background behind
-    // just because the new theme does not set them.
-    const themed = [
-      "--pq-theme-image",
-      "--pq-theme-fade",
-      "--pq-font-body",
-      "--pq-font-heading",
-      "--pq-heading-weight",
-      "--pq-scheme-light",
-      "--pq-scheme-dark",
-      "--pq-scheme-bg",
-      "--pq-scheme-text",
-    ];
-    for (const name of themed) {
-      element.style.removeProperty(name);
-    }
-    if (previous !== null) {
-      for (const name of Object.keys(previous.settings.tokens)) {
-        element.style.removeProperty(name);
-      }
-    }
-    if (theme !== null) {
-      for (const name of Object.keys(theme.settings.tokens)) {
-        element.style.removeProperty(name);
-      }
-    }
-    appliedTheme.current = theme;
-    if (theme === null) {
-      return;
-    }
-    const key =
-      snapshot.screen?.kind === ScreenKind.Question
-        ? snapshot.screen.id
-        : (snapshot.screen?.kind ?? "quiz");
-    theme.apply(
-      element,
-      key,
-      snapshot.screen?.kind === ScreenKind.Question
-        ? snapshot.screen.colorScheme
-        : null,
-    );
-  }, [themeVersion, snapshot.screen]);
 
   useEffect(() => {
     const sync = () =>
@@ -231,6 +172,7 @@ export function QuizApp({
   }, [quiz]);
 
   const screen = snapshot.screen;
+  const themeVersion = useTheme(quiz, root, screen);
   // `screen` is a new object on every response. Its kind and question id are
   // what actually move the header, so only those may steal focus.
   const screenKey =

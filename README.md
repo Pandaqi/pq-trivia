@@ -76,7 +76,7 @@ The wizard edits the same plain text with slides, forms and a live preview:
 | **Print**     | Whole quiz, answer sheet, answer form, grade table, flash cards. Same order as the screen.                         |
 | **Types**     | Open, choice, list, range, estimate, sort, rank, match, cloze, matrix, parts, classification, diagram, hotspot, odd one out. |
 | **Languages** | One file per language, shared IDs or order, eight UI languages.                                                    |
-| **Looks**     | Paper theme, theme folders, fonts, backgrounds, tokens, animation.                                                 |
+| **Looks**     | Paper theme,  `.theme` files, moods, sounds, animation.                                                 |
 | **Offline**   | One folder on a USB stick. `file://` with no network.                                                              |
 | **Live**      | Host and players use the same page. Phones join by code or QR.                                                     |
 | **Exports**   | Embedded JSON, standalone HTML, GIFT, QTI, CSV.                                                                    |

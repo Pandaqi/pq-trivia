@@ -14,13 +14,13 @@ import {
   type HostSettings,
 } from "../../core/values/host";
 import type { LoadInput, ParseHook, QuizConfig } from "../../core/quiz/types";
+import { themeFile } from "../../core/quiz/theme/source";
 import { createQuiz, type Quiz } from "../../core/session/quiz";
 import { SessionStatus, type SessionState } from "../../core/session/session";
 import { browserAnswerKey } from "../platform/answerKey";
 import { fetchText } from "../platform/browser/fetchText";
 import {
   loadTheme,
-  resolveThemeFolder,
   setTheme,
 } from "../platform/browser/theme";
 import { mountPrintSheet, mountQuiz } from "../preact/mount";
@@ -187,16 +187,13 @@ async function headerTheme(quiz: Quiz): Promise<void> {
   if (name.length === 0 || (quiz.config.theme ?? "") !== "") {
     return;
   }
-  const root = quiz.config.subFolderTheme ?? "themes/";
-  const folder = name.includes("/") ? name : `${root}${name}/`;
+  const file = themeFile(name, quiz.config.subFolderTheme ?? "themes/");
   try {
     const base = quiz.config.url ?? "";
-    const path = base.length === 0 ? folder : new URL(folder, base).href;
-    setTheme(await loadTheme(resolveThemeFolder(path)));
+    const path = base.length === 0 ? file : new URL(file, base).href;
+    setTheme(await loadTheme(path));
   } catch (error) {
-    console.warn(
-      `[pq-trivia] Theme ${folder} could not load: ${String(error)}`,
-    );
+    console.warn(`[pq-trivia] Theme ${file} could not load: ${String(error)}`);
   }
 }
 

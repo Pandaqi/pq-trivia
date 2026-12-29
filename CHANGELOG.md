@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+Quizzes wear the shared theme.
+
+- A theme is a `.theme` file, the same one other tools read. `theme.trivia-theme` is gone.
+- Three colours make a complete theme. `extends`, moods, backgrounds, icons and sounds too.
+- `## quiz` picks looks for the card, title, answer and picture.
+- A question asks for `mood => night`. `color-scheme` is gone.
+- A site can dress Paper with `--theme-*` variables.
+- `validate` names wrong words, missing theme files and weak contrast, with file and line.
+- `parseThemeSettings` and `backgroundFor` left the player's exports.
+
 ## 5.1.0
 
 The screens speak to people.

@@ -23,7 +23,7 @@ export function checkTheme(source: ThemeSource): ThemeProblem[] {
       file,
       line: one.line,
       message,
-      ...(one.severity === "warning" ? { warning: true } : {}),
+      ...(one.level === "warning" ? { warning: true } : {}),
     });
   }
   return [...found.values()];

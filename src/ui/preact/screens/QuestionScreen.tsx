@@ -275,7 +275,6 @@ export function QuestionScreen({
     <main
       class={className}
       data-pq-layout={screen.layout ?? "text-only"}
-      data-pq-scheme={screen.colorScheme ?? undefined}
       data-pq-reveal={screen.reveal ?? undefined}
       data-pq-transition={transition === "none" ? undefined : transition}
       data-pq-answered={String(screen.answered)}

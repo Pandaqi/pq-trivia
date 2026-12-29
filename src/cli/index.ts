@@ -26,7 +26,8 @@ import { toQuizJson } from "../core/export/json";
 import { encryptQuiz } from "../ui/platform/answerKey";
 import { toStandaloneHtml } from "../core/export/standalone";
 import { mediaOptionsFrom } from "../core/values/media";
-import { checkAssets } from "./assets";
+import { checkAssets, themeRoot } from "./assets";
+import { checkThemeFiles } from "./themeCheck";
 
 import {
   importContent,
@@ -224,19 +225,34 @@ if (command === "validate") {
     // The asset check runs before the summary line, so a missing file cannot
     // hide behind an `ok` printed one line earlier.
     const assets =
-      flags["assets"] === true ? await checkAssets(quiz, file) : null;
-    const assetErrors = assets?.problems.length ?? 0;
+      flags["assets"] === true
+        ? await checkAssets(quiz, file, { theme: false })
+        : null;
+    const themeName = quiz.meta.theme?.trim() ?? "";
+    const theme =
+      themeName === ""
+        ? null
+        : await checkThemeFiles(file, themeName, themeRoot(quiz));
+    const themeProblems = theme?.problems ?? [];
+    const themeWarnings = themeProblems.filter((one) => one.warning === true).length;
+    warnings += themeWarnings;
+    const assetErrors =
+      (assets?.problems.length ?? 0) + themeProblems.length - themeWarnings;
     errors += counted.errors + assetErrors;
     console.log(
       `${name}: ${quiz.questions.length} questions, ${quiz.rounds.length} rounds, ${maxScore} points${counted.errors + assetErrors > 0 ? ", errors" : ", ok"}`,
     );
+    for (const one of themeProblems) {
+      const level = one.warning === true ? "warning: " : "";
+      console.log(`  ${one.file}:${one.line}: ${level}${one.message}`);
+    }
     if (assets !== null) {
       for (const problem of assets.problems) {
         console.log(`  ${problem.where}: ${problem.message}`);
       }
-      const theme = assets.theme === null ? "" : `, theme "${assets.theme}"`;
+      const named = theme?.label ? `, theme "${theme.label}"` : "";
       console.log(
-        `  assets: ${assets.checked} file(s)${theme}, ${assets.problems.length} problem(s).`,
+        `  assets: ${assets.checked} file(s)${named}, ${assets.problems.length} problem(s).`,
       );
     }
   }

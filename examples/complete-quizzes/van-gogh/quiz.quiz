@@ -113,7 +113,7 @@ grading => normalized
 also-accept => Saint-Rémy | Saint Remy | Saint-Rémy de Provence | Saint Paul de Mausole | the asylum
 explain => Saint-Rémy-de-Provence, June 1889. He painted the view before sunrise. The village below came from memory.
 hint => It is a town in Provence, and he was in an asylum there.
-color-scheme => night
+mood => night
 steps => media | fade | question | hints
 
 ### Which museum keeps The Starry Night?

@@ -9,11 +9,11 @@
  * carries the quiz, which is the quiz file's own folder in every example.
  */
 
-import { readFile, stat } from "node:fs/promises";
+import { stat } from "node:fs/promises";
 import { dirname, isAbsolute, join, relative } from "node:path";
 import { QuestionType, type QuestionModel } from "../core/model/question";
 import type { QuizModel } from "../core/model/quiz";
-import { parseThemeSettings } from "../core/quiz/theme";
+import { checkThemeFiles } from "./themeCheck";
 import {
   MediaKind,
   mediaForConfig,
@@ -125,7 +125,7 @@ function inlinePaths(question: QuestionModel): readonly string[] {
   return paths;
 }
 
-function themeRoot(quiz: QuizModel): string {
+export function themeRoot(quiz: QuizModel): string {
   const configured = quiz.meta.config["subFolderTheme"];
   const root =
     typeof configured === "string" && configured.trim().length > 0
@@ -137,6 +137,7 @@ function themeRoot(quiz: QuizModel): string {
 export async function checkAssets(
   quiz: QuizModel,
   quizFile: string,
+  options: { readonly theme?: boolean } = {},
 ): Promise<AssetReport> {
   const base = dirname(quizFile);
   const media = mediaOptionsFrom(quiz.meta.config);
@@ -231,33 +232,13 @@ export async function checkAssets(
     await check(quiz.meta.image, "quiz header");
   }
 
-  const theme = quiz.meta.theme?.trim() ?? "";
+  const theme = options.theme === false ? "" : (quiz.meta.theme?.trim() ?? "");
   let themeLabel: string | null = null;
-  if (theme.length > 0 && /\.css(?:[?#].*)?$/i.test(theme)) {
-    await check(theme, "theme");
-  } else if (theme.length > 0) {
-    const folder = theme.includes("/") ? theme : `${themeRoot(quiz)}${theme}/`;
-    const themeDir = join(base, folder);
-    const settingsFile = join(themeDir, "theme.trivia-theme");
-    if (await isFile(settingsFile)) {
-      const settings = parseThemeSettings(await readFile(settingsFile, "utf8"));
-      themeLabel = settings.label;
-      for (const issue of settings.issues) {
-        problems.push({ where: "theme", message: issue });
-      }
-      const local = (path: string): string =>
-        join(folder, withoutQuery(path).trim());
-      if (settings.stylesheet.trim().length > 0) {
-        await check(local(settings.stylesheet), "theme");
-      }
-      for (const font of settings.fonts) {
-        await check(local(font.file), "theme");
-      }
-      for (const background of settings.backgrounds) {
-        await check(local(background), "theme");
-      }
-    } else {
-      await check(join(folder, "style.css"), "theme");
+  if (theme.length > 0) {
+    const report = await checkThemeFiles(quizFile, theme, themeRoot(quiz));
+    themeLabel = report.label;
+    for (const problem of report.problems) {
+      if (problem.warning !== true) problems.push({ where: "theme", message: problem.message });
     }
   }
 
