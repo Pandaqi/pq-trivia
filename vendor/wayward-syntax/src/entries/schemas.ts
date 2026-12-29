@@ -4,7 +4,7 @@ import { lore } from "../modules/schemas/make/lore.ts";
 import { cover, printconfig } from "../modules/schemas/make/print.ts";
 import { mix, song, tune } from "../modules/schemas/make/sound.ts";
 import { font, markdown, material, voice, wordlist } from "../modules/schemas/make/text.ts";
-import { theme } from "../modules/schemas/make/theme.ts";
+import { themeSchema } from "../modules/theme/schema.ts";
 import { escape } from "../modules/schemas/play/escape.ts";
 import { gamebuddy } from "../modules/schemas/play/gamebuddy.ts";
 import { puzzle } from "../modules/schemas/play/puzzle.ts";
@@ -16,7 +16,7 @@ import { worksheet } from "../modules/schemas/play/worksheet.ts";
 
 export const schemas: Schema[] = [
   quiz, escape, worksheet, puzzle, bingo, wordpuzzle, gamebuddy, widm, ruletree,
-  printconfig, cover, theme, lore, material, voice, font, tune, song, mix, markdown, wordlist,
+  printconfig, cover, themeSchema(), lore, material, voice, font, tune, song, mix, markdown, wordlist,
 ];
 
 export const schemaFor = (path: string): Schema | undefined =>

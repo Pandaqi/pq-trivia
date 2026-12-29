@@ -20,6 +20,17 @@ write(tree, schema);
 | `reference`, `jsonSchema` | Generated from a schema |
 | `refs`, `fences` | Included files and blocks of other tools |
 
+## Themes
+
+```ts
+import { resolveTheme, toCss } from "@thewaywardmelody/wayward-syntax/theme";
+
+const theme = resolveTheme([baseText, themeText], { look, display: "dark", mood: "night", folders: ["../base", "."] });
+toCss(theme, (path) => `/themes/forest/${path}`);
+```
+
+`theme` is plain data with every shared colour, font and shape filled in, plus `problems`. The design: [themes](../plan/specs/syntax/themes.md). Two opposite themes on one small map: `bun examples/themes/map/build.ts` writes `examples/themes/map/preview.html`.
+
 The rules: [grammar](../plan/specs/syntax/grammar.md), [questions](../plan/specs/syntax/questions.md), [tools](../plan/specs/syntax/tools.md). One example per tool is in `examples/`.
 
 `bun test` and `bun run check`.

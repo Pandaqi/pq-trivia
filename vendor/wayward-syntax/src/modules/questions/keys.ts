@@ -1,16 +1,14 @@
 // @ts-nocheck
-import type { Key, Keys, Kind } from "../../core/types.ts";
+import { keys } from "../../core/keys.ts";
+import type { Keys } from "../../core/types.ts";
+
+export { keys };
 
 export const TYPES = [
   "open", "choice", "multiple", "list", "sort", "rank", "match", "cloze", "matrix",
   "classification", "parts", "range", "estimate", "diagram", "hotspot", "odd-one-out",
   "section", "start", "end", "custom",
 ];
-
-export const keys = (is: Kind, names: string, help: string, extra: Partial<Key> = {}): Keys =>
-  Object.fromEntries(
-    names.split(" ").map((name) => [name, { is, help: help.replace("*", name.replace(/-/g, " ")), ...extra }]),
-  );
 
 export const QUESTION_KEYS: Keys = {
   type: { is: "choice", help: "What kind of question this is", choices: TYPES, forAll: true },

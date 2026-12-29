@@ -113,3 +113,8 @@ export function closest(raw: string, known: string[]): string | undefined {
     .sort((a, b) => a[0] - b[0]);
   return scored[0] && scored[0][0] <= Math.max(2, raw.length / 3) ? scored[0][1] : undefined;
 }
+
+export const keys = (is: Key["is"], names: string, help: string, extra: Partial<Key> = {}): Keys =>
+  Object.fromEntries(
+    names.split(" ").map((name) => [name, { is, help: help.replace("*", name.replace(/-/g, " ")), ...extra }]),
+  );

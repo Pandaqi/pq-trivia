@@ -9,6 +9,7 @@
     ".": "./src/entries/core.ts",
     "./engine": "./src/entries/engine.ts",
     "./schemas": "./src/entries/schemas.ts",
+    "./theme": "./src/entries/theme.ts",
     "./quiz": "./src/modules/schemas/play/quiz.ts"
   },
   "files": ["src"],

@@ -1,6 +1,6 @@
 // @ts-nocheck
 import type { Keys, Part, Schema } from "../../core/types.ts";
-import { keys } from "../questions/keys.ts";
+import { keys } from "../../core/keys.ts";
 
 export const HEAD: Keys = {
   ...keys("text", "id maker summary grade age seed theme ai series", "The * of the work"),
