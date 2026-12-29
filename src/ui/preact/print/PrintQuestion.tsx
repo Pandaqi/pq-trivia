@@ -7,6 +7,7 @@ import type { JSX } from "preact";
 import { parseInline } from "../../../core/format/inline";
 import { numberPrefix } from "../../../core/format/numbering";
 import { answerRefs } from "../../../core/model/answers";
+import { shownQuestion } from "../../../core/values/answerView";
 import {
   isOpenType,
   QuestionType,
@@ -24,7 +25,7 @@ import { pluralKey } from "../../../core/values/marks";
 import { PrintOptions, valueNodes } from "./PrintOptions";
 
 export function PrintQuestion({
-  question,
+  question: authored,
   index,
   total,
   state,
@@ -52,6 +53,10 @@ export function PrintQuestion({
   readonly numbers?: boolean;
 }): JSX.Element {
   const t = useT();
+  const front = face === "front";
+  const back = face === "back";
+  const reveal = back || (face === null && showAnswers);
+  const question = shownQuestion(authored, reveal);
   const [title = "", ...body] = question.text.map((value) => value.text);
   const refs = answerRefs(question);
   const hints = question.hints.slice(0, state.hints[question.id] ?? 0);
@@ -68,9 +73,6 @@ export function PrintQuestion({
   const typed = isOpenType(question.type);
   const hasMedia = question.media.length > 0;
   const split = hasMedia || hasOptions;
-  const front = face === "front";
-  const back = face === "back";
-  const reveal = back || (face === null && showAnswers);
   const hint = typeHintOf(question);
   // The answer side and an answers-only sheet do not need the rule again.
   const hintText =

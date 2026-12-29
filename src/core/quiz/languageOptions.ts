@@ -240,6 +240,9 @@ export function planOptionsFrom(
       ? { poolSize: config.pool }
       : {}),
     ...(config.balanceDifficulty === true ? { balanceDifficulty: true } : {}),
+    ...(config.questionLimit !== undefined && config.questionLimit > 0
+      ? { questionLimit: config.questionLimit }
+      : {}),
     ...(config.roundTimer !== undefined && config.roundTimer > 0
       ? { roundTimerMs: config.roundTimer }
       : {}),

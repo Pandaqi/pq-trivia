@@ -7,6 +7,7 @@
  */
 
 import { inView } from "../values/qval";
+import { shownQuestion } from "../values/answerView";
 import { parseInline, type InlineNode } from "../format/inline";
 import { numberPrefix } from "../format/numbering";
 import type { QuestionPart } from "../model/parts";
@@ -243,14 +244,15 @@ export function questionScreen(
   mediaOptions: MediaOptions = {},
 ): QuestionViewModel {
   const { index, total, progress } = view;
-  const titleValue = question.text[0];
-  const title = titleValue?.text ?? "";
-  const bodyValues = question.text.slice(1);
   const revealed = state.revealed.includes(question.id);
   const showAnswers = state.mode === PlayMode.Answers || revealed;
+  const shown = shownQuestion(question, showAnswers);
+  const titleValue = shown.text[0];
+  const title = titleValue?.text ?? "";
+  const bodyValues = shown.text.slice(1);
   const formatText = question.formatText;
   const answers = buildAnswers(
-    question,
+    shown,
     showAnswers,
     mediaOptions,
     state.mediaPlays[question.id] ?? 0,
@@ -264,8 +266,8 @@ export function questionScreen(
 
   const typeHint = typeHintOf(question);
   const hintCount = state.hints[question.id] ?? 0;
-  const hints = question.hints.slice(0, hintCount);
-  const declaredMedia = question.media.filter((item) => inView(item.mask, showAnswers)).map((item) =>
+  const hints = shown.hints.slice(0, hintCount);
+  const declaredMedia = shown.media.map((item) =>
     toMediaViewModel(
       item,
       question.alt,

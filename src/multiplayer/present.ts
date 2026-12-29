@@ -4,9 +4,9 @@
  * One allowlist, in one place. If a field is not here, the player never gets it.
  */
 
-import { inView } from "../core/values/qval";
 import { countBlanks, parseInline } from "../core/format/inline";
 import { answerRefs } from "../core/model/answers";
+import { shownQuestion } from "../core/values/answerView";
 import { questionMaxScore, type QuestionModel } from "../core/model/question";
 import type { QuizPlan } from "../core/plan/plan";
 import { ResponseKind, type Response } from "../core/session/responses";
@@ -52,16 +52,17 @@ export function liveQuestion(
     secret: null,
   },
 ): LiveQuestion {
-  const refs = answerRefs(question);
+  const asked = shownQuestion(question, false);
+  const refs = answerRefs(asked);
   return {
     id: question.id,
     index,
     total,
     type: question.type,
-    title: question.text[0]?.text ?? "",
-    body: question.text.slice(1).map((value) => value.text),
+    title: asked.text[0]?.text ?? "",
+    body: asked.text.slice(1).map((value) => value.text),
     answers: refs.map((ref) => ({ id: ref.id, text: ref.value.text })),
-    media: question.media.filter((item) => inView(item.mask, false)).map((descriptor) => ({
+    media: asked.media.map((descriptor) => ({
       path: descriptor.path,
       kind: descriptor.kind,
       alt: descriptor.options["alt"] ?? null,
@@ -70,7 +71,7 @@ export function liveQuestion(
     points: question.score,
     timerMs: question.timerMs,
     deadline,
-    blanks: question.text.reduce(
+    blanks: asked.text.reduce(
       (count, value) => count + countBlanks(parseInline(value.text).nodes),
       0,
     ),

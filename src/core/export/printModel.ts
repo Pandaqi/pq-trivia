@@ -8,7 +8,7 @@
 import { numberPrefix } from "../format/numbering";
 import type { QuizMeta } from "../model/quiz";
 import { QuestionType, type QuestionModel } from "../model/question";
-import { orderedAnswerRefs, sortStartRefs } from "../values/answerView";
+import { orderedAnswerRefs, shownQuestion, sortStartRefs } from "../values/answerView";
 import type { QuizPlan } from "../plan/plan";
 import {
   answerKeyOf,
@@ -89,20 +89,21 @@ function questionFor(
 ): PrintQuestion {
   const showCorrect =
     options.variant === "answers" || options.variant === "grade";
+  const shown = shownQuestion(question, showCorrect);
   // Same order as the screen. Sort and rank start shuffled on paper too, unless
   // the sheet is the answer key.
   const sorted =
     question.type === QuestionType.Sort || question.type === QuestionType.Rank;
   const refs =
     sorted && !showCorrect
-      ? sortStartRefs(question)
-      : orderedAnswerRefs(question);
+      ? sortStartRefs(shown)
+      : orderedAnswerRefs(shown);
   const correct = new Set(
     question.correct.map((value) => answerKeyOf(value.text)),
   );
   const parts = Math.max(question.correct.length, 1);
   const perAnswer = Math.round((question.score / parts) * 10) / 10;
-  const [title = "", ...body] = question.text.map((value) => value.text);
+  const [title = "", ...body] = shown.text.map((value) => value.text);
   return {
     index,
     id: question.id,
@@ -117,7 +118,7 @@ function questionFor(
           ? perAnswer
           : null,
     })),
-    media: orderedMedia(question, question.media)
+    media: orderedMedia(question, shown.media)
       .map((descriptor) => mediaForConfig(descriptor, options.media ?? {}))
       .filter((descriptor) => descriptor.kind !== MediaKind.File)
       .map((descriptor) => ({
@@ -126,7 +127,7 @@ function questionFor(
       })),
     hints:
       options.includeHints === true
-        ? question.hints.map((value) => value.text)
+        ? shown.hints.map((value) => value.text)
         : [],
     explanation:
       options.includeExplanations === true || showCorrect

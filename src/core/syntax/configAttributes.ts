@@ -145,6 +145,7 @@ export const CONFIG_HEADER_ROWS: readonly ConfigHeaderRow[] = [
   // Drawing and balancing a round.
   row("pool", "pool", ConfigValueKind.Number),
   row("balance-difficulty", "balanceDifficulty", ConfigValueKind.Boolean),
+  row("question-limit", "questionLimit", ConfigValueKind.Number),
 
   // Points.
   row("scoring-preset", "scoringPreset", ConfigValueKind.Text),

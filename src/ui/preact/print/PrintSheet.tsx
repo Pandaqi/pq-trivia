@@ -12,6 +12,7 @@ import type { ComponentChildren } from "preact";
 import type { Quiz } from "../../../core/session/quiz";
 import { PlayMode } from "../../../core/session/session";
 import type { QuestionModel } from "../../../core/model/question";
+import { shownQuestion } from "../../../core/values/answerView";
 import { numberPrefix } from "../../../core/format/numbering";
 import { roundAccent, roundAccentInk } from "../components/roundAccent";
 import { PrintForm, type FormRound } from "./PrintForm";
@@ -135,6 +136,8 @@ export function PrintSheet({
   const showAnswers =
     variant === "answers" ||
     (variant === "auto" && state.mode === PlayMode.Answers);
+  const asked = questions.map((item) => shownQuestion(item, false));
+  const answered = questions.map((item) => shownQuestion(item, true));
   const indexOf = (question: QuestionModel): number =>
     questions.indexOf(question);
   const numbers = quiz.config.questionNumbers !== false;
@@ -194,7 +197,7 @@ export function PrintSheet({
       <>
         <Cover quiz={quiz} questions={questions} rounds={plan.rounds.length} />
         <PrintMedia
-          questions={questions}
+          questions={asked}
           roundName={roundName}
           media={quiz.config}
         />
@@ -235,7 +238,7 @@ export function PrintSheet({
     const paper =
       variant === "form" ? (
         <PrintForm
-          questions={questions}
+          questions={asked}
           rounds={rounds}
           compact={options.formStyle === "compact"}
           roundPageBreak={options.roundPageBreak === true}
@@ -243,7 +246,7 @@ export function PrintSheet({
         />
       ) : (
         <PrintGrade
-          questions={questions}
+          questions={answered}
           rounds={rounds}
           compact={options.formStyle === "compact"}
           roundPageBreak={options.roundPageBreak === true}

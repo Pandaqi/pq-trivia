@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.4.0
+
+- Paper respects `?` and `!`: question sheets, forms, media sheets, answer sheets, the printable HTML and phones. Questions, answers, pictures and hints.
+- A long question heading shrinks with its column and the window, so the answers stay in view.
+- `question-limit`: stop after that many questions.
+
 ## 5.3.1
 
 `?` and `!` work again on pictures, clips and comments.

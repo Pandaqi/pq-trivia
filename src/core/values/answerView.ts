@@ -22,6 +22,7 @@ import {
   parseMediaDescriptor,
   type MediaOptions,
 } from "./media";
+import { inView, type ValueMask } from "./qval";
 import { toMediaViewModel, type MediaViewModel } from "./mediaView";
 
 export interface AnswerViewModel {
@@ -47,6 +48,20 @@ export function inlineValue(
   return formatText && !value.keepAsIs
     ? parseInline(value.text).nodes
     : [{ kind: InlineKind.Text, text: value.text }];
+}
+
+/** A question as one side of the card shows it: `?` before the answer, `!` after. */
+export function shownQuestion(question: QuestionModel, showAnswers: boolean): QuestionModel {
+  const shown = (value: { readonly mask?: ValueMask }) => inView(value.mask, showAnswers);
+  const kept = question.answers.map(shown);
+  return {
+    ...question,
+    text: question.text.filter(shown),
+    media: question.media.filter(shown),
+    hints: question.hints.filter(shown),
+    answers: question.answers.filter((_, index) => kept[index]),
+    feedback: question.feedback.filter((_, index) => kept[index] !== false),
+  };
 }
 
 /**

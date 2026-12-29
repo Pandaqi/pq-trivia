@@ -5,6 +5,7 @@
  * options gives the same plan everywhere.
  */
 
+import { limitQuestions } from "./limit";
 import type { QuizModel } from "../model/quiz";
 import type { RoundModel } from "../model/round";
 import {
@@ -82,6 +83,8 @@ export interface PlanOptions {
   readonly balanceDifficulty?: boolean;
   /** One timer for every round that names no `RoundTimer`. Milliseconds. */
   readonly roundTimerMs?: number | null;
+  /** Stop the quiz after this many played questions. */
+  readonly questionLimit?: number | null;
 }
 
 function questionValues(question: QuestionModel, key: string): string[] {
@@ -314,7 +317,8 @@ export function planQuiz(quiz: QuizModel, options: PlanOptions = {}): QuizPlan {
     questions.push(...items);
   }
 
-  const maxScore = questions.reduce(
+  const limited = limitQuestions(questions, plannedRounds, options.questionLimit);
+  const maxScore = limited.questions.reduce(
     (total, question) => total + questionMaxScore(question),
     0,
   );
@@ -323,11 +327,11 @@ export function planQuiz(quiz: QuizModel, options: PlanOptions = {}): QuizPlan {
     seed,
     seedExplicit: authoredSeed.length > 0,
     buttons: quiz.start?.buttons ?? [],
-    questions,
-    rounds: plannedRounds,
+    questions: limited.questions,
+    rounds: limited.rounds,
     maxScore,
     // Sections are pages, not questions. Counts follow V2.
-    total: questions.filter(
+    total: limited.questions.filter(
       (question) => question.type !== QuestionType.Section,
     ).length,
     diagnostics,

@@ -12,6 +12,11 @@
   font-size: calc(1.15rem * var(--pq-text-scale, 1));
 }
 
+/* Large print is asked for: a heading stays large and the page scrolls. */
+.pq-screen-question .pq-title {
+  font-size: calc(var(--pq-title-size) * var(--pq-text-scale, 1));
+}
+
 .pq-meta-strip {
   font-size: calc(clamp(0.85rem, 1.2vw, 1rem) * var(--pq-text-scale, 1));
 }

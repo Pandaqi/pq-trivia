@@ -67,6 +67,7 @@ export class QuizElement extends HTMLElement {
       "seed",
       "shuffle-questions",
       "shuffle-rounds",
+      "question-limit",
       "theme-upload",
       "auto-discover",
     ];
@@ -149,6 +150,9 @@ export class QuizElement extends HTMLElement {
       seed: text("seed") ?? "",
       shuffleQuestions: truthy(text("shuffle-questions")),
       shuffleRounds: truthy(text("shuffle-rounds")),
+      ...(Number(text("question-limit")) > 0
+        ? { questionLimit: Number(text("question-limit")) }
+        : {}),
       ...(this.hasAttribute("theme-upload")
         ? { themeUpload: truthy(text("theme-upload")) }
         : {}),
