@@ -57,7 +57,7 @@
   --pq-r-sm: var(--theme-corner, calc(var(--neutral-corner) * 0.6));
   --pq-r-md: var(--theme-corner, var(--neutral-corner));
   --pq-r-organic: var(--theme-corner, calc(var(--neutral-corner) * 1.4));
-  --pq-r-pill: 999rem;
+  --pq-r-pill: var(--neutral-button-corner);
   --pq-line-w: var(--theme-line-width, var(--neutral-line-width));
   --pq-border: var(--pq-line-w) solid var(--pq-line);
   --pq-border-strong: 1.5px solid var(--pq-line-strong);

@@ -32,6 +32,9 @@
   --neutral-heading-weight: 700;
   --neutral-shadow-small: 0 1px 3px light-dark(rgb(74 58 30 / 0.14), rgb(0 0 0 / 0.4));
   --neutral-shadow: 0 8px 24px -14px light-dark(rgb(74 58 30 / 0.5), rgb(0 0 0 / 0.7));
+  --neutral-button-corner: 999rem;
+  --neutral-button-line-width: 2px;
+  --neutral-button-drop: 0 2px 0;
 }
 :where([data-pq-display="high-contrast"], [data-pq-contrast="high"]) {
   color-scheme: light;

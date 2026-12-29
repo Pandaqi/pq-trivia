@@ -37,6 +37,9 @@ export function neutralCss(text: string): string {
     ["heading-weight", "700"],
     ["shadow-small", "0 1px 3px light-dark(rgb(74 58 30 / 0.14), rgb(0 0 0 / 0.4))"],
     ["shadow", "0 8px 24px -14px light-dark(rgb(74 58 30 / 0.5), rgb(0 0 0 / 0.7))"],
+    ["button-corner", "999rem"],
+    ["button-line-width", "2px"],
+    ["button-drop", "0 2px 0"],
   ];
   const high = neutralTheme(text, "high-contrast");
   const strong: [string, string][] = [...colours(high), ["line-soft", high.colors.line!], ["line-width", "2px"], ["shadow-small", "none"], ["shadow", "none"]];

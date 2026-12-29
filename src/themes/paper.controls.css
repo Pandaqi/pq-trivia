@@ -92,11 +92,11 @@
 
 /* The one loud button. It takes the round's colour. */
 .pq-primary {
-  border: calc(var(--pq-line-w) * 2) solid var(--pq-strip);
+  border: var(--neutral-button-line-width) solid var(--pq-strip);
   background: var(--pq-accent);
   color: var(--pq-accent-ink);
   font-weight: 700;
-  box-shadow: 0 2px 0 var(--pq-strip);
+  box-shadow: var(--neutral-button-drop) var(--pq-strip);
 
   &:hover:not(:disabled) {
     background: color-mix(in srgb, var(--pq-accent) 84%, black);

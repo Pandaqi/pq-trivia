@@ -40,3 +40,11 @@ describe("a quiz without a theme wears the neutral theme", () => {
     expect(css).not.toContain("rotate(-0.35deg)");
   });
 });
+
+describe("the neutral buttons", () => {
+  test("come from the core: pill, dark edge and drop", async () => {
+    const css = (await read("src/themes/paper.base.css")) + (await read("src/themes/paper.controls.css"));
+    for (const name of ["corner", "line-width", "drop"])
+      expect(css).toContain(`var(--neutral-button-${name})`);
+  });
+});
