@@ -44,9 +44,7 @@ export interface MountOptions {
    * renames the tab or relabels the page is changing someone else's site.
    */
   readonly keepHead?: boolean;
-  /** The fit when nothing else says one. */
   readonly defaultFit?: Fit;
-  /** Off when the caller puts the theme of `config.theme` on itself. */
   readonly ownTheme?: boolean;
 }
 

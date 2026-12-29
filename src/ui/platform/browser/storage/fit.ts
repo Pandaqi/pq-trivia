@@ -1,8 +1,3 @@
-/**
- * How the player fits the page. The page wins, then the reader's saved choice,
- * then the quiz (`fit => window`), then the default of who mounts it.
- */
-
 import type { Fit, QuizConfig } from "../../../../core/quiz/types";
 
 const STORAGE_KEY = "pq-fit";
@@ -12,7 +7,6 @@ export function isFit(value: string): value is Fit {
   return FITS.has(value);
 }
 
-/** A choice made in the settings panel. Survives a reload. */
 export function setStoredFit(fit: Fit): void {
   try {
     if (typeof localStorage === "undefined") {
@@ -20,7 +14,6 @@ export function setStoredFit(fit: Fit): void {
     }
     localStorage.setItem(STORAGE_KEY, fit);
   } catch {
-    // Private mode, quota, a locked-down browser. The screen still changed.
   }
 }
 

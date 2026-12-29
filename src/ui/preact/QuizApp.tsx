@@ -147,7 +147,6 @@ export function QuizApp({
    * the player sits inside another app that owns the caret.
    */
   readonly focusScreens?: boolean | undefined;
-  /** The fit when neither the page, the reader nor the quiz says one. */
   readonly defaultFit?: Fit | undefined;
 }): JSX.Element {
   const [snapshot, setSnapshot] = useState(() => ({

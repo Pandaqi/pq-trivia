@@ -420,7 +420,6 @@
   box-sizing: border-box;
 }
 
-/* A quiz that is alone on its page leaves no margin that would scroll it. */
 :where(
   body:not(:has(> :not(pq-trivia, .pq-host, .pq-print-only, script, style, link))):has(.pq-quiz)
 ) {
@@ -564,8 +563,6 @@
   font-size: var(--pq-text-md);
 }
 
-/* `fit` says who scrolls. In `window` and `box` the screen does, inside the
- * quiz. In `grow` only the page does, and the slide is a sheet on the desk. */
 .pq-quiz[data-fit="window"] {
   height: 100vh;
   height: 100dvh;
