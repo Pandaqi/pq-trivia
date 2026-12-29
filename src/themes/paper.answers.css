@@ -53,7 +53,7 @@
   &:not(.pq-answer-static):hover {
     border-color: var(--pq-line-strong);
     box-shadow: var(--pq-shadow-2);
-    transform: translateY(-1px) rotate(-0.35deg);
+    transform: translateY(-1px);
   }
 
   &:focus-visible {
@@ -429,7 +429,7 @@
     display: block;
     width: 3rem;
     margin: 0 auto 0.6rem;
-    border-top: 2px dotted var(--pq-fern);
+    border-top: 2px solid var(--pq-fern);
   }
 }
 

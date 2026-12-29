@@ -314,12 +314,15 @@ const IIFE_ENTRIES: Readonly<Record<string, string>> = {
   qr: "pq-qr.min.js",
 };
 
+const NEUTRAL = "../../vendor/wayward-syntax/src/modules/theme/neutral";
+
 /**
  * Themes built from parts. Sources stay small and readable; hosts link one file.
  */
 const THEME_PARTS: Readonly<Record<string, readonly string[]>> = {
   "paper.css": [
-    "fonts.css",
+    `${NEUTRAL}/neutral-font.css`,
+    `${NEUTRAL}/neutral.css`,
     "paper.base.css",
     "paper.answers.css",
     "paper.controls.css",
@@ -397,7 +400,13 @@ async function copyThemes(): Promise<void> {
   if (at >= 0) {
     const open = baseCss.indexOf("{", at);
     const end = closingBrace(baseCss, open);
-    const palette = baseCss.slice(at, end + 1).replace(marker, ":root");
+    const core = await readFile(join(themeDir, NEUTRAL, "neutral.css"), "utf8");
+    const from = core.indexOf(`:where(${marker}`);
+    const strong = core.slice(from, closingBrace(core, core.indexOf("{", from)) + 1);
+    const palette = [
+      strong.replace(/^[^{]*/, ":root "),
+      baseCss.slice(at, end + 1).replace(marker, ":root"),
+    ].join("\n\n");
     const extras = await readFile(join(themeDir, "high-contrast.css"), "utf8");
     await Bun.write(
       join(outThemes, "high-contrast.css"),
@@ -415,7 +424,7 @@ async function copyThemes(): Promise<void> {
   // its licence is not a font you can ship.
   await Bun.write(
     join(outThemes, "Figtree-OFL.txt"),
-    Bun.file(join(themeDir, "fonts", "Figtree-OFL.txt")),
+    Bun.file(join(themeDir, NEUTRAL, "Figtree-OFL.txt")),
   );
 }
 

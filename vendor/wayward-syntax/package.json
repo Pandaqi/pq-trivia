@@ -12,6 +12,9 @@
     "./schemas": "./src/entries/schemas.ts",
     "./theme": "./src/entries/theme.ts",
     "./theme/web": "./src/entries/theme-web.ts",
+    "./theme/neutral": "./src/modules/theme/neutral/neutral.theme",
+    "./theme/neutral.css": "./src/modules/theme/neutral/neutral.css",
+    "./theme/neutral-font.css": "./src/modules/theme/neutral/neutral-font.css",
     "./quiz": "./src/modules/schemas/play/quiz.ts"
   },
   "files": ["src"],

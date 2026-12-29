@@ -647,7 +647,7 @@
   min-width: 3.5em;
   height: 1em;
   font-size: min(1em, 1.5rem);
-  border-bottom: 2px dotted currentColor;
+  border-bottom: 1px solid currentColor;
   vertical-align: baseline;
 }
 

@@ -14,7 +14,8 @@
  * `PQTrivia.registerTrystero(module)` before opening a room.
  */
 
-import fonts from "../themes/fonts.css" with { type: "text" };
+import neutral from "@thewaywardmelody/wayward-syntax/theme/neutral.css" with { type: "text" };
+import fonts from "@thewaywardmelody/wayward-syntax/theme/neutral-font.css" with { type: "text" };
 import paperBase from "../themes/paper.base.css" with { type: "text" };
 import paperAnswers from "../themes/paper.answers.css" with { type: "text" };
 import paperControls from "../themes/paper.controls.css" with { type: "text" };
@@ -65,6 +66,7 @@ import { defineQuizElement } from "../ui/dom/quizElement";
 
 const PAPER = [
   fonts,
+  neutral,
   paperBase,
   paperAnswers,
   paperControls,
