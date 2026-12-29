@@ -16,7 +16,7 @@ import {
   wearAttributes,
   wearCss,
   type Url,
-} from "./wear";
+} from "@thewaywardmelody/wayward-syntax/theme/web";
 
 export interface Dressed {
   readonly label: string;
@@ -141,8 +141,8 @@ export function dressTheme(
   const css = [faces];
   if (rule !== "") css.push(`${selector}[data-themed]{${rule}}`);
   if (paint !== "") css.push(`${on}{${PAINTED}${paint}}`);
-  const feel = feelOf(base, source.texts);
-  css.push(wearCss(base, wearer(selector), url, feel), slideCss(selector));
+  const feel = feelOf(base);
+  css.push(wearCss(base, wearer(selector), url), slideCss(selector));
   const printed = resolveQuiz(source, "print");
   if (paint !== "")
     css.push(`@media print{${on}{${lines(colourMap(printed, printed, url))}}}`);

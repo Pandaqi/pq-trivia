@@ -156,6 +156,14 @@ function looksOf(schema: Schema, { take, place }: Tools, mood: string, world: Pa
   return { look, written };
 }
 
+function misplaced(written: Entries, look: Look, problems: Found[]) {
+  for (const [key, { line, source }] of Object.entries(written)) {
+    if (!look.things?.[key]) continue;
+    for (const one of problems.filter((p) => p.line === line && p.source === source))
+      one.fix = `Write ### ${key} under ## ${look.tool}, then look => ${written[key]!.value}`;
+  }
+}
+
 const WORDED: Record<string, string> = { celebrate: "none confetti glow" };
 
 function feelOf(written: Entries, { place }: Tools, problems: Found[]) {
@@ -207,9 +215,11 @@ export function resolveTheme(texts: string[], options: Options = {}): Theme {
   const shape = shared("shape");
   const icons = files(shared("icons"));
   const sound = files(shared("sound"));
-  const feel = feelOf(shared("feel"), tools, problems);
+  const moves = shared("feel");
+  const feel = feelOf(moves, tools, problems);
   const { css, code, ...settings } = look ? flat(take(look.tool, schema.parts[look.tool]!.keys)) : ({} as Record<string, string>);
   const things = thingsOf(look, schema, tools);
+  if (look) misplaced(sections[look.tool] ?? {}, look, problems);
   const filesOf = (from: Entries) => {
     const picked = Object.entries(from).filter(([key]) => key === "css" || key === "code");
     return map(Object.fromEntries(picked), (entry) => place(entry));
@@ -242,6 +252,7 @@ export function resolveTheme(texts: string[], options: Options = {}): Theme {
       ...(style ? ["headings"] : []),
       ...(Object.keys(given).length ? ["colors"] : []),
       ...Object.keys(written).map((key) => `fonts.${key}`),
+      ...Object.keys(moves).map((key) => `feel.${key}`),
       ...Object.keys(made).filter((key) => key in shape || (printing && key === "shadow")).map((key) => `shape.${key}`),
     ],
     problems: [...unique.values()],

@@ -1,8 +1,7 @@
-import {
-  toCss,
-  type Theme,
-  type ThingName,
-} from "@thewaywardmelody/wayward-syntax/theme";
+// @ts-nocheck
+import { toCss } from "../css.ts";
+import type { Theme, ThingName } from "../types.ts";
+import { THINGS } from "../words.ts";
 
 export type Url = (path: string) => string;
 
@@ -14,19 +13,6 @@ export interface Wearer {
   readonly confetti: string;
   readonly base: string;
 }
-
-const THINGS: readonly ThingName[] = [
-  "title",
-  "panel",
-  "button",
-  "choice",
-  "field",
-  "picture",
-  "tip",
-  "label",
-  "bar",
-  "line",
-];
 
 const COLOURED = new RegExp(
   `^(${THINGS.join("|")})-(fill|ink|line|shadow|glow)$`,
@@ -178,22 +164,18 @@ export interface Feel {
   readonly celebrate: string;
 }
 
-export function feelOf(theme: Theme, texts: readonly string[]): Feel {
-  const said = (word: string) =>
-    texts.some((text) => new RegExp(`^${word}\\s*=>`, "m").test(text));
-  return {
-    reveal: said("reveal") ? (theme.feel["reveal"] ?? "none") : "",
-    celebrate: said("celebrate") ? (theme.feel["celebrate"] ?? "none") : "",
-  };
+export function feelOf(theme: Theme): Feel {
+  const said = (word: string) => (theme.written.includes(`feel.${word}`) ? (theme.feel[word] ?? "none") : "");
+  return { reveal: said("reveal"), celebrate: said("celebrate") };
 }
 
 export function wearCss(
   theme: Theme,
   wearer: Wearer,
   url: Url,
-  feel: Feel,
 ): string {
   const { root } = wearer;
+  const feel = feelOf(theme);
   const at = (thing: string) =>
     `${root}[data-themed] [data-thing="${thing}"][data-thing]`;
   const rules: string[] = [];

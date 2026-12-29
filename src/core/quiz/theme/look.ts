@@ -1,5 +1,5 @@
 import type { Look } from "@thewaywardmelody/wayward-syntax/theme";
-import type { Wearer } from "./wear";
+import type { Wearer } from "@thewaywardmelody/wayward-syntax/theme/web";
 
 export const QUIZ_LOOK: Look = {
   tool: "quiz",
