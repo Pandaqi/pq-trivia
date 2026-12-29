@@ -71,5 +71,7 @@ motion => calm
 reveal => fade
 
 ## escape
-lock => brass
 css => style.css
+
+### lock
+look => brass
