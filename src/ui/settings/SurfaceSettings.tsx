@@ -1,5 +1,3 @@
-/** Frame and progress bar, on or off. */
-
 import type { JSX } from "preact";
 import type { QuizConfig } from "../../core/quiz/types";
 import type { Quiz } from "../../core/session/quiz";

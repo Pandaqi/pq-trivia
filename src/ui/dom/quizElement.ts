@@ -25,7 +25,6 @@ function truthy(value: string | null): boolean {
   return value === "" || value === "true" || value === "1" || value === "yes";
 }
 
-/** `undefined` for a word that is neither yes nor no, such as `auto`. */
 function choice(value: string | null): boolean | undefined {
   if (value === null) return undefined;
   if (truthy(value)) return true;

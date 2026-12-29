@@ -168,11 +168,8 @@ export interface QuizConfig {
   readonly dateCreation?: number;
   readonly addMissingSectionScreens?: boolean;
   readonly hideSecretThemeMessage?: boolean;
-  /** No frame or background: the quiz sits on the page itself. Off by default. */
   readonly seamless?: boolean;
-  /** The progress bar a page draws along with the quiz. On unless false. */
   readonly progressBar?: boolean;
-  /** Set by the element when the page draws such a bar, so the switch shows. */
   readonly hasProgressBar?: boolean;
   /** Without a theme each round wears its own colour. On unless false. */
   readonly roundColors?: boolean;

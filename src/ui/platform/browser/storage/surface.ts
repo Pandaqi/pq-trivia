@@ -1,8 +1,3 @@
-/**
- * Seamless and the progress bar: the reader's saved choice, then what the page
- * or the quiz file says.
- */
-
 import type { QuizConfig } from "../../../../core/quiz/types";
 
 export enum SurfaceSwitch {
@@ -14,7 +9,6 @@ export function setStoredSwitch(name: SurfaceSwitch, on: boolean): void {
   try {
     localStorage.setItem(name, on ? "yes" : "no");
   } catch {
-    // Private mode, quota, a locked-down browser. The screen still changes.
   }
 }
 
@@ -35,7 +29,6 @@ export function progressBarOf(config: QuizConfig): boolean {
   return storedSwitch(SurfaceSwitch.ProgressBar) ?? config.progressBar ?? true;
 }
 
-/** The two marks on the player's box. Styles, here and on the page, read them. */
 export function surfaceMarks(config: QuizConfig) {
   return {
     "data-pq-seamless": seamlessOf(config) ? "true" : undefined,
