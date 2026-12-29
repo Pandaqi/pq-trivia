@@ -1,7 +1,7 @@
 /*
  * High contrast, the extra rules.
  *
- * The palette lives in paper.base.css under `:root[data-pq-mode="high-contrast"]`,
+ * The palette lives in paper.base.css under `[data-pq-display="high-contrast"]`,
  * so there is one set of colours. The build copies that block to the top of the
  * shipped file, which lets a plain page link this after paper.css and get the
  * whole look without a data attribute.

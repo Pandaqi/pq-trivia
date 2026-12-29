@@ -87,17 +87,18 @@
   --pq-max-slide: 56rem;
 }
 
-/* Colour mode as a switch. `auto` removes the attribute, so the OS decides. */
-:root[data-pq-mode="light"] {
+/* Display mode as a switch, on the player's own box. Without the attribute
+ * the device decides. */
+[data-pq-display="light"] {
   color-scheme: light;
 }
 
-:root[data-pq-mode="dark"] {
+[data-pq-display="dark"] {
   color-scheme: dark;
 }
 
 /* High contrast: black on white, thicker lines, no soft edges. */
-:root[data-pq-mode="high-contrast"] {
+[data-pq-display="high-contrast"] {
   color-scheme: light;
   --pq-ink: #000;
   --pq-muted: #1f1f1f;
@@ -121,6 +122,31 @@
   --pq-warn: #6b4300;
   --pq-shadow-1: none;
   --pq-shadow-2: none;
+  /* Said again, or they keep the colours they were made from. */
+  --pq-border: var(--pq-line-w) solid var(--pq-line);
+  --pq-border-strong: 1.5px solid var(--pq-line-strong);
+  --pq-rule-dot: var(--pq-line-w) dotted var(--pq-line-strong);
+  --pq-focus: 3px solid var(--pq-accent);
+  --pq-confetti-1: var(--pq-honey);
+  --pq-confetti-2: var(--pq-accent);
+  --pq-confetti-3: var(--pq-fern);
+  --pq-confetti-4: var(--pq-berry);
+  --pq-confetti-5: var(--pq-right);
+  color: var(--pq-ink);
+}
+
+/* The page asks for stillness. Everything holds where it is. */
+[data-pq-motion="still"],
+[data-pq-motion="still"] *,
+[data-pq-motion="still"] *::before,
+[data-pq-motion="still"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+[data-pq-motion="still"] :is(.pq-confetti, .pq-burst) {
+  display: none;
 }
 
 /* --- Theme audit -------------------------------------------------------

@@ -8,6 +8,11 @@
 
 import { describe } from "../../core/model/describe";
 import { isEncryptedQuiz } from "../../core/export/embedded";
+import {
+  HOST_NAMES,
+  hostSettings,
+  type HostSettings,
+} from "../../core/values/host";
 import type { LoadInput, ParseHook, QuizConfig } from "../../core/quiz/types";
 import { createQuiz, type Quiz } from "../../core/session/quiz";
 import { SessionStatus, type SessionState } from "../../core/session/session";
@@ -27,8 +32,17 @@ export interface PlaceOptions {
   readonly src?: string;
   /** Or the quiz itself. */
   readonly text?: string;
-  /** Language of the quiz and of the buttons around it. */
+  /**
+   * The page's language: the buttons, and the quiz itself when it has it.
+   * With `display`, `motion` and `sound`: what is passed wins, and the player
+   * shows no switch for it.
+   */
   readonly lang?: string;
+  readonly display?: HostSettings["display"];
+  readonly motion?: HostSettings["motion"];
+  readonly sound?: HostSettings["sound"];
+  /** Start where `place()` of an earlier mount left off. */
+  readonly place?: string;
   /** A theme folder or stylesheet. */
   readonly theme?: string;
   /** `test` hides answers until the end, `print` shows paper. */
@@ -50,8 +64,21 @@ export interface QuizEvents {
   error: { message: string };
 }
 
+/** The four settings as passed. `null`: not passed, the player decides. */
+export type Settings = { [Name in keyof HostSettings]-?: string | null };
+
+/** `undefined` leaves a setting as it is, `null` gives it back to the player. */
+export type SettingsChange = { [Name in keyof HostSettings]?: string | null };
+
 export interface Placed {
   readonly quiz: Quiz;
+  readonly settings: Settings;
+  /** Change settings in place: same question, same answers, same clock. */
+  update(change: SettingsChange): void;
+  /** Where the reader is, or `null` before the first question. */
+  place(): string | null;
+  /** Go back there, once the quiz has loaded. */
+  resume(place: string): void;
   on<Name extends keyof QuizEvents>(
     name: Name,
     listener: (detail: QuizEvents[Name]) => void,
@@ -91,6 +118,7 @@ function folderOf(path: string, from = "."): string | null {
 
 function configFor(options: PlaceOptions): QuizConfig {
   const { src, lang, theme, mode, config } = options;
+  const host = hostSettings(options, config?.host);
   // An explicit base wins; otherwise the quiz file's own folder is the base,
   // so nothing depends on how the host page happens to be addressed.
   const base =
@@ -101,10 +129,11 @@ function configFor(options: PlaceOptions): QuizConfig {
       : folderOf(config.url, "");
   return {
     answersKey: browserAnswerKey,
-    ...(lang === undefined ? {} : { languageDefault: lang, uiLanguage: lang }),
+    ...(lang === undefined ? {} : { languageDefault: lang }),
     ...(theme === undefined ? {} : { theme }),
     ...(mode === "test" ? { restricted: true } : {}),
     ...config,
+    host,
     ...(base === null ? {} : { url: base }),
   };
 }
@@ -165,7 +194,9 @@ async function headerTheme(quiz: Quiz): Promise<void> {
     const path = base.length === 0 ? folder : new URL(folder, base).href;
     setTheme(await loadTheme(resolveThemeFolder(path)));
   } catch (error) {
-    console.warn(`[pq-trivia] Theme ${folder} could not load: ${String(error)}`);
+    console.warn(
+      `[pq-trivia] Theme ${folder} could not load: ${String(error)}`,
+    );
   }
 }
 
@@ -208,6 +239,32 @@ export function mount(element: Element, options: PlaceOptions = {}): Placed {
         attempts: options.storageKey !== undefined,
       });
   const unwatch = watch(quiz, () => id, emit);
+  // The quiz language as the page left it. Another one is the reader's pick.
+  let followed: string | null = null;
+  let loaded = false;
+  let waiting = options.place;
+  const resume = (place: string): void => {
+    if (loaded) quiz.resumePlace(place);
+    else waiting = place;
+  };
+
+  const update = (change: SettingsChange): void => {
+    if (gone) return;
+    const passed = hostSettings(change, quiz.config.host);
+    const untouched = loaded && quiz.state.language === followed;
+    const results = quiz.state.showingResults;
+    quiz.configure({
+      host: passed,
+      ...(loaded || passed.lang === undefined
+        ? {}
+        : { languageDefault: passed.lang }),
+    });
+    const lang = change.lang;
+    if (untouched && lang && quiz.setLanguage(lang)) {
+      followed = quiz.state.language;
+      if (results) quiz.showResults();
+    }
+  };
 
   const load = async (): Promise<void> => {
     if (options.src === undefined && options.text === undefined) {
@@ -221,6 +278,9 @@ export function mount(element: Element, options: PlaceOptions = {}): Placed {
     }
     if (gone) return;
     await headerTheme(quiz);
+    loaded = true;
+    followed = quiz.state.language;
+    if (waiting !== undefined) resume(waiting);
     emit("ready", {});
   };
   // Starts after `mount` has returned, so a host can listen first.
@@ -230,6 +290,15 @@ export function mount(element: Element, options: PlaceOptions = {}): Placed {
 
   return {
     quiz,
+    get settings() {
+      const passed = quiz.config.host ?? {};
+      return Object.fromEntries(
+        HOST_NAMES.map((name) => [name, passed[name] ?? null]),
+      ) as Settings;
+    },
+    update,
+    place: () => quiz.place(),
+    resume,
     on(name, listener) {
       const set = listeners.get(name) ?? new Set();
       set.add(listener as (detail: never) => void);

@@ -111,15 +111,23 @@ function createRuntime(
     ready,
     images: settings.backgrounds.map((path) => resolve(path)),
     apply(root, key, scheme = null) {
+      // A theme brings its colours, the reader's display mode still decides.
+      const display = root
+        .closest?.("[data-pq-display]")
+        ?.getAttribute("data-pq-display");
+      const contrast = display === "high-contrast";
       for (const [name, value] of Object.entries(settings.tokens)) {
-        root.style.setProperty(name, value);
+        if (!contrast) root.style.setProperty(name, value);
       }
-      if (settings.colorScheme === null) {
+      if (display !== undefined && display !== null) {
+        root.style.removeProperty("color-scheme");
+      } else if (settings.colorScheme === null) {
         root.style.removeProperty("color-scheme");
       } else {
         root.style.setProperty("color-scheme", settings.colorScheme);
       }
-      const colors = scheme === null ? undefined : settings.schemes[scheme];
+      const colors =
+        scheme === null || contrast ? undefined : settings.schemes[scheme];
       for (const [name, value] of [
         ["--pq-scheme-light", colors?.light],
         ["--pq-scheme-dark", colors?.dark],

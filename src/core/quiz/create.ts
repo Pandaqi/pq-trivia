@@ -4,6 +4,7 @@
  * Same reducer, same events, no DOM. A headless frontend, a CLI or a test all
  * use this. The Preact player is one consumer of it.
  */
+import { placeOf, restoredState } from "../plan/place";
 import { systemClock } from "../values/clock";
 import { parseQuiz, type QuizModel } from "../model/quiz";
 import { planQuiz, type PlanOptions } from "../plan/plan";
@@ -422,6 +423,12 @@ export function createQuiz(options: CreateQuizOptions = {}): QuizApi {
       return source;
     },
     setLanguage,
+    place: () => placeOf(state, clock()),
+    resumePlace(place: string): boolean {
+      const next = restoredState(state, place, clock());
+      if (next !== null) apply(next);
+      return next !== null;
+    },
     currentScreen(): ScreenViewModel | null {
       return screenOf();
     },
@@ -438,11 +445,7 @@ export function createQuiz(options: CreateQuizOptions = {}): QuizApi {
       diagnostics.push(diagnostic);
       emitter.emit("diagnostic", { diagnostic });
       apply(
-        sessionReducer(
-          state,
-          { type: "load/failure", diagnostics },
-          clock(),
-        ),
+        sessionReducer(state, { type: "load/failure", diagnostics }, clock()),
       );
     },
     subscribe(listener): () => void {

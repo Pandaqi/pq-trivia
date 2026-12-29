@@ -1,19 +1,20 @@
 /** Pure helpers for `create.ts`: plan options, language defaults, switching. */
 
+import { carryAcrossLanguages } from "../plan/place";
 import { createRound } from "../model/round";
 import type { QuizModel } from "../model/quiz";
 import { OrderMode, type QuestionModel } from "../model/question";
 import { DiagnosticCodes, syntaxWarning } from "../syntax/diagnostics";
 import type { Diagnostic } from "../syntax/diagnostics";
 import type { PlanOptions } from "../plan/plan";
-import type { Response, ResponseMap } from "../session/responses";
+import type { ResponseMap } from "../session/responses";
 import type { SessionState } from "../session/session";
 import type { QuizPlan } from "../plan/plan";
 import { planQuiz } from "../plan/plan";
 import { applyFlow } from "../session/flow";
 import { syncModels } from "./languages";
 import type { QuizConfig } from "./types";
-import { defaultLanguage, translate } from "../../i18n/dictionary";
+import { defaultLanguage, speaks, translate } from "../../i18n/dictionary";
 
 /**
  * The language the interface speaks: the host's choice, then the quiz's own
@@ -23,11 +24,19 @@ export function uiLanguageOf(
   language: string | null,
   config: QuizConfig,
 ): string {
+  const passed = config.host?.lang;
+  if (passed !== undefined && speaks(passed)) {
+    return passed;
+  }
   const chosen = config.uiLanguage;
   if (chosen !== undefined && chosen !== null && chosen.length > 0) {
     return chosen;
   }
-  if (language !== null && language.length > 0) {
+  if (
+    language !== null &&
+    language.length > 0 &&
+    (passed === undefined || speaks(language))
+  ) {
     return language;
   }
   return config.languageDefault ?? defaultLanguage();
@@ -53,9 +62,12 @@ export function findLanguageKey(
   code: string,
 ): string | null {
   const wanted = code.trim().toUpperCase();
-  for (const key of models.keys()) {
-    if (key.toUpperCase() === wanted) {
-      return key;
+  // `nl-NL` finds `NL` when there is no file for the region.
+  for (const tag of [wanted, wanted.split(/[-_]/)[0]]) {
+    for (const key of models.keys()) {
+      if (key.toUpperCase() === tag) {
+        return key;
+      }
     }
   }
   return null;
@@ -430,65 +442,24 @@ export function prepareLanguageSwitch(
   }
   const base = planQuiz(model, options);
   const flow = applyFlow(base, state.responses);
+  const carried = carryAcrossLanguages(state, flow.plan);
+  const at = flow.plan.questions[carried.index ?? state.index]?.id;
   return {
     language,
     model,
     state: {
       ...state,
-      ...carryAcrossLanguages(state, flow.plan),
+      ...carried,
       language: language.length > 0 ? language : null,
       plan: flow.plan,
-      timer: null,
+      // Another language, same question: the clock keeps running.
+      timer:
+        state.timer === null || at === undefined
+          ? null
+          : { ...state.timer, questionId: at },
       report: null,
       showingResults: false,
       diagnostics: [...state.diagnostics, ...base.diagnostics],
     },
-  };
-}
-
-export function carryAcrossLanguages(
-  state: SessionState,
-  next: { readonly questions: readonly { readonly id: string }[] },
-): Partial<SessionState> {
-  const old = state.plan;
-  if (old === null) {
-    return {};
-  }
-  const byId = new Map(
-    old.questions.map((question) => [question.id, question]),
-  );
-  const pairs = next.questions.map(
-    (question, index) =>
-      [byId.get(question.id) ?? old.questions[index], question] as const,
-  );
-  const responses: Record<string, Response> = {};
-  const revealed: string[] = [];
-  const expired: string[] = [];
-  const hints: Record<string, number> = {};
-  for (const [before, after] of pairs) {
-    if (before === undefined || after === undefined) {
-      continue;
-    }
-    const response = state.responses[before.id];
-    if (response !== undefined) {
-      responses[after.id] = response;
-    }
-    if (state.revealed.includes(before.id)) {
-      revealed.push(after.id);
-    }
-    if (state.expired.includes(before.id)) {
-      expired.push(after.id);
-    }
-    const used = state.hints[before.id];
-    if (used !== undefined) {
-      hints[after.id] = used;
-    }
-  }
-  return {
-    responses,
-    revealed,
-    expired,
-    hints,
-    index: Math.max(-1, Math.min(state.index, next.questions.length)),
   };
 }

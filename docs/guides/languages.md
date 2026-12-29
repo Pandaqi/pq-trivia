@@ -115,6 +115,9 @@ The interface choice is remembered across reloads, like the layout, including
 "Same as quiz". It also wins over `uiLanguage` from the host. A reader who
 picked German keeps German, even when the page ships a different default.
 
+A site that passes `lang` wins over all of that, and the second dropdown goes
+away. See [inside a site](../appendix/api/create-quiz#inside-a-site).
+
 | Code    | Language            |
 | ------- | ------------------- |
 | `en`    | English             |

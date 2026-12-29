@@ -1,5 +1,6 @@
 /** Public quiz types. The API is a promise; these are its words. */
 
+import type { HostSettings } from "../values/host";
 import type { Clock } from "../values/clock";
 import {
   CONFIG_CODE_ONLY,
@@ -119,6 +120,8 @@ export interface QuizSettingOption {
 
 export interface QuizConfig {
   readonly seed?: string;
+  /** Passed by the page around the quiz. It wins and hides the switches. */
+  readonly host?: HostSettings;
   /** The language on screen now. `setLanguage` changes it. */
   readonly language?: string | null;
   /**
@@ -374,6 +377,9 @@ export interface QuizApi {
   sourceText(): string | null;
   /** Switch the whole quiz, answers and screen, to another loaded language. */
   setLanguage(language: string): boolean;
+  /** Where the reader is, to hand to the same quiz on another page. */
+  place(): string | null;
+  resumePlace(place: string): boolean;
   /** Change one setting without rebuilding the quiz. Content options replan. */
   configure(partial: ConfigPatch): void;
   setMode(mode: PlayMode): boolean;

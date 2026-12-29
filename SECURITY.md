@@ -32,4 +32,4 @@ Please do not open a public issue for a live problem.
 
 ## Supported versions
 
-4.x gets fixes. Older versions don't.
+5.x gets fixes. Older versions don't.

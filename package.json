@@ -1,6 +1,6 @@
 {
   "name": "@pandaqi/pq-trivia",
-  "version": "4.0.0",
+  "version": "5.0.0",
   "type": "module",
   "sideEffects": [
     "**/*.css"
@@ -126,6 +126,7 @@
     ],
     "example": "examples/quick-start-template/template/quiz.quiz",
     "broken": "examples/broken.quiz",
+    "switches": [".pq-settings-toggle"],
     "walk": [
       "[data-pq-action=\"start\"]",
       "[data-pq-action=\"next\"]"

@@ -8,10 +8,7 @@
 import { h, render } from "preact";
 import { attemptKeyFor } from "../../core/session/attempts";
 import type { Quiz } from "../../core/session/quiz";
-import {
-  applyThemeMode,
-  storedThemeMode,
-} from "../platform/browser/colorMode";
+import { paintSettings } from "../platform/browser/display";
 import { applyHeadFromQuiz } from "../platform/browser/head";
 import { consumePrintKind, type PrintKind } from "../platform/browser/print";
 import { browserTimerSound } from "../platform/browser/sound";
@@ -88,10 +85,9 @@ export function mountQuiz(
   const ownsHead = options.keepHead !== true;
   if (ownsHead) applyHeadFromQuiz(quiz);
 
-  // A saved choice wins over the author's default. The switch writes both.
   const syncChrome = (): void => {
     if (ownsHead) applyHeadFromQuiz(quiz);
-    applyThemeMode(storedThemeMode() ?? quiz.config.themeMode);
+    paintSettings(target, quiz.config, ownsHead);
   };
   syncChrome();
   const unsubscribeHead = quiz.subscribe(syncChrome);

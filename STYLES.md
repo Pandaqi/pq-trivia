@@ -72,7 +72,7 @@ Light and dark are one palette, paired with `light-dark()`. The switch on
 right. A theme repaints the confetti without touching code.
 
 High contrast is the same set, replaced under
-`:root[data-pq-mode="high-contrast"]` in the same file. That is the only other
+`[data-pq-display="high-contrast"]` in the same file. That is the only other
 palette. `themes/high-contrast.css` is generated from it; do not add colours
 there.
 

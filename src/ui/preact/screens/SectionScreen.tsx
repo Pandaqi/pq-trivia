@@ -99,7 +99,10 @@ export function SectionScreen({
               <Media
                 key={item.path}
                 item={item}
-                autoplay={quiz.config.mediaAutoPlay === true}
+                autoplay={
+                  quiz.config.mediaAutoPlay === true &&
+                  quiz.config.host?.sound !== "off"
+                }
                 asIframe={quiz.config.loadExternalMediaAsIframe === true}
               />
             ))}

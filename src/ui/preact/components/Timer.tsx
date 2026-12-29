@@ -45,7 +45,12 @@ export function Timer({
     if (total === null) {
       return;
     }
-    const beeps = sound !== undefined && quiz.config.timerSound === true;
+    // Asked at each beep: the page may switch sound in the middle of a question.
+    const beeps = (): boolean =>
+      sound !== undefined &&
+      (quiz.config.host?.sound === undefined
+        ? quiz.config.timerSound === true
+        : quiz.config.host.sound === "on");
     const tick = (): void => {
       const left = quiz.timerRemaining();
       setRemaining(left);
@@ -69,14 +74,19 @@ export function Timer({
           );
         }
       }
-      if (beeps && left > 0 && seconds <= 5 && seconds !== lastSecond.current) {
+      if (
+        beeps() &&
+        left > 0 &&
+        seconds <= 5 &&
+        seconds !== lastSecond.current
+      ) {
         lastSecond.current = seconds;
-        sound.warning();
+        sound?.warning();
       }
       if (left <= 0 && !expired.current) {
         expired.current = true;
-        if (beeps) {
-          sound.done();
+        if (beeps()) {
+          sound?.done();
         }
         quiz.expireTimer();
         if (quiz.config.timerStrategy === "skip") {

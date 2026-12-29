@@ -380,8 +380,11 @@ Light DOM. One quiz per element. `element.quiz` gives you the controller;
 | `subfolder-media`    | Folder for media                              |
 | `subfolder-theme`    | Folder for bare theme names                   |
 | `media-formats`      | Extensions treated as media                   |
-| `lang`               | Language of the quiz and its buttons. The embedding page sets it |
-| `ui-language`        | Interface language. The embedding page sets it; the element never reads the host page |
+| `lang`               | The page's language. See below                |
+| `display`            | `dark`, `light` or `high-contrast`            |
+| `motion`             | `full` or `still`                             |
+| `sound`              | `on` or `off`                                 |
+| `place`              | Go on where `element.place()` left off        |
 | `settings-display`   | `text` or `icon` for the settings control      |
 | `filenames`          | Explicit file list, comma separated           |
 | `filename`           | Base name for probing                         |
@@ -398,3 +401,25 @@ from `src`. A quiz on `/quizzes/sound/` therefore also works when the page aroun
 it lives at `/nl/quizzes/sound/`, and a wrapper never has to pass `base-url` to
 make that true. `subfolder-media` names a folder inside that root; a path that
 already includes it is not prefixed twice.
+
+## Inside a site
+
+The page around a quiz knows four things. It passes them as attributes, as
+options of `mount`, or later with `update`.
+
+```js
+const quiz = mount(box, { src: "quiz.quiz", lang: "nl", display: "dark" });
+quiz.update({ display: "light", motion: "still", sound: "on" });
+quiz.settings; // { lang: "nl", display: "light", motion: "still", sound: "on" }
+```
+
+- A change shows at once. Same question, same answers, same clock.
+- What the page passes wins, and the player shows no switch for it. `null` in `update` gives a setting back.
+- `lang` sets the buttons, and the quiz too when it has that language. A quiz language the reader picked stays.
+- `display` also beats the colours of a theme.
+- `sound` decides about the timer beeps. `off` also stops autoplay.
+- Pass nothing and the player follows the device, with its own switches.
+- The player never reads your page or your storage.
+
+`place()` returns where the reader is, as a string. Hand it to the same quiz on
+another page (`place` attribute or option), for example in another language.

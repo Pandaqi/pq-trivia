@@ -1,5 +1,17 @@
 # Changelog
 
+## 5.0.0
+
+Breaking. The page and the player are one now.
+
+- New attributes and `mount` options: `display`, `motion`, `sound`, and `lang` that changes in place.
+- New `update(settings)`, `settings`, `place()` and `resume()`, on `mount` and on the element.
+- A change keeps your question, answers, score and clock. So does `setLanguage`.
+- What the page passes is not offered again in Settings.
+- `ui-language` is gone, use `lang`.
+- `data-pq-mode` on `<html>` and the `pq-theme-mode` key are gone. The player colours its own box, with `data-pq-display`.
+- `nl-NL` finds the `nl` quiz.
+
 ## 4.0.0
 
 Breaking. Quizzes are written in Wayward Syntax now, the format all these tools share.

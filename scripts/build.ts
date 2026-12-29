@@ -392,7 +392,7 @@ async function copyThemes(): Promise<void> {
   // One high-contrast palette. paper.base.css owns the colours; the add-on
   // gets them at the top so a plain page can link it without a data attribute.
   const baseCss = await readFile(join(themeDir, "paper.base.css"), "utf8");
-  const marker = ':root[data-pq-mode="high-contrast"]';
+  const marker = '[data-pq-display="high-contrast"]';
   const at = baseCss.indexOf(marker);
   if (at >= 0) {
     const open = baseCss.indexOf("{", at);

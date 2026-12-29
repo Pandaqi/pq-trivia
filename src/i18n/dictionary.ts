@@ -26,6 +26,11 @@ function languageCode(language: string | null | undefined): string {
   return resolveLanguageTag(language, (code) => Object.hasOwn(LOCALES, code));
 }
 
+/** Whether this build carries the language, itself or by its base. */
+export function speaks(language: string): boolean {
+  return Object.hasOwn(LOCALES, languageCode(language));
+}
+
 /** English, unless a filtered build left it out. */
 export function defaultLanguage(): string {
   const languages = builtinLanguages();

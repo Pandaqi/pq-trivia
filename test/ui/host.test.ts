@@ -3,48 +3,49 @@
  * A change halfway keeps the question, the answers, the score and the clock.
  */
 
-import { afterAll, afterEach, beforeAll, describe, expect, test } from "bun:test";
+import {
+  afterAll,
+  afterEach,
+  beforeAll,
+  describe,
+  expect,
+  test,
+} from "bun:test";
 import { installDom, settleDom, type TestDom } from "./dom";
 
 const TEXT = `# Host
 seed => host
 
-## Round
-
 ### Which sea?
-answers => North Sea
-timer => 60
+answers => 1953
+timer => 60s
 id => sea
 
 ### Which city?
 answers => Amsterdam
-timer => 60
+timer => 60s
 id => city
 `;
 
-const EN = `## Round
-
-### Which sea?
-answers => North Sea
-timer => 60
+const EN = `### Which sea?
+answers => 1953
+timer => 60s
 id => sea
 
 ### Which city?
 answers => Amsterdam
-timer => 60
+timer => 60s
 id => city
 `;
 
-const NL = `## Round
-
-### Welke zee?
-answers => Noordzee
-timer => 60
+const NL = `### Welke zee?
+answers => 1953
+timer => 60s
 id => sea
 
 ### Welke stad?
 answers => Amsterdam
-timer => 60
+timer => 60s
 id => city
 `;
 
@@ -64,7 +65,9 @@ beforeAll(async () => {
   dom = installDom();
   globalThis.fetch = (async (input: unknown) => {
     const found = FILES[new URL(String(input), "http://localhost/q/").href];
-    return new Response(found ?? "no", { status: found === undefined ? 404 : 200 });
+    return new Response(found ?? "no", {
+      status: found === undefined ? 404 : 200,
+    });
   }) as unknown as typeof fetch;
   player = await import("../../src/entries/player");
   player.defineQuizElement();
@@ -84,13 +87,23 @@ afterAll(async () => {
 
 type Element = InstanceType<typeof player.QuizElement>;
 
-async function place(attributes: Record<string, string> = {}): Promise<Element> {
+async function place(
+  attributes: Record<string, string> = {},
+): Promise<Element> {
   const element = document.createElement("pq-trivia") as Element;
   const all = { src: "http://localhost/q/host.quiz", ...attributes };
   for (const [name, value] of Object.entries(all)) {
     if (value !== "") element.setAttribute(name, value);
   }
   document.body.append(element);
+  // Loading is real work: under a full test run one frame is not always enough.
+  for (
+    let tries = 0;
+    tries < 100 && element.quiz!.state.plan === null;
+    tries += 1
+  ) {
+    await wait(10);
+  }
   await wait();
   return element;
 }
@@ -99,19 +112,29 @@ const click = async (element: Element, selector: string) => {
   element.querySelector<HTMLButtonElement>(selector)?.click();
   await wait();
 };
-const root = (element: Element) => element.querySelector<HTMLElement>(".pq-host")!;
-const openSettings = (element: Element) => click(element, ".pq-settings-toggle");
+const root = (element: Element) =>
+  element.querySelector<HTMLElement>(".pq-host")!;
+const openSettings = (element: Element) =>
+  click(element, ".pq-settings-toggle");
 const switches = (element: Element) =>
-  [...element.querySelectorAll<HTMLElement>("[data-setting]")].map((node) => node.dataset["setting"]).sort();
+  [...element.querySelectorAll<HTMLElement>("[data-setting]")]
+    .map((node) => node.dataset["setting"])
+    .sort();
 
 /** Start, answer the first question, stand in the middle of the second. */
 async function halfway(element: Element): Promise<void> {
   const quiz = element.quiz!;
   quiz.setInteractive(true);
   quiz.goTo(0);
-  quiz.setResponse(quiz.state.plan!.questions[0]!.id, { kind: "open" as never, text: "North Sea" });
+  quiz.setResponse(quiz.state.plan!.questions[0]!.id, {
+    kind: "open" as never,
+    text: "1953",
+  });
   quiz.goTo(1);
-  quiz.setResponse(quiz.state.plan!.questions[1]!.id, { kind: "open" as never, text: "Amster" });
+  quiz.setResponse(quiz.state.plan!.questions[1]!.id, {
+    kind: "open" as never,
+    text: "Amster",
+  });
   await wait();
 }
 
@@ -119,18 +142,30 @@ const kept = (element: Element) => {
   const state = element.quiz!.state;
   return {
     index: state.index,
-    answers: state.plan!.questions.map((question) => state.responses[question.id]),
-    score: element.quiz!.report().points,
-    timer: state.timer && { startedAt: state.timer.startedAt, totalMs: state.timer.totalMs, elapsedMs: state.timer.elapsedMs },
+    answers: state.plan!.questions.map(
+      (question) => state.responses[question.id],
+    ),
+    score: element.quiz!.grade()?.points,
+    timer: state.timer && {
+      startedAt: state.timer.startedAt,
+      totalMs: state.timer.totalMs,
+      elapsedMs: state.timer.elapsedMs,
+    },
     screen: state.status,
   };
 };
 
-const VALUES = { lang: "nl", display: "light", motion: "still", sound: "on" } as const;
+const VALUES = {
+  lang: "nl",
+  display: "light",
+  motion: "still",
+  sound: "on",
+} as const;
 
 describe("the four settings arrive", () => {
   test("the element observes them", () => {
-    for (const name of Object.keys(VALUES)) expect(player.QuizElement.observedAttributes).toContain(name);
+    for (const name of Object.keys(VALUES))
+      expect(player.QuizElement.observedAttributes).toContain(name);
   });
 
   test("as attributes", async () => {
@@ -138,9 +173,11 @@ describe("the four settings arrive", () => {
     expect(element.settings).toEqual(VALUES);
     expect(root(element).dataset["pqDisplay"]).toBe("light");
     expect(root(element).dataset["pqMotion"]).toBe("still");
-    expect(element.textContent).toContain("Start");
+    expect(element.textContent).toContain("Speel");
     expect(element.quiz!.t("next")).toBe("Volgende");
-    expect(element.quiz!.config.timerSound ?? element.quiz!.config.host?.sound).toBeTruthy();
+    expect(
+      element.quiz!.config.timerSound ?? element.quiz!.config.host?.sound,
+    ).toBeTruthy();
   });
 
   test("as options of mount", async () => {
@@ -148,7 +185,9 @@ describe("the four settings arrive", () => {
     const placed = player.mount(target, { text: TEXT, ...VALUES });
     await wait();
     expect(placed.settings).toEqual(VALUES);
-    expect(target.querySelector<HTMLElement>(".pq-host")!.dataset["pqDisplay"]).toBe("light");
+    expect(
+      target.querySelector<HTMLElement>(".pq-host")!.dataset["pqDisplay"],
+    ).toBe("light");
     placed.destroy();
   });
 
@@ -167,8 +206,17 @@ describe("the four settings arrive", () => {
   });
 
   test("an unknown value is no value", async () => {
-    const element = await place({ display: "pink", motion: "fast", sound: "loud" });
-    expect(element.settings).toEqual({ lang: null, display: null, motion: null, sound: null });
+    const element = await place({
+      display: "pink",
+      motion: "fast",
+      sound: "loud",
+    });
+    expect(element.settings).toEqual({
+      lang: null,
+      display: null,
+      motion: null,
+      sound: null,
+    });
   });
 
   test("nothing is written on <html>", async () => {
@@ -185,25 +233,34 @@ describe("a change in the middle of a question", () => {
     ["motion", "still"],
     ["sound", "on"],
   ];
-  test.each(changes)("of %s keeps question, answers, score and clock", async (name, value) => {
-    const element = await place({ lang: "en", display: "dark", motion: "full", sound: "off" });
-    await halfway(element);
-    const before = kept(element);
-    const inside = root(element);
-    expect(before.index).toBe(1);
-    expect(before.timer).not.toBeNull();
-    await wait(30);
-    element.setAttribute(name, value);
-    await wait();
-    expect(root(element)).toBe(inside);
-    expect(kept(element)).toEqual(before);
-    expect(element.settings[name]).toBe(value);
-  });
+  test.each(changes)(
+    "of %s keeps question, answers, score and clock",
+    async (name, value) => {
+      const element = await place({
+        lang: "en",
+        display: "dark",
+        motion: "full",
+        sound: "off",
+      });
+      await halfway(element);
+      const before = kept(element);
+      const inside = root(element);
+      expect(before.index).toBe(1);
+      expect(before.timer).not.toBeNull();
+      await wait(30);
+      element.setAttribute(name, value);
+      await wait();
+      expect(root(element)).toBe(inside);
+      expect(kept(element)).toEqual(before);
+      expect(element.settings?.[name]).toBe(value);
+    },
+  );
 
   test("of the language keeps them in a quiz with two files, and shows the other one", async () => {
     const element = await place({
       src: "",
-      filenames: "http://localhost/q/quiz.en.quiz,http://localhost/q/quiz.nl.quiz",
+      filenames:
+        "http://localhost/q/quiz.en.quiz,http://localhost/q/quiz.nl.quiz",
       lang: "en",
     });
     await halfway(element);
@@ -227,7 +284,12 @@ describe("a change in the middle of a question", () => {
 
 describe("the work follows the site language, the visitor wins", () => {
   const two = (attributes: Record<string, string>) =>
-    place({ src: "", filenames: "http://localhost/q/quiz.en.quiz,http://localhost/q/quiz.nl.quiz", ...attributes });
+    place({
+      src: "",
+      filenames:
+        "http://localhost/q/quiz.en.quiz,http://localhost/q/quiz.nl.quiz",
+      ...attributes,
+    });
 
   test("a region tag finds its language", async () => {
     const element = await two({ lang: "nl-NL" });
@@ -297,7 +359,8 @@ describe("one switch per setting", () => {
 
 describe("the same place on another page", () => {
   test("a place taken halfway is found again, in the other language", async () => {
-    const files = "http://localhost/q/quiz.en.quiz,http://localhost/q/quiz.nl.quiz";
+    const files =
+      "http://localhost/q/quiz.en.quiz,http://localhost/q/quiz.nl.quiz";
     const element = await place({ src: "", filenames: files, lang: "en" });
     await halfway(element);
     const before = kept(element);
@@ -305,10 +368,23 @@ describe("the same place on another page", () => {
     expect(typeof taken).toBe("string");
     element.remove();
 
-    const next = await place({ src: "", filenames: files, lang: "nl", place: taken! });
+    const next = await place({
+      src: "",
+      filenames: files,
+      lang: "nl",
+      place: taken!,
+    });
     await wait();
     const after = kept(next);
-    expect({ index: after.index, answers: after.answers, score: after.score }).toEqual({ index: before.index, answers: before.answers, score: before.score });
+    expect({
+      index: after.index,
+      answers: after.answers,
+      score: after.score,
+    }).toEqual({
+      index: before.index,
+      answers: before.answers,
+      score: before.score,
+    });
     expect(after.timer!.totalMs).toBe(before.timer!.totalMs);
     expect(next.textContent).toContain("Welke stad?");
   });

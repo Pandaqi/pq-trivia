@@ -9,7 +9,14 @@ import type { ParseHook, QuizConfig } from "../../core/quiz/types";
 import type { Quiz } from "../../core/session/quiz";
 import { findQuizFiles } from "../platform/browser/source";
 import { loaderT } from "../../i18n/loader";
-import { mount, type MountMode, type Placed } from "./mount";
+import { HOST_NAMES } from "../../core/values/host";
+import {
+  mount,
+  type MountMode,
+  type Placed,
+  type Settings,
+  type SettingsChange,
+} from "./mount";
 
 const ELEMENT_NAME = "pq-trivia";
 const EVENTS = ["ready", "start", "progress", "finish", "error"] as const;
@@ -35,7 +42,10 @@ export class QuizElement extends HTMLElement {
       "lang",
       "theme",
       "mode",
-      "ui-language",
+      "display",
+      "motion",
+      "sound",
+      "place",
       "filenames",
       "filename",
       "file-extensions",
@@ -59,6 +69,25 @@ export class QuizElement extends HTMLElement {
     return this.#placed?.quiz ?? null;
   }
 
+  /** The four settings as the page passed them. */
+  get settings(): Settings | undefined {
+    return this.#placed?.settings;
+  }
+
+  /** The attributes are the truth, so this only writes them. */
+  update(change: SettingsChange): void {
+    for (const name of HOST_NAMES) {
+      const value = change[name];
+      if (value === null) this.removeAttribute(name);
+      else if (value !== undefined) this.setAttribute(name, value);
+    }
+  }
+
+  /** Where the reader is, to hand to the `place` attribute of another page. */
+  place(): string | null {
+    return this.#placed?.place() ?? null;
+  }
+
   connectedCallback(): void {
     this.#boot();
   }
@@ -67,9 +96,22 @@ export class QuizElement extends HTMLElement {
     this.#teardown();
   }
 
-  attributeChangedCallback(): void {
-    if (this.isConnected && this.#placed !== null) {
+  attributeChangedCallback(
+    name: string,
+    before: string | null,
+    value: string | null,
+  ): void {
+    if (!this.isConnected || this.#placed === null || before === value) {
+      return;
+    }
+    // A setting changes what is on screen. Anything else is another quiz.
+    if ((HOST_NAMES as readonly string[]).includes(name)) {
+      this.#placed.update({ [name]: value });
+    } else if (name !== "place") {
       this.#boot();
+    } else if (value !== null) {
+      this.#placed.resume(value);
+      this.removeAttribute(name);
     }
   }
 
@@ -91,9 +133,6 @@ export class QuizElement extends HTMLElement {
       ...pick("base-url", "url"),
       ...pick("subfolder-media", "subFolderMedia"),
       ...pick("subfolder-theme", "subFolderTheme"),
-      // The host names the language of the buttons when it differs from the
-      // quiz. The element never reads the embedding page.
-      ...pick("ui-language", "uiLanguage"),
       ...pick("settings-display", "settingsDisplay"),
     };
   }
@@ -108,6 +147,8 @@ export class QuizElement extends HTMLElement {
     const mode = attribute("mode") as MountMode | undefined;
     // The numbered probe is opt-in. Explicit names still work: a page that
     // writes `filenames` has already said which files it wants.
+    const place = attribute("place");
+    this.removeAttribute("place");
     const probes =
       truthy(this.getAttribute("auto-discover")) ||
       this.hasAttribute("filenames") ||
@@ -115,6 +156,11 @@ export class QuizElement extends HTMLElement {
     const placed = mount(this, {
       ...(src === undefined ? {} : { src }),
       ...(lang === undefined ? {} : { lang }),
+      ...(place === undefined ? {} : { place }),
+      // The element never reads the embedding page: it is told.
+      ...Object.fromEntries(
+        ["display", "motion", "sound"].map((name) => [name, attribute(name)]),
+      ),
       ...(theme === undefined ? {} : { theme }),
       ...(mode === undefined ? {} : { mode }),
       config: this.#config(),

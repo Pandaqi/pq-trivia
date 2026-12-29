@@ -22,9 +22,9 @@ import { ExportPanel } from "./ExportPanel";
 import { HoverNote, SettingsSection } from "./Info";
 import { InsertQuizFile, ThemePicker } from "./StartScreen";
 import {
-  setThemeMode,
-  storedThemeMode,
-} from "../../platform/browser/colorMode";
+  setStoredDisplay,
+  storedDisplay,
+} from "../../platform/browser/display";
 import {
   setLayoutMode,
   storedLayoutMode,
@@ -65,7 +65,9 @@ export function SettingsPanel({
 }): JSX.Element {
   const t = useT();
   const [draftSeed, setDraftSeed] = useState(seed);
-  const [quizLanguage, setQuizLanguage] = useState(quiz.state.language ?? "");
+  // What the page around the quiz passed is not offered again.
+  const host = quiz.config.host ?? {};
+  const quizLanguage = quiz.state.language ?? "";
   const [uiLanguage, setUiLanguage] = useState(
     storedUiLanguage() ?? quiz.config.uiLanguage ?? "",
   );
@@ -77,7 +79,7 @@ export function SettingsPanel({
   const [rounds, setRounds] = useState(quiz.config.shuffleRounds ?? false);
   const [sound, setSound] = useState(quiz.config.timerSound === true);
   const [mode, setMode] = useState<ThemeMode>(
-    storedThemeMode() ?? quiz.config.themeMode ?? ThemeMode.Auto,
+    storedDisplay() ?? quiz.config.themeMode ?? ThemeMode.Auto,
   );
   const [layout, setLayout] = useState<LayoutMode>(
     storedLayoutMode() ??
@@ -129,48 +131,51 @@ export function SettingsPanel({
 
   return (
     <>
-      <SettingsSection label={t("settingsLanguage")}>
-        {quizLanguages.length === 0 ? null : (
-          <label class="pq-field">
-            <span class="pq-field-label">{t("quizLanguage")}</span>
-            <select
-              class="pq-input"
-              value={quizLanguage}
-              onChange={(event) => {
-                const next = event.currentTarget.value;
-                setQuizLanguage(next);
-                quiz.setLanguage(next);
-              }}
-            >
-              {quizLanguages.map((code) => (
-                <option key={code} value={code}>
-                  {languageName(code)}
-                </option>
-              ))}
-            </select>
-          </label>
-        )}
-        <label class="pq-field">
-          <span class="pq-field-label">{t("uiLanguageLabel")}</span>
-          <select
-            class="pq-input"
-            value={uiLanguage}
-            onChange={(event) => {
-              const next = event.currentTarget.value;
-              setUiLanguage(next);
-              setStoredUiLanguage(next === "" ? null : next);
-              quiz.configure({ uiLanguage: next === "" ? null : next });
-            }}
-          >
-            <option value="">{t("uiLanguageAuto")}</option>
-            {uiLanguages.map((code) => (
-              <option key={code} value={code}>
-                {languageName(code)}
-              </option>
-            ))}
-          </select>
-        </label>
-      </SettingsSection>
+      {quizLanguages.length === 0 && host.lang !== undefined ? null : (
+        <SettingsSection label={t("settingsLanguage")}>
+          {quizLanguages.length === 0 ? null : (
+            <label class="pq-field">
+              <span class="pq-field-label">{t("quizLanguage")}</span>
+              <select
+                class="pq-input"
+                value={quizLanguage}
+                onChange={(event) => {
+                  quiz.setLanguage(event.currentTarget.value);
+                }}
+              >
+                {quizLanguages.map((code) => (
+                  <option key={code} value={code}>
+                    {languageName(code)}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+          {host.lang !== undefined ? null : (
+            <label class="pq-field">
+              <span class="pq-field-label">{t("uiLanguageLabel")}</span>
+              <select
+                class="pq-input"
+                value={uiLanguage}
+                data-setting="lang"
+                onChange={(event) => {
+                  const next = event.currentTarget.value;
+                  setUiLanguage(next);
+                  setStoredUiLanguage(next === "" ? null : next);
+                  quiz.configure({ uiLanguage: next === "" ? null : next });
+                }}
+              >
+                <option value="">{t("uiLanguageAuto")}</option>
+                {uiLanguages.map((code) => (
+                  <option key={code} value={code}>
+                    {languageName(code)}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+        </SettingsSection>
+      )}
 
       {teamsOn ? (
         <SettingsSection label={t("teams")} note={t("teamsNote")}>
@@ -259,24 +264,29 @@ export function SettingsPanel({
             </select>
           </label>
         </HoverNote>
-        <label class="pq-field">
-          <span class="pq-field-label">{t("themeMode")}</span>
-          <select
-            class="pq-input"
-            value={mode}
-            onChange={(event) => {
-              const next = event.currentTarget.value as ThemeMode;
-              setMode(next);
-              setThemeMode(next);
-              quiz.configure({ themeMode: next });
-            }}
-          >
-            <option value={ThemeMode.Auto}>{t("themeAuto")}</option>
-            <option value={ThemeMode.Light}>{t("themeLight")}</option>
-            <option value={ThemeMode.Dark}>{t("themeDark")}</option>
-            <option value={ThemeMode.HighContrast}>{t("themeContrast")}</option>
-          </select>
-        </label>
+        {host.display !== undefined ? null : (
+          <label class="pq-field">
+            <span class="pq-field-label">{t("themeMode")}</span>
+            <select
+              class="pq-input"
+              value={mode}
+              data-setting="display"
+              onChange={(event) => {
+                const next = event.currentTarget.value as ThemeMode;
+                setMode(next);
+                setStoredDisplay(next);
+                quiz.configure({ themeMode: next });
+              }}
+            >
+              <option value={ThemeMode.Auto}>{t("themeAuto")}</option>
+              <option value={ThemeMode.Light}>{t("themeLight")}</option>
+              <option value={ThemeMode.Dark}>{t("themeDark")}</option>
+              <option value={ThemeMode.HighContrast}>
+                {t("themeContrast")}
+              </option>
+            </select>
+          </label>
+        )}
         <ThemeAuditToggle quiz={quiz} />
       </SettingsSection>
 
@@ -338,19 +348,22 @@ export function SettingsPanel({
         </label>
       </SettingsSection>
 
-      <SettingsSection label={t("settingsSound")}>
-        <label class="pq-check">
-          <input
-            type="checkbox"
-            checked={sound}
-            onChange={(event) => {
-              setSound(event.currentTarget.checked);
-              quiz.configure({ timerSound: event.currentTarget.checked });
-            }}
-          />
-          {t("beep")}
-        </label>
-      </SettingsSection>
+      {host.sound !== undefined ? null : (
+        <SettingsSection label={t("settingsSound")}>
+          <label class="pq-check">
+            <input
+              type="checkbox"
+              checked={sound}
+              data-setting="sound"
+              onChange={(event) => {
+                setSound(event.currentTarget.checked);
+                quiz.configure({ timerSound: event.currentTarget.checked });
+              }}
+            />
+            {t("beep")}
+          </label>
+        </SettingsSection>
+      )}
 
       <PlaySettings quiz={quiz} />
 
