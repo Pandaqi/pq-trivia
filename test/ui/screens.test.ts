@@ -138,3 +138,97 @@ describe("the player", () => {
     expect(found.some((entry) => entry.startsWith("image-alt"))).toBe(true);
   });
 });
+
+describe("the screens speak to people", () => {
+  let box: HTMLElement;
+  let player: MountedQuiz;
+  let game: Quiz;
+
+  const all = (selector: string) => [...box.querySelectorAll<HTMLElement>(selector)];
+  const words = (selector: string) => all(selector).map((one) => one.textContent?.trim() ?? "");
+  const here = async (kind: string) => {
+    await waitFor(() => box.querySelector(`.pq-screen-${kind}`) !== null);
+    await new Promise((resolve) => setTimeout(resolve, 20));
+  };
+
+  beforeAll(async () => {
+    box = document.createElement("div");
+    document.body.append(box);
+    game = new Quiz({ text: TEXT });
+    player = mountQuiz(game, box, { attempts: false, printSheet: false });
+    await game.loading;
+    await here("start");
+  });
+
+  afterAll(async () => {
+    player?.destroy();
+    box.remove();
+    await settleDom();
+  });
+
+  test("the start offers Play first, then Play together and Read the answers", () => {
+    expect(words(".pq-start-actions button")).toEqual(["Play", "Play together", "Read the answers"]);
+    expect(words(".pq-start-actions .pq-primary")).toEqual(["Play"]);
+    // `data-pq-action="start"` stays on the read-aloud button: hosts click it.
+    expect(words('[data-pq-action="start"]')).toEqual(["Play together"]);
+  });
+
+  test("the start has nothing technical: no engine name, seed or file picker", () => {
+    const start = box.querySelector(".pq-screen-start");
+    expect(start?.textContent).not.toMatch(/pq-trivia|seed|insert a quiz|theme folder/i);
+    expect(start?.querySelector('input[type="file"]')).toBeNull();
+  });
+
+  test("the technical things are in Settings", async () => {
+    box.querySelector<HTMLElement>(".pq-settings-toggle")?.click();
+    await waitFor(() => box.querySelector(".pq-settings") !== null);
+    const panel = box.querySelector(".pq-settings");
+    expect(panel?.textContent).toContain("Seed");
+    expect(panel?.textContent).toContain("Insert a quiz file");
+    expect(panel?.textContent).toContain("PQ-Trivia");
+    box.querySelector<HTMLElement>(".pq-settings-close")?.click();
+  });
+
+  test("Dutch says it the same way", async () => {
+    game.configure({ uiLanguage: "nl" });
+    await waitFor(() => words(".pq-start-actions .pq-primary")[0] === "Spelen");
+    expect(words(".pq-start-actions button")).toEqual(["Spelen", "Samen spelen", "Antwoorden lezen"]);
+    game.configure({ uiLanguage: "en" });
+  });
+
+  test("without typing there is one way to play, and it is called Play", async () => {
+    game.configure({ allowInput: false });
+    await waitFor(() => words(".pq-start-actions button").length === 2);
+    expect(words(".pq-start-actions button")).toEqual(["Play", "Read the answers"]);
+    expect(words(".pq-start-actions .pq-primary")).toEqual(["Play"]);
+    game.configure({ allowInput: true });
+  });
+
+  test("the toolbar names text size in words and shows two letters", async () => {
+    game.goTo(0);
+    await here("question");
+    const named = all(".pq-toolbar button").map((one) => [one.getAttribute("aria-label"), one.textContent?.trim()]);
+    expect(named).toContainEqual(["Smaller text", "A−"]);
+    expect(named).toContainEqual(["Bigger text", "A+"]);
+  });
+
+  test("no clock that says nothing: none at zero seconds", () => {
+    expect(words(".pq-meta-clock")).toEqual([]);
+  });
+
+  test("the end of a played quiz leads to the results, in plain words", async () => {
+    game.setInteractive(true);
+    game.goToEnd();
+    await here("end");
+    expect(words(".pq-screen-end .pq-primary")).toEqual(["See results"]);
+    expect(words(".pq-screen-end button")).toContain("Read the answers");
+  });
+
+  test("after a read-aloud round the answers come first", async () => {
+    game.setInteractive(false);
+    game.goToStart();
+    game.goToEnd();
+    await here("end");
+    expect(words(".pq-screen-end .pq-primary")).toEqual(["Read the answers"]);
+  });
+});

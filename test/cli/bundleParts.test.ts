@@ -4,6 +4,7 @@ import { describe, expect, test } from "bun:test";
 import { inflateRawSync } from "node:zlib";
 import { paperSizes, stablePdf } from "../../src/cli/export/print";
 import { zipOf } from "../../src/cli/export/zip";
+import { FREEZE } from "../../src/cli/export/pictures";
 
 const bytes = (text: string) => new TextEncoder().encode(text);
 
@@ -38,5 +39,14 @@ describe("print", () => {
     const first = stablePdf(pdf("20260101120000", "0AF1"));
     expect(first).toEqual(stablePdf(pdf("20270202130000", "9BC2")));
     expect(first.length).toBe(pdf("20260101120000", "0AF1").length);
+  });
+});
+
+describe("product pictures show the quiz, not its controls for hosts", () => {
+  test("live rooms and the file picker stay out of the shot", () => {
+    for (const part of [".pq-live-actions", ".pq-insert", ".pq-settings-toggle"]) {
+      expect(FREEZE).toContain(part);
+    }
+    expect(FREEZE).toContain("display:none");
   });
 });

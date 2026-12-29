@@ -1,5 +1,7 @@
 import { describe, expect, test } from "bun:test";
-import { themeAudit } from "../../src/ui/platform/browser/theme";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { scopeSelector, themeAudit } from "../../src/ui/platform/browser/theme";
 
 const LOW_CONTRAST = {
   foreground: "--pq-ink",
@@ -96,5 +98,27 @@ describe("theme audit", () => {
     });
     expect(issues).toEqual([]);
     expect(measured).toBe(0);
+  });
+});
+
+describe("a theme styles its own quiz", () => {
+  test("every selector stays inside the player", () => {
+    expect(scopeSelector("body")).toBe(".pq-quiz");
+    expect(scopeSelector(":root")).toBe(".pq-quiz");
+    expect(scopeSelector("html, body")).toBe(".pq-quiz, .pq-quiz");
+    expect(scopeSelector("h1, a:hover")).toBe(".pq-quiz h1, .pq-quiz a:hover");
+    expect(scopeSelector("body .card")).toBe(".pq-quiz .card");
+    expect(scopeSelector("*")).toBe(".pq-quiz *");
+  });
+
+  test("a rule that already names the player is left alone", () => {
+    for (const own of [".pq-quiz h1", ".pq-quiz .pq-answer:is(:hover, :focus)", 'html[data-theme="dark"] .pq-strip']) {
+      expect(scopeSelector(own)).toBe(own);
+    }
+  });
+
+  test("the player's own stylesheet leaves the page around it alone", () => {
+    const css = readFileSync(join(import.meta.dir, "../../src/themes/paper.base.css"), "utf8");
+    expect(css).not.toMatch(/^(html|body|:root)\s*[,{]/m);
   });
 });

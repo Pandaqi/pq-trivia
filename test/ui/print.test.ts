@@ -222,3 +222,45 @@ describe("print options", () => {
     host.remove();
   });
 });
+
+describe("what goes on paper", () => {
+  const MARKED = `# Marked
+maker => Robin Maker
+seed => marked
+
+### Which is first?
+answers => **Mercury** | Venus
+correct => **Mercury**
+
+### Sort these.
+type => sort
+answers => *Ant* | __Dog__
+`;
+
+  async function paper(variant: "questions" | "answers") {
+    const marked = new Quiz({ text: MARKED });
+    await marked.loading;
+    const host = document.createElement("div");
+    document.body.append(host);
+    const made = mountPrintSheet(marked, host, { variant });
+    const text = host.textContent ?? "";
+    made.destroy();
+    marked.destroy();
+    host.remove();
+    return text;
+  }
+
+  test("answers print as words, never as raw marks", async () => {
+    for (const variant of ["questions", "answers"] as const) {
+      const text = await paper(variant);
+      expect(text).toContain("Mercury");
+      expect(text).not.toMatch(/\*|__/);
+    }
+  });
+
+  test("the cover carries the maker's name, not the engine's", async () => {
+    const text = await paper("questions");
+    expect(text).toContain("Robin Maker");
+    expect(text).not.toContain("PQ-Trivia");
+  });
+});
