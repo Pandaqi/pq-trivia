@@ -5,7 +5,7 @@ import { problem, split, unescape } from "../../core/text.ts";
 import type { Key, Node, Schema } from "../../core/types.ts";
 import { make, usual } from "./look.ts";
 import { layer, palette, type Entries, type Entry } from "./palette.ts";
-import { safeColor, safeFile, safeLength, safeWord } from "./safe.ts";
+import { leavesFolder, OWN_FOLDER, safeColor, safeFile, safeLength, safeWord } from "./safe.ts";
 import { themeSchema } from "./schema.ts";
 import type { Box, Display, Font, Found, Look, Theme, Thing, ThingName } from "./types.ts";
 import { THINGS } from "./words.ts";
@@ -61,7 +61,7 @@ function fits(key: Key, value: string, id: string, setting: string): boolean {
   if (key.is === "color") return safeColor(value);
   if (key.is === "number") return !isNaN(Number(value));
   if (id === "shape" || setting === "corner") return safeLength(value);
-  return (id === "feel" && setting !== "celebrate") || setting === "music-volume" ? safeWord(value) : safeFile(value);
+  return (id === "feel" && setting !== "celebrate") || setting === "music-volume" ? safeWord(value) : safeFile(value) || leavesFolder(value);
 }
 
 function meant(p: Found): Found {
@@ -86,12 +86,16 @@ function reader(sections: Sections, folders: string[], problems: Found[]) {
     return out;
   };
   const place = (entry: Entry, file = entry.value) => {
+    if (leavesFolder(file)) {
+      bad(entry, `"${file}" is outside the theme's folder`, OWN_FOLDER);
+      return "";
+    }
     if (!safeFile(file)) {
       bad(entry, `"${file}" is not a file next to the theme`, "Use a relative path, nothing from the network");
       return "";
     }
     const folder = folders[entry.source];
-    return folder && !file.startsWith("/") ? `${folder}/${file}` : file;
+    return folder ? `${folder}/${file}` : file;
   };
   return { take, place };
 }
@@ -171,7 +175,7 @@ function feelOf(written: Entries, { place }: Tools, problems: Found[]) {
   const entry = written.celebrate;
   const words = WORDED.celebrate!.split(" ");
   if (!entry || words.includes(entry.value)) return out;
-  if (entry.value.includes(".")) return { ...out, celebrate: place(entry) };
+  if (entry.value.includes(".")) return { ...out, celebrate: place(entry) || "none" };
   const near = closest(entry.value, words);
   const fix = near ? `Did you mean "${near}"?` : `Write one of: ${words.join(", ")}, or a picture`;
   problems.push({ ...problem(entry.line, `"${entry.value}" is not one of the choices`, fix), source: entry.source });
@@ -186,7 +190,8 @@ export function resolveTheme(texts: string[], options: Options = {}): Theme {
   const tools = reader(sections, folders, problems);
   const { take, place } = tools;
   const shared = (id: string) => take(id, schema.parts[id]!.keys);
-  const files = (entries: Entries) => map(entries, (entry, key) => (key === "music-volume" ? entry.value : place(entry)));
+  const used = (found: Record<string, string>) => Object.fromEntries(Object.entries(found).filter(([, value]) => value));
+  const files = (entries: Entries) => used(map(entries, (entry, key) => (key === "music-volume" ? entry.value : place(entry))));
 
   const moodId = `mood:${mood}`;
   if (mood && !sections[moodId]) {
@@ -222,7 +227,7 @@ export function resolveTheme(texts: string[], options: Options = {}): Theme {
   if (look) misplaced(sections[look.tool] ?? {}, look, problems);
   const filesOf = (from: Entries) => {
     const picked = Object.entries(from).filter(([key]) => key === "css" || key === "code");
-    return map(Object.fromEntries(picked), (entry) => place(entry));
+    return used(map(Object.fromEntries(picked), (entry) => place(entry)));
   };
   const extra = filesOf(take("", schema.head));
   const tool = look ? filesOf(take(look.tool, schema.parts[look.tool]!.keys)) : {};

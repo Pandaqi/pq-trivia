@@ -1,7 +1,7 @@
 // @ts-nocheck
 import { problem } from "../../core/text.ts";
 import type { Problem } from "../../core/types.ts";
-import { safeFile } from "./safe.ts";
+import { leavesFolder, OWN_FOLDER, safeFile } from "./safe.ts";
 import { THINGS } from "./words.ts";
 
 const VALUE = `(?:"[^"]*"|'[^']*'|[\\w-]+)`;
@@ -26,7 +26,8 @@ export function checkCss(text: string): Problem[] {
 
   const links = () => {
     for (const [, , target = ""] of prelude.matchAll(/url\(\s*(["']?)(.*?)\1\s*\)/gi))
-      if (!safeFile(target)) bad(`"${target}" is not a file next to the theme`, "Use a relative path, nothing from the network");
+      if (leavesFolder(target)) bad(`"${target}" is outside the theme's folder`, OWN_FOLDER);
+      else if (!safeFile(target)) bad(`"${target}" is not a file next to the theme`, "Use a relative path, nothing from the network");
   };
 
   const enter = (rule: string): Inside => {

@@ -58,12 +58,12 @@ shadow => soft
 align => left
 
 ## art
-background => ../../assets/wallpaper.jpg
-pattern => ../../assets/paper-grain.jpg
-emblem => ../../assets/seal.svg
+background => art/wallpaper.jpg
+pattern => art/paper-grain.jpg
+emblem => art/seal.svg
 
 ## sound
-music => ../../assets/ravenwood-loop.wav
+music => sound/ravenwood-loop.wav
 music-volume => 0.18
 
 ## feel
