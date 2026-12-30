@@ -67,6 +67,7 @@ describe("answer content", () => {
         `### Pick
 type => choice
 answers => **Bold** [link](https://example.com) | shot.png | ![tiny](dot.svg)
+answers-order => keep
 `,
       ),
     );
@@ -101,6 +102,27 @@ correct => map.png
     const answers = buildAnswers(question, true, {}, 0);
     expect(answers[0]?.correct).toBe(true);
     expect(answers[1]?.correct).toBe(false);
+  });
+});
+
+describe("answer order", () => {
+  const shown = (attributes: string) => {
+    const [question] = planQuiz(buildQuiz(`### Which\n${attributes}answers => A | B | C | D | E | F\n`)).questions;
+    return buildAnswers(question!, false, {}, 0).map((answer) => answer.text);
+  };
+  const written = ["A", "B", "C", "D", "E", "F"];
+
+  test("choices are shuffled unless the quiz says otherwise", () => {
+    expect(shown("")).not.toEqual(written);
+    expect(shown("").sort()).toEqual(written);
+  });
+
+  test("answers-order => keep holds the written order", () => {
+    expect(shown("answers-order => keep\n")).toEqual(written);
+  });
+
+  test("a list is not a choice and keeps its order", () => {
+    expect(shown("type => list\n")).toEqual(written);
   });
 });
 
@@ -168,6 +190,7 @@ format-text => false
         `### Pick
 type => choice
 answers => song.mp3 | clip.mp4 | cover.webp | text
+answers-order => keep
 `,
       ),
     );

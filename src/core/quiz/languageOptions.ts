@@ -105,7 +105,6 @@ function shapeQuestion(
     ...question,
     score,
     // The question wins. The quiz setting only fills in what it left alone.
-    answersOrder: question.answersOrder ?? OrderMode.Keep,
     mediaOrder:
       question.mediaOrder ??
       (config.randomizeMedia === true ? OrderMode.Shuffle : OrderMode.Keep),

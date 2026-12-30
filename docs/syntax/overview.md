@@ -488,7 +488,8 @@ media-order => keep
 `hidden-at-play` keeps a block out of the plan without deleting it.
 `hidden-at-export` leaves it out of exports. `place-at`, `place-before` and
 `place-after` fix the order. `answers-order` and `media-order` take `keep` or
-`shuffle`. A question's own order wins over the quiz-wide shuffle, so one
+`shuffle`. Choices are shuffled unless you say `keep`; every other answer keeps
+its order. A question's own order wins over the quiz-wide shuffle, so one
 question can keep its answers while the rest move. Answer order follows the
 question, not the seed, so it stays the same in every export.
 

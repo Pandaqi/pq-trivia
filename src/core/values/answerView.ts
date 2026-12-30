@@ -11,6 +11,7 @@ import { answerRefs, type AnswerRef } from "../model/answers";
 import {
   OrderMode,
   pointsPerPart,
+  QuestionType,
   ScoringMethod,
   type QuestionModel,
 } from "../model/question";
@@ -71,7 +72,8 @@ export function shownQuestion(question: QuestionModel, showAnswers: boolean): Qu
  */
 export function orderedAnswerRefs(question: QuestionModel): AnswerRef[] {
   const declared = answerRefs(question);
-  return question.answersOrder === OrderMode.Shuffle
+  const usual = question.type === QuestionType.Choice ? OrderMode.Shuffle : OrderMode.Keep;
+  return (question.answersOrder ?? usual) === OrderMode.Shuffle
     ? shuffleWith(declared, derivedRng(question.id, "answers"))
     : declared;
 }

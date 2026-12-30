@@ -2,7 +2,7 @@
  * Builds the quiz model from Trivia Syntax text.
  *
  * One pass: header → meta, blocks → questions and rounds. Order stays as the
- * author wrote it. Nothing shuffles unless someone asks.
+ * author wrote it. Only the choices of a question are shuffled on screen and paper.
  */
 
 import {

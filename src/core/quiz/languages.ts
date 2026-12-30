@@ -285,7 +285,7 @@ export function syncTranslation(
     answersOrder: takeIfUnset(
       target.answersOrder,
       root.answersOrder,
-      (value) => value === OrderMode.Keep,
+      (value) => value === null,
     ),
     mediaOrder: takeIfUnset(
       target.mediaOrder,
