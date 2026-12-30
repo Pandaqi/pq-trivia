@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { neutralCss, neutralFontCss } from "./neutral.ts";

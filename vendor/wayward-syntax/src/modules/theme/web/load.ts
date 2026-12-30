@@ -1,4 +1,3 @@
-// @ts-nocheck
 export interface ThemeSource {
   readonly texts: readonly string[];
   readonly folders: readonly string[];

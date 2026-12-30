@@ -1,4 +1,3 @@
-// @ts-nocheck
 const VALUED = /^(INPUT|TEXTAREA|SELECT)$/;
 
 const keyOf = (node: ChildNode, i: number) =>

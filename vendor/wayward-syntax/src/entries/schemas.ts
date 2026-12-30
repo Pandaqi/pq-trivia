@@ -1,4 +1,3 @@
-// @ts-nocheck
 import type { Schema } from "../core/types.ts";
 import { lore } from "../modules/schemas/make/lore.ts";
 import { cover, printconfig } from "../modules/schemas/make/print.ts";

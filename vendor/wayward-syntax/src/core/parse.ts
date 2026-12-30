@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { child, findKey, rootPart } from "./keys.ts";
 import { check } from "./check.ts";
 import { node, problem, SETTING } from "./text.ts";

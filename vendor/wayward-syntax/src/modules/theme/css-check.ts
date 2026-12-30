@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { problem } from "../../core/text.ts";
 import type { Problem } from "../../core/types.ts";
 import { leavesFolder, OWN_FOLDER, safeFile } from "./safe.ts";

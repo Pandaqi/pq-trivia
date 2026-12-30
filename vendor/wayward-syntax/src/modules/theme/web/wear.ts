@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { toCss } from "../css.ts";
 import type { Theme, ThingName } from "../types.ts";
 import { THINGS } from "../words.ts";

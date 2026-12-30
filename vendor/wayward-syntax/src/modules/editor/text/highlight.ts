@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { SETTING } from "../../../core/text.ts";
 
 export const escapeHtml = (text: string): string =>

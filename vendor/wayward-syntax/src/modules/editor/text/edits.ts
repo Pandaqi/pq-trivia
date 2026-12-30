@@ -1,4 +1,3 @@
-// @ts-nocheck
 import type { Node, Setting } from "../../../core/types.ts";
 import { blockEnd, find, ownEnd, runs, settingStart, titled, trimmed } from "./blocks.ts";
 

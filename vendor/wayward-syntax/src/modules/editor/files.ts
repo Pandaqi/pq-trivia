@@ -1,4 +1,3 @@
-// @ts-nocheck
 export function fileName(title: string, extension: string): string {
   const slug = title
     .normalize("NFKD")

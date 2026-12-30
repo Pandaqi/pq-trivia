@@ -1,7 +1,7 @@
-// @ts-nocheck
 import type { Node, Problem } from "./types.ts";
 
 export function split(value: string, sign: string): string[] {
+  if (!value.includes("\\")) return value.split(sign).map((piece) => piece.trim());
   const out = [""];
   for (let i = 0; i < value.length; i++) {
     if (value[i] === "\\") {

@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { findKey, walk } from "../../../core/keys.ts";
 import type { Key, Node, Part, Problem, Schema } from "../../../core/types.ts";
 import { button, make } from "../dom.ts";

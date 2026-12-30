@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { split } from "../../core/text.ts";
 import type { Line, Node } from "../../core/types.ts";
 

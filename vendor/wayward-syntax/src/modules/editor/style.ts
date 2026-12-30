@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { colors } from "./colors.ts";
 
 export const style = `${colors}.ws-editor{--ws-corner:var(--theme-corner,8px);container-type:inline-size;background:var(--ws-paper);color:var(--ws-ink);font:15px/1.5 var(--theme-font-body,system-ui,sans-serif);text-align:start}

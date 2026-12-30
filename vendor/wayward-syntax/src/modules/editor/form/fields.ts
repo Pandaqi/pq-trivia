@@ -1,4 +1,3 @@
-// @ts-nocheck
 import type { Key, Problem, Setting } from "../../../core/types.ts";
 import { items, lines } from "../../../core/values.ts";
 import { make } from "../dom.ts";

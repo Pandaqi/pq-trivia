@@ -1,4 +1,3 @@
-// @ts-nocheck
 import type { ThingName } from "./types.ts";
 
 const list = (words: string) => words.split(" ");

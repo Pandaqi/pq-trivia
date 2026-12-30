@@ -1,4 +1,3 @@
-// @ts-nocheck
 export interface History {
   past: string[];
   future: string[];

@@ -1,4 +1,3 @@
-// @ts-nocheck
 export function make<K extends keyof HTMLElementTagNameMap>(
   doc: Document,
   tag: K,

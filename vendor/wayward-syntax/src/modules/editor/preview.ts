@@ -1,4 +1,3 @@
-// @ts-nocheck
 import type { Node, Problem } from "../../core/types.ts";
 import { make } from "./dom.ts";
 import type { Words } from "./locale.ts";

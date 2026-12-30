@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { closest, findKey } from "../../core/keys.ts";
 import { parse } from "../../core/parse.ts";
 import { problem, split, unescape } from "../../core/text.ts";

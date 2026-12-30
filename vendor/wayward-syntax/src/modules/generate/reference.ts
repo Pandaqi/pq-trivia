@@ -1,4 +1,3 @@
-// @ts-nocheck
 import type { Keys, Part, Schema } from "../../core/types.ts";
 
 const table = (keys: Keys): string =>

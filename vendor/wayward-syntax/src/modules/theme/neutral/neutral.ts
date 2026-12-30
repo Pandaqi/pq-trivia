@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { resolveTheme } from "../resolve.ts";
 import type { Display, Theme } from "../types.ts";
 

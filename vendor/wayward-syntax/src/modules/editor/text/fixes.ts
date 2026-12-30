@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { closest } from "../../../core/keys.ts";
 import type { Problem } from "../../../core/types.ts";
 

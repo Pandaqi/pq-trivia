@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { findKey } from "../../../core/keys.ts";
 import { addBlock, removeBlock, setBody, setName, setValue } from "../text/edits.ts";
 import { find } from "../text/blocks.ts";

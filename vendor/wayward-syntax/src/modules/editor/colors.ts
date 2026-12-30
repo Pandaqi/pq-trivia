@@ -1,4 +1,3 @@
-// @ts-nocheck
 const TEXT = {
   accent: ["#175c8f", "#93caf6"],
   second: ["#8a4513", "#e8b17c"],

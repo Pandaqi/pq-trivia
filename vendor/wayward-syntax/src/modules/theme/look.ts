@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { contrast, mix, rgb } from "./color.ts";
 import { push } from "./palette.ts";
 import type { Box, Cast, Theme, Thing, ThingName } from "./types.ts";

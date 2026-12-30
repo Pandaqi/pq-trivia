@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { split, unescape } from "./text.ts";
 import type { Key, Setting } from "./types.ts";
 

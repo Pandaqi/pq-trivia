@@ -1,4 +1,3 @@
-// @ts-nocheck
 import type { Problem } from "../../core/types.ts";
 
 export type Display = "light" | "dark" | "high-contrast" | "print";

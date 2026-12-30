@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { quote, safeColor, safeFile, safeLength, safeWord } from "./safe.ts";
 import type { Box, Cast, Font, Theme } from "./types.ts";
 import { THINGS } from "./words.ts";

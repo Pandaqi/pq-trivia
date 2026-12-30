@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { inherit, walk } from "../../core/keys.ts";
 import { split, unescape } from "../../core/text.ts";
 import { items, read } from "../../core/values.ts";

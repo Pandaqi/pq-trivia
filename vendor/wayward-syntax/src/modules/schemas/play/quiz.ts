@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { checkQuestion, expandShort } from "../../questions/check.ts";
 import { keys, QUESTION_KEYS } from "../../questions/keys.ts";
 import { part, schema } from "../common.ts";

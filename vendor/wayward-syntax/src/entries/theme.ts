@@ -1,4 +1,3 @@
-// @ts-nocheck
 export { checkCss } from "../modules/theme/css-check.ts";
 export { toCss } from "../modules/theme/css.ts";
 export { dress, LOOKS } from "../modules/theme/look.ts";

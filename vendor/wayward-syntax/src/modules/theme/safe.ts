@@ -1,4 +1,3 @@
-// @ts-nocheck
 const CALLS = /^(rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix|light-dark)$/i;
 
 export function safeColor(value: string): boolean {

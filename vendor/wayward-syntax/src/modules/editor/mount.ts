@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { parse } from "../../core/parse.ts";
 import type { Node, Part, Problem, Schema } from "../../core/types.ts";
 import { button, make } from "./dom.ts";

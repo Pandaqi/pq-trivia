@@ -1,4 +1,3 @@
-// @ts-nocheck
 export type Holds = "settings" | "items" | "lines" | "tree" | "prose";
 
 export type Kind =
@@ -34,6 +33,7 @@ export interface Part {
   kinds?: Record<string, Part>;
   many?: boolean;
   inside?: Part;
+  open?: (node: Node) => boolean;
   check?: (node: Node, chain: Node[]) => Problem[];
   expand?: (node: Node) => Problem[];
 }

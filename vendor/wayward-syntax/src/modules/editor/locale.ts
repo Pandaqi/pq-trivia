@@ -1,4 +1,3 @@
-// @ts-nocheck
 const en = {
   toolbar: "File and history",
   new: "New",

@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { problem } from "../../core/text.ts";
 import { light, mix, rgb } from "./color.ts";
 import { BEHIND, contrast, faint, isText, MARKS } from "./contrast.ts";

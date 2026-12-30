@@ -1,4 +1,3 @@
-// @ts-nocheck
 import type { Keys, Part, Schema } from "../../core/types.ts";
 import { keys } from "../../core/keys.ts";
 

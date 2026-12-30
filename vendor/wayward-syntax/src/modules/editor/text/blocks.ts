@@ -1,4 +1,3 @@
-// @ts-nocheck
 import type { Node } from "../../../core/types.ts";
 
 export interface Place {
