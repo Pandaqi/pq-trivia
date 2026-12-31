@@ -33,9 +33,9 @@ describe("the ZIP", () => {
 });
 
 describe("print", () => {
-  test("English gets both paper sizes, other languages A4", () => {
-    expect(paperSizes("en")).toEqual(["a4", "letter"]);
-    expect(paperSizes("nl")).toEqual(["a4"]);
+  test("A4, and US Letter only when asked for", () => {
+    expect(paperSizes()).toEqual(["a4"]);
+    expect(paperSizes(true)).toEqual(["a4", "letter"]);
   });
 
   test("dates and ids never differ between two runs", () => {

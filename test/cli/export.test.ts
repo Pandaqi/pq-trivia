@@ -107,7 +107,7 @@ describe.skipIf(findBrowser() === null)(`export with a browser${NEEDS}`, () => {
 
   beforeAll(() => {
     cwd = folder();
-    const result = run(cwd, ["export", "small.quiz", "--zip", "--json"]);
+    const result = run(cwd, ["export", "small.quiz", "--zip", "--json", "--letter"]);
     status = result.status;
     if (status !== 0) console.error(result.stdout, result.stderr);
     answer = JSON.parse(result.stdout || "{}");
@@ -141,7 +141,7 @@ describe.skipIf(findBrowser() === null)(`export with a browser${NEEDS}`, () => {
     }
   });
 
-  test("prints the quiz, the answers and the form on A4 and Letter, without today's date", () => {
+  test("prints the quiz, the answers and the form on A4, and Letter with --letter, without today's date", () => {
     for (const work of ["questions", "answers", "form"]) {
       // The questions are printed landscape, the two sheets portrait.
       const turned = (size: number[]) => (work === "questions" ? [...size].reverse() : size);

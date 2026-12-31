@@ -20,9 +20,9 @@ const PAPER_FILES = [
 ] as const;
 const FIXED_DATE = "19800101000000+00'00'";
 
-/** Many teachers who buy English quizzes are American. */
-export function paperSizes(language: string): PaperSize[] {
-  return language === "en" ? ["a4", "letter"] : ["a4"];
+/** A4 fits on Letter paper when printed at "fit to page", so Letter is only made on request. */
+export function paperSizes(letter = false): PaperSize[] {
+  return letter ? ["a4", "letter"] : ["a4"];
 }
 
 /**
@@ -76,12 +76,12 @@ export function printPage(theme: { readonly folder: string; readonly settings: s
 export async function printFiles(
   page: Page,
   stage: string,
-  quiz: { readonly id: string; readonly text: string; readonly languages: readonly string[] },
+  quiz: { readonly id: string; readonly text: string; readonly languages: readonly string[]; readonly letter?: boolean },
 ): Promise<Record<string, Uint8Array>> {
   const files: Record<string, Uint8Array> = {};
   const url = pathToFileURL(join(stage, "print.html")).href;
   for (const language of quiz.languages) {
-    for (const size of paperSizes(language)) {
+    for (const size of paperSizes(quiz.letter)) {
       for (const { name, variant, wide } of PAPER_FILES) {
         const { width, height, margin } = PAPERS[size];
         const paper = wide ? { width: height, height: width, margin } : { width, height, margin };

@@ -28,7 +28,7 @@ export interface ParsedArgs {
 }
 
 /** These never take a value, so `--zip quiz.quiz` keeps its file. */
-const SWITCHES = new Set(["answers", "assets", "csv", "json", "site", "strict", "write", "zip"]);
+const SWITCHES = new Set(["answers", "assets", "csv", "json", "letter", "site", "strict", "write", "zip"]);
 
 /** Flags, their values and the paths that are neither. */
 export function parseArgs(arguments_: readonly string[]): ParsedArgs {

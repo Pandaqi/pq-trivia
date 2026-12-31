@@ -13,7 +13,7 @@ describe("what an export prints", () => {
     } as unknown as Page;
     const files = await printFiles(page, ".", { id: "x", text: "# X", languages: ["en"] });
     expect(Object.keys(files).slice(0, 3)).toEqual(["print/en/x-questions-a4.pdf", "print/en/x-answers-a4.pdf", "print/en/x-form-a4.pdf"]);
-    expect(Object.keys(files)).toHaveLength(6);
+    expect(Object.keys(files)).toHaveLength(3);
     expect(drawn.slice(0, 3)).toEqual(["questions", "key", "form"]);
     expect(sizes.slice(0, 3)).toEqual(["wide", "tall", "tall"]);
   });

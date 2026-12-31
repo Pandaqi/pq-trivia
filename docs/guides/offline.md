@@ -27,7 +27,7 @@ You get a folder named after the quiz's `id`:
 | `source/` | The quiz and its media. |
 | `theme/` | The stylesheets, and the quiz's own theme. |
 | `assets/` | Thumbnail, banner and three shots. |
-| `print/<language>/` | The quiz, the answers and the answer form. A4, and US Letter for English. |
+| `print/<language>/` | The quiz, the answers and the answer form. A4; add `--letter` for US Letter too. |
 
 | Flag | Does |
 | --- | --- |

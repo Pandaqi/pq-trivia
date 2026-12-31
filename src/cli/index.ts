@@ -55,7 +55,7 @@ const USAGE = `PQ-Trivia CLI
   new <id>                             an example to start from
   check <file> [--json]                find mistakes, say how to fix them
   preview <file> [--json]              a page that plays, on this computer
-  export <file> [--zip] [--site] [--json]
+  export <file> [--zip] [--site] [--letter] [--json]
               [--out dir] [--seed text] [--key private.pem]
                                        the finished bundle: page, pictures, PDFs
   validate <path...> [--strict]        parse and report

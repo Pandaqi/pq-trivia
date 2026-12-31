@@ -15,6 +15,7 @@ import { signPack } from "../sign";
 import { BundleProblem, collect, type Files, type Work } from "./files";
 import { pictureFiles, posterPage } from "./pictures";
 import { printFiles, printPage } from "./print";
+import { shrunk } from "./shrink";
 import { zipOf } from "./zip";
 
 export interface Exported {
@@ -47,7 +48,7 @@ async function replaceable(folder: string, id: string): Promise<boolean> {
 }
 
 /** Pictures and PDFs, taken from a staging folder. */
-async function rendered(program: string, work: Work, site: boolean): Promise<Files> {
+async function rendered(program: string, work: Work, site: boolean, letter: boolean): Promise<Files> {
   const stage = await mkdtemp(join(tmpdir(), "pq-stage-"));
   const { info, quiz, theme, themeFolder, text } = work;
   const poster = {
@@ -67,7 +68,7 @@ async function rendered(program: string, work: Work, site: boolean): Promise<Fil
     });
     return await withBrowser(program, async (page) => ({
       // The PDFs first: the pictures freeze the clock for every later page.
-      ...(site ? {} : await printFiles(page, stage, { id: info.id, text, languages: info.languages })),
+      ...(site ? {} : await printFiles(page, stage, { id: info.id, text, languages: info.languages, letter })),
       ...(await pictureFiles(page, stage, poster)),
     }));
   } finally {
@@ -120,14 +121,15 @@ export async function exportCommand(file: string, flags: Flags): Promise<Exporte
   const seed = typeof flags["seed"] === "string" ? flags["seed"] : undefined;
   const site = flags["site"] === true;
   try {
-    const work = await collect(resolve(file), seed);
+    let work = await collect(resolve(file), seed);
     const folder = resolve(out, work.info.id);
     if (!(await replaceable(folder, work.info.id))) {
       return refuse(`${folder} holds something else. Export does not overwrite it.`);
     }
     const program = findBrowser();
     if (program === null) return refuse(NO_BROWSER);
-    const made = await rendered(program, work, site);
+    work = { ...work, files: await shrunk(program, work.files) };
+    const made = await rendered(program, work, site, flags["letter"] === true);
     const files = await complete(work, kept({ ...work.files, ...made }, site), flags);
     await rm(folder, { recursive: true, force: true });
     await writeAll(folder, files);
