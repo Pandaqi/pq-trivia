@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.4.1
+
+- Answers are large again, for projectors and paper: about 40 px on a wide screen, 16 pt in print.
+
 ## 5.4.0
 
 - Choices are shuffled by default, the same way every time. `answers-order => keep` holds your order.
