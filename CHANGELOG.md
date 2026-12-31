@@ -3,6 +3,7 @@
 ## Unreleased
 
 - A quiz saved as UTF-16 (what `>` in Windows PowerShell writes) is read, not reported as empty. `format` saves it as UTF-8.
+- An old Windows (ANSI) file keeps its accented letters instead of turning them into `�`.
 
 ## 5.4.0
 

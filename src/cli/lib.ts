@@ -1,5 +1,6 @@
 /** Shared CLI helpers. Files in, models out. No DOM. */
 
+import { isUtf8 } from "node:buffer";
 import { ALL_EXTENSIONS, quizFileNames } from "../core/values/files";
 import { readFile, writeFile, copyFile, mkdir, stat } from "node:fs/promises";
 import { basename, dirname, join, relative, resolve } from "node:path";
@@ -106,10 +107,10 @@ export async function resolveTargets(
   return { files: files.sort(), problems };
 }
 
-/** A quiz file as text: UTF-8, or the UTF-16 that Windows PowerShell writes. */
+/** A quiz file as text: UTF-8, or what Windows PowerShell writes: UTF-16, or old ANSI. */
 export async function readText(path: string): Promise<string> {
   const data = await readFile(path);
-  return data[0] === 0xff && data[1] === 0xfe ? data.toString("utf16le", 2) : data.toString("utf8");
+  return data[0] === 0xff && data[1] === 0xfe ? data.toString("utf16le", 2) : isUtf8(data) ? data.toString("utf8") : new TextDecoder("windows-1252").decode(data);
 }
 
 export async function readQuiz(path: string): Promise<QuizModel> {
