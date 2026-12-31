@@ -12,6 +12,9 @@ media => media/one.ogg | media/two.ogg
 `;
 
 const wait = (ms = 30) => new Promise((resolve) => setTimeout(resolve, ms));
+const until = async (ready: () => unknown) => {
+  for (const end = Date.now() + 4000; !ready() && Date.now() < end; ) await wait(10);
+};
 
 let dom: TestDom;
 let mount: typeof import("../../src/entries/player").mount;
@@ -20,7 +23,7 @@ const realFetch = globalThis.fetch;
 beforeAll(async () => {
   dom = installDom();
   mount = (await import("../../src/entries/player")).mount;
-});
+}, 60_000);
 
 afterAll(async () => {
   globalThis.fetch = realFetch;
@@ -33,9 +36,9 @@ const place = () => document.body.appendChild(document.createElement("div"));
 async function question(): Promise<HTMLElement> {
   const target = place();
   mount(target, { text: TEXT, lang: "en", mode: "play" });
-  await wait();
+  await until(() => target.querySelector('[data-pq-action="start"]'));
   target.querySelector<HTMLButtonElement>('[data-pq-action="start"]')?.click();
-  await wait();
+  await until(() => target.querySelectorAll("button.pq-sound").length === 2);
   return target;
 }
 
@@ -87,15 +90,15 @@ describe("a sound", () => {
     }
     const [one, two] = [...target.querySelectorAll<HTMLButtonElement>("button.pq-sound")];
     one!.click();
-    await wait();
+    await until(() => one!.textContent?.trim() === "Stop");
     expect(one!.textContent?.trim()).toBe("Stop");
     expect(one!.getAttribute("data-pq-playing")).toBe("true");
     two!.click();
-    await wait();
+    await until(() => one!.textContent?.trim() === "Listen");
     expect([...playing]).toEqual([second!]);
     expect(one!.textContent?.trim()).toBe("Listen");
     two!.click();
-    await wait();
+    await until(() => !playing.size);
     expect(playing.size).toBe(0);
   });
 });
