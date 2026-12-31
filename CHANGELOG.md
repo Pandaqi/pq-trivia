@@ -2,6 +2,7 @@
 
 ## 5.4.0
 
+- A picture or sound on a round screen is now part of the export.
 - Answers are large again, for projectors and paper: about 40 px on a wide screen, 16 pt in print.
 - Choices are shuffled by default, the same way every time. `answers-order => keep` holds your order.
 

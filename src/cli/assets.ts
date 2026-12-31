@@ -216,6 +216,9 @@ export async function checkAssets(
   for (const [index, question] of quiz.questions.entries()) {
     await checkQuestion(question, index);
   }
+  for (const round of quiz.rounds) {
+    if (round.source !== null) await checkQuestion(round.source, -1);
+  }
   if (quiz.start !== null) {
     await checkQuestion(quiz.start, -1);
   }

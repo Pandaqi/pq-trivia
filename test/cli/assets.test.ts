@@ -145,3 +145,15 @@ describe("validate --assets", () => {
     expect(result.output).toContain("assets: 1 file(s), 0 problem(s).");
   });
 });
+
+describe("a round screen's picture", () => {
+  test("is one of the quiz's files, so an export takes it along", async () => {
+    await mkdir(join(folder, "media"), { recursive: true });
+    await writeFile(join(folder, "media/round.webp"), "picture");
+    const text = `# Asset test\n\n### Cutting\ntype => section\nmedia => media/round.webp\n\n### Which?\ntype => open\nanswers => A\n`;
+    await writeFile(quizPath(), text);
+    const report = await checkAssets(quizOf(text), quizPath());
+
+    expect(report.files).toContain("media/round.webp");
+  });
+});
