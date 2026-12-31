@@ -11,6 +11,7 @@ import {
 import { setTheme, themeFromFiles } from "../../platform/browser/theme";
 import { DiagnosticCodes } from "../../../core/syntax/diagnostics";
 import type { StartViewModel } from "../../../core/session/viewModel";
+import { QUIZ_ACCEPT } from "../../../core/values/files";
 import { pluralKey } from "../../../core/values/marks";
 import { Actions, StartActions } from "../components/Actions";
 import { Inline } from "../components/Inline";
@@ -136,7 +137,7 @@ export function InsertQuizFile({
         <input
           type="file"
           hidden
-          accept=".quiz,.trivia,.json,text/plain,application/json"
+          accept={QUIZ_ACCEPT}
           onChange={(event) => {
             const input = event.currentTarget;
             const file = input.files?.[0];

@@ -5,6 +5,7 @@
  * mounted with JS or wrote a tag. One element, one quiz.
  */
 
+import { ALL_EXTENSIONS } from "../../core/values/files";
 import type { ParseHook, QuizConfig } from "../../core/quiz/types";
 import type { Quiz } from "../../core/session/quiz";
 import { findQuizFiles } from "../platform/browser/source";
@@ -212,7 +213,7 @@ export class QuizElement extends HTMLElement {
   async #loadProbed(quiz: Quiz): Promise<void> {
     const names = listOf(this.getAttribute("filenames") ?? "");
     const extensions = listOf(
-      this.getAttribute("file-extensions") ?? "quiz,trivia",
+      this.getAttribute("file-extensions") ?? ALL_EXTENSIONS.join(","),
     ).map((extension) => extension.replace(/^\./, ""));
     const pattern = this.getAttribute("filename") ?? "questions";
     const files = await findQuizFiles({

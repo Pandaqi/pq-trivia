@@ -1,7 +1,8 @@
 /** Shared CLI helpers. Files in, models out. No DOM. */
 
+import { ALL_EXTENSIONS, quizFileNames } from "../core/values/files";
 import { readFile, writeFile, copyFile, mkdir, stat } from "node:fs/promises";
-import { dirname, join, relative, resolve } from "node:path";
+import { basename, dirname, join, relative, resolve } from "node:path";
 import {
   countBySeverity,
   DiagnosticCodes,
@@ -18,7 +19,7 @@ import { GradeBand, formatDuration } from "../core/grading/report";
 import { AnswerMark, markOf } from "../core/values/marks";
 
 export const ROOT = join(import.meta.dir, "..", "..");
-export const EXTENSIONS = /\.(quiz|trivia)$/;
+export const EXTENSIONS = new RegExp(`\\.(${ALL_EXTENSIONS.join("|")})$`, "i");
 
 export type Flags = Readonly<Record<string, string | true>>;
 
@@ -82,7 +83,7 @@ export async function resolveTargets(
         files.push(path);
       } else {
         problems.push(
-          `${target}: not a quiz file. Pass a .quiz file or a folder.`,
+          `${target}: not a quiz file. Pass a quiz file (.quiz, .trivia, .md or .txt) or a folder.`,
         );
       }
       continue;
@@ -91,9 +92,15 @@ export async function resolveTargets(
       problems.push(`${target}: not a file or a folder.`);
       continue;
     }
-    const glob = new Bun.Glob("**/*.{quiz,trivia}");
+    // Per folder: its .quiz files, else its plain text.
+    const folders = new Map<string, string[]>();
+    const glob = new Bun.Glob(`**/*.{${ALL_EXTENSIONS.join(",")}}`);
     for await (const found of glob.scan({ cwd: path, onlyFiles: true })) {
-      files.push(join(path, found));
+      const file = join(path, found);
+      folders.set(dirname(file), [...(folders.get(dirname(file)) ?? []), basename(file)]);
+    }
+    for (const [folder, names] of folders) {
+      files.push(...quizFileNames(names).map((name) => join(folder, name)));
     }
   }
   return { files: files.sort(), problems };
@@ -108,7 +115,7 @@ export async function readQuiz(path: string): Promise<QuizModel> {
 export async function readBank(path: string): Promise<Map<string, string>> {
   const base = dirname(path);
   const files = new Map<string, string>();
-  const glob = new Bun.Glob("**/*.{quiz,trivia}");
+  const glob = new Bun.Glob(`**/*.{${ALL_EXTENSIONS.join(",")}}`);
   for await (const found of glob.scan({ cwd: base, onlyFiles: true })) {
     files.set(
       found.replaceAll("\\", "/"),

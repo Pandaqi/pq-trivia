@@ -35,7 +35,7 @@ export function languageFromFile(name: string | undefined): string | null {
     return null;
   }
   const lower = candidate.toLowerCase();
-  if (["quiz", "trivia", "json", "htm", "html"].includes(lower)) {
+  if (["quiz", "trivia", "md", "txt", "json", "htm", "html"].includes(lower)) {
     return null;
   }
   return code(candidate);

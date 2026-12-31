@@ -5,6 +5,7 @@
  * fetches exactly what it was told to fetch, once.
  */
 
+import { ALL_EXTENSIONS } from "../../../core/values/files";
 import { isEncryptedQuiz } from "../../../core/export/embedded";
 import {
   isManifest,
@@ -85,7 +86,7 @@ export interface QuizFileSearch {
   readonly limit?: number;
 }
 
-const DEFAULT_EXTENSIONS: readonly string[] = ["quiz", "trivia"];
+const DEFAULT_EXTENSIONS = ALL_EXTENSIONS;
 
 function cleanExtensions(values: readonly string[] | undefined): string[] {
   return (values ?? DEFAULT_EXTENSIONS)

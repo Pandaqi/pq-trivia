@@ -2,6 +2,7 @@
 
 ## 5.4.0
 
+- `.md`, `.markdown`, `.txt` and `.text` files work again in the commands, in folders, in the file pickers and when loading by address.
 - `export` shrinks any picture over 1920 pixels, so large photos no longer freeze the computer.
 - `export` prints A4 only. `--letter` adds US Letter.
 - A picture or sound on a round screen is now part of the export.

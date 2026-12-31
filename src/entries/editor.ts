@@ -19,6 +19,7 @@ import {
   type PreviewInstance,
   type PreviewPlace,
 } from "../editor";
+import { QUIZ_ACCEPT, quizFileNames } from "../core/values/files";
 import { downloadText, fileSlug } from "../ui/platform/browser/download";
 
 export type {
@@ -107,7 +108,6 @@ export interface WizardOptions {
 
 const WIZARD_FOLDER_ID = "pq-trivia-wizard";
 const MEDIA_FOLDER = "media";
-const SUFFIXES = [".quiz", ".trivia"];
 const PLAIN_MIME = "text/plain";
 
 /** The folder the author opened, so media and saves land next to the quiz. */
@@ -182,26 +182,24 @@ async function readFiles(files: readonly File[]): Promise<EditorFile | null> {
 }
 
 async function openFiles(): Promise<EditorFile | null> {
-  return readFiles(await chooseFiles(SUFFIXES.join(","), true));
+  return readFiles(await chooseFiles(QUIZ_ACCEPT, true));
 }
 
 async function readFolder(handle: FolderHandle): Promise<EditorFile | null> {
-  const parts: { name: string; text: string }[] = [];
+  const files = new Map<string, FolderFileHandle>();
   for await (const entry of handle.values()) {
-    if (entry.kind !== "file") {
-      continue;
+    if (entry.kind === "file") {
+      files.set(entry.name, entry);
     }
-    const lower = entry.name.toLowerCase();
-    if (!SUFFIXES.some((suffix) => lower.endsWith(suffix))) {
-      continue;
-    }
-    const file = await entry.getFile();
-    parts.push({ name: entry.name, text: await file.text() });
+  }
+  const parts: { name: string; text: string }[] = [];
+  for (const name of quizFileNames([...files.keys()])) {
+    const file = await files.get(name)!.getFile();
+    parts.push({ name, text: await file.text() });
   }
   if (parts.length === 0) {
     return null;
   }
-  parts.sort((a, b) => a.name.localeCompare(b.name));
   return {
     name: `${handle.name}.quiz`,
     text: parts.map((part) => part.text).join("\n\n"),

@@ -42,7 +42,7 @@ describe.skipIf(findBrowser() === null)("export", () => {
       const run = spawnSync(process.execPath, [cli, "export", "a.quiz"], { cwd, encoding: "utf8", timeout: 100_000 });
       expect(run.stderr).toBe("");
       expect(sizeOf(readFileSync(join(cwd, "a/source/wide.png")))).toEqual({ width: 1920, height: 74 });
-      expect(readFileSync(join(cwd, "a/source/small.png"))).toEqual(png(100, 100));
+      expect(readFileSync(join(cwd, "a/source/small.png"))).toEqual(Buffer.from(png(100, 100)));
     } finally {
       rmSync(cwd, { recursive: true, force: true });
     }
