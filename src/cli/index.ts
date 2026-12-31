@@ -39,6 +39,7 @@ import {
   buildWithIncludes,
   parseArgs,
   readExpanded,
+  readText,
   readPackFiles,
   readQuiz,
   requireCleanQuiz,
@@ -173,7 +174,7 @@ if (command === "import") {
   }
   // An absolute path is used as given. `join` on Windows would staple it to
   // the repo and produce a path that cannot exist.
-  const text = await readFile(fromHere(source), "utf8");
+  const text = await readText(fromHere(source));
   const format = formatFrom(flags["format"], source);
   const result = importContent(text, format);
   const counted = reportDiagnostics(result.diagnostics);
@@ -264,7 +265,7 @@ if (command === "validate") {
 
 if (command === "format") {
   for (const file of files) {
-    const text = await readFile(file, "utf8");
+    const text = await readText(file);
     // Rewriting a file that was not understood would lose what it says.
     if (buildQuiz(text).questions.length === 0) {
       console.error(`${relativeName(file)}: no questions found, left as it is`);
@@ -390,7 +391,7 @@ if (command === "stats") {
   let points = 0;
   const types = new Map<string, number>();
   for (const file of files) {
-    const quiz = buildQuiz(await readFile(file, "utf8"), {
+    const quiz = buildQuiz(await readText(file), {
       file: relativeName(file),
     });
     const plan = planQuiz(quiz);

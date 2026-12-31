@@ -106,8 +106,14 @@ export async function resolveTargets(
   return { files: files.sort(), problems };
 }
 
+/** A quiz file as text: UTF-8, or the UTF-16 that Windows PowerShell writes. */
+export async function readText(path: string): Promise<string> {
+  const data = await readFile(path);
+  return data[0] === 0xff && data[1] === 0xfe ? data.toString("utf16le", 2) : data.toString("utf8");
+}
+
 export async function readQuiz(path: string): Promise<QuizModel> {
-  const text = await readFile(path, "utf8");
+  const text = await readText(path);
   return buildQuiz(text, { file: relativeName(path) });
 }
 
@@ -119,12 +125,12 @@ export async function readBank(path: string): Promise<Map<string, string>> {
   for await (const found of glob.scan({ cwd: base, onlyFiles: true })) {
     files.set(
       found.replaceAll("\\", "/"),
-      await readFile(join(base, found), "utf8"),
+      await readText(join(base, found)),
     );
   }
   files.set(
     relative(base, path).replaceAll("\\", "/"),
-    await readFile(path, "utf8"),
+    await readText(path),
   );
   return files;
 }
@@ -141,7 +147,7 @@ export async function readExpanded(path: string): Promise<ExpandedQuiz> {
   const bank = await readBank(path);
   const own = relativeName(path);
   const key = relative(dirname(path), path).replaceAll("\\", "/");
-  const text = bank.get(key) ?? (await readFile(path, "utf8"));
+  const text = bank.get(key) ?? (await readText(path));
   const expanded = expandIncludes({ name: key, text }, bank);
   return {
     text: expanded.text,

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- A quiz saved as UTF-16 (what `>` in Windows PowerShell writes) is read, not reported as empty. `format` saves it as UTF-8.
+
 ## 5.4.0
 
 - `.md`, `.markdown`, `.txt` and `.text` files work again in the commands, in folders, in the file pickers and when loading by address.

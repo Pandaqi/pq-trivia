@@ -7,7 +7,7 @@ import { describe, type WorkInfo } from "../../core/model/describe";
 import { isStylesheet, readTheme, type ThemeSource } from "../../core/quiz/theme/source";
 import { formatText } from "../../core/syntax/serialize";
 import { checkAssets, themeRoot } from "../assets";
-import { readExpanded, ROOT } from "../lib";
+import { readExpanded, readText, ROOT } from "../lib";
 import { indexPage } from "./page";
 
 export type Files = Record<string, Uint8Array>;
@@ -90,7 +90,7 @@ const outside = (path: string) => path.startsWith("..") || /^([a-z]:|\/)/i.test(
 export async function collect(file: string, seedFlag: string | undefined): Promise<Work> {
   const base = dirname(file);
   const expanded = await readExpanded(file);
-  const original = await readFile(file, "utf8");
+  const original = await readText(file);
   // Includes are written out, so the source in the bundle stands on its own.
   const whole = expanded.files.length > 1 ? formatText(expanded.text) : original;
   const facts = describe(whole);
